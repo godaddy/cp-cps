@@ -6,8 +6,8 @@ Public TLS<br>
 Certificate Policy and<br>
 Certification Practice Statement (CP/CPS)</h1>
 
-**Version 6.2**  
-**Date: October 14, 2026**
+**Version 6.3**  
+**Date: December 3, 2026**
 </div>
 
 ## Table of Contents
@@ -303,49 +303,10 @@ Certification Practice Statement (CP/CPS)</h1>
 | 9.16.5 | Force Majeure |
 | 9.17 | Other Provisions |
 | 10 | APPENDIX A – CERTIFICATE PROFILES |
-| 10.1 | Root CAs |
-| 10.1.1 | Starfield Class 2 Certification Authority |
-| 10.1.2 | Starfield Root Certificate Authority – G2 |
-| 10.1.3 | Go Daddy Class 2 Certification Authority |
-| 10.1.4 | Go Daddy Root Certificate Authority – G2 |
-| 10.1.5 | Starfield Services Root Certification Authority |
-| 10.1.6 | GoDaddy Root Certificate Authority - G5 |
-| 10.1.7 | Starfield Root Certificate Authority - G5 |
-| 10.1.8 | GoDaddy Root Certificate Authority – G6 (Historical) |
-| 10.1.9 | Starfield Root Certificate Authority - G6 (Historical) |
-| 10.1.10 | GoDaddy TLS Root CA - R1 |
-| 10.1.11 | Starfield TLS Root CA - R1 |
-| 10.2 | Issuing CAs |
-| 10.2.1 | Starfield Issuing (subordinate) CAs (Historical) |
-| 10.2.2 | Starfield Issuing CA - G2 |
-| 10.2.3 | Starfield TLS Issuing CA DV - R1v1 |
-| 10.2.4 | Starfield TLS Issuing CA OV - R1v1 |
-| 10.2.5 | Starfield TLS Issuing CA EV - R1v1 |
-| 10.2.6 | GoDaddy Issuing CA - G1 (Historical) |
-| 10.2.7 | GoDaddy Issuing CA - G2 |
-| 10.2.8 | GoDaddy TLS Issuing CA DV - R1v1 |
-| 10.2.9 | GoDaddy TLS Issuing CA OV - R1v1 |
-| 10.2.10 | GoDaddy TLS Issuing CA EV - R1v1 |
-| 10.3 | Cross CA Certificates |
-| 10.3.1 | Go Daddy Root Certificate Authority - G2 + Go Daddy Class 2 Certification Authority |
-| 10.3.2 | Starfield Root Certificate Authority - G2 + Starfield Class 2 Certification Authority |
-| 10.3.3 | Starfield Services Root Certificate Authority + Starfield Services Root Certificate Authority |
-| 10.3.4 | Starfield Services Root Certificate Authority - G2 + Starfield Class 2 Certification |
-| 10.3.5 | Certainly E1 + Starfield Services Root Certificate Authority - G2 |
-| 10.3.6 | Certainly R1 + Starfield Services Root Certificate Authority - G2 |
-| 10.3.7 | GoDaddy TLS Root CA - R1 + Go Daddy Root Certificate Authority - G2 |
-| 10.3.8 | Starfield TLS Root CA - R1 + Starfield Root Certificate Authority - G2 |
-| 10.4 | End Entity SSL Certificates |
-| 10.4.1 | Go Daddy Issuing CA: Subscriber Certificates (Historical) |
-| 10.4.2 | Starfield Issuing CA: Subscriber Certificates (Historical) |
-| 10.4.3 | Go Daddy Issuing CA – G2: Subscriber Certificates (Historical) |
-| 10.4.4 | Starfield Issuing CA – G2: Subscriber Certificates (Historical) |
-| 10.4.5 | GoDaddy TLS Intermediate CA DV - R1v1: Subscriber Certificates |
-| 10.4.6 | GoDaddy TLS Intermediate CA OV - R1v1: Subscriber Certificates |
-| 10.4.7 | GoDaddy TLS Intermediate CA EV - R1v1: Subscriber Certificates |
-| 10.4.8 | Starfield TLS Intermediate CA DV - R1v1: Subscriber Certificates |
-| 10.4.9 | Starfield TLS Intermediate CA OV - R1v1: Subscriber Certificates |
-| 10.4.10 | Starfield TLS Intermediate CA EV - R1v1: Subscriber Certificates |
+| 10.1 | Root CA Certificate Profile |
+| 10.2 | Cross-Signed CA Certificate Profile |
+| 10.3 | Subordinate CA Certificate Profiles |
+| 10.4 | Subscriber Certificate Profile |
 | 11 | APPENDIX B: TEST SITES |
 
 # <span id="page-8-0"></span> **1 INTRODUCTION**
@@ -359,6 +320,8 @@ The Starfield Public Key Infrastructure ("Starfield PKI") has been established t
 This Certificate Policy and Certification Practice Statement (CP/CPS) describes the practices of the Starfield PKI and applies to all Certification Authorities (CAs) within the Starfield PKI hierarchy. This CP/CPS is applicable to all entities with relationships with the Starfield PKI, including Policy Authorities (PAs), Certification Authorities (CAs), Registration Authorities (RAs), Subscribers, and Relying Parties.
 
 The Starfield PKI conforms to the current version of the *Baseline Requirements for the Issuance and Management of Publicly-Trusted TLS Server Certificates* as well as *Guidelines for Issuance and Management of Extended Validation Certificates* and *Network and Certificate System Security Requirements* published at https://www.cabforum.org. In the event of any inconsistency between this document and those Requirements, those Requirements take precedence over this document. The following policy identifiers are managed in accordance with these requirements: **2.23.140.1.2.1**, **2.23.140.1.2.2**, and **2.23.140.1.1**
+
+Starfield maintains responsibility for the cross-signed CA Certificates issued to Certainly. Certainly operates and manages its subordinate CA hierarchies and associated Subscriber Certificate issuance activities in accordance with its own CP/CPS. For information regarding Certainly's validation practices, certificate issuance procedures, and management of its subordinate CA hierarchies, refer to the Certainly CP/CPS.
 
 *Note: References to Baseline Requirements sections are denoted in short form using the section number. For example [BR 3.2.2.1] denotes section 3.2.2.1 of the current revision of the Baseline Requirements for the Issuance and Management of Publicly-Trusted TLS Server Certificates.*
 
@@ -483,9 +446,10 @@ The OID-arcs associated with this document are **2.16.840.1.114413** and **2.16.
 |         |                    | • Updated section 3.2 to clarify EV Roles |
 |         |                    | • Updated section 4.2.1 EV data-reuse table to include "certificate requester" |
 |         |                    | • Added definition of "Verified Method of Communication" |
-|         |                    | • Updated the following sections: 1.3.2, 2.2, 3.1.1, 3.1.2, 3.1.3, 3.2, 3.2.2.4, 3.2.2.4.7, 3.2.2.4.12, 3.2.2.4.20, 3.2.2.4.21, 3.2.2.6, 3.2.2.8, 4.2.1, 4.2.2.1, 3.2.2.9, 3.2.3, 4.3.1.2, 4.6.3, 4.7.1, 4.7.3, 4.8.3, 4.9.1.1, 4.9.2, 4.9.3, 4.9.4, 4.9.5, 4.9.9, 4.9.10, 4.9.12, 4.10.2, 5, 5.2, 5.3.2, 5.4.2, 5.4.4, 5.5.6, 5.5.7, 5.7, 6.1.1.1, 6.1.5, 6.2.4, 6.2.5, 6.3.2, 6.5.1, 6.7, 7.1.4, 7.1.4.1, 7.1.4.2, 7.1.4.2.1, 7.1.4.3, 7.1.6, 7.1.8, 7.2.2, 8.1, 8.2, 8.3, 8.4, 8.5, 8.8, 8.9, 9.1.3, 9.3.1, 9, 10.2.1, 10.4 |
+|         |                    | • Updated the following sections: 1.3.2, 2.2, 3.1.1, 3.1.2, 3.2, 3.2.2.4, 3.2.2.4.7, 3.2.2.4.12, 3.2.2.4.20, 3.2.2.4.21, 3.2.2.6, 3.2.2.8, 4.2.1, 4.2.2.1, 3.2.2.9, 3.2.3, 4.3.1.2, 4.6.3, 4.7.1, 4.7.3, 4.8.3, 4.9.1.1, 4.9.2, 4.9.3, 4.9.4, 4.9.5, 4.9.9, 4.9.10, 4.9.12, 4.10.2, 5, 5.2, 5.3.2, 5.4.2, 5.4.4, 5.5.6, 5.5.7, 5.7, 6.1.5, 6.2.4, 6.2.5, 6.3.2, 6.5.1, 6.7, 7.1.4, 7.1.4.1, 7.1.4.2, 7.1.4.2.1, 7.1.4.3, 7.1.6, 7.1.8, 7.2.2, 8.1, 8.2, 8.3, 8.4, 8.5, 8.8, 8.9, 9.1.3, 9.3.1, 9, 10.2.1, 10.4 |
 | 6.1	  | October 13, 2026  | • Updated the following sections: 10.4.6, 10.4.7, 10.4.8, 10.4.9, 10.4.10 |
 | 6.2	  | October 14, 2026  | • Updated the following sections: 10.4.4 |
+| 6.3	  | December 3, 2026  | • Updated the following sections: 1.1, Table of Contents, 1.2.1, 1.3.2, 1.6.1, 3.1.3, 3.1.4, 3.2.2.4, 3.2.2.4.4, 3.2.2.4.7, 3.2.2.4.12, 3.2.2.4.18, 3.2.2.4.19, 3.2.2.5, 3.2.2.8.1, 3.2.6, 4.2.1, 4.2.2.1, 4.6.3, 6.1.1.1, 6.1.5, 6.1.6, 6.2.4, 7.1.3, 7.1.4.2.1, 7.1.4.2.2, 7.1.4.3.1, 7.2.2.2, 9.3.1, 9.3.3, 9.12.1, 9.12.2, 9.12.3, 10, 10.1, 10.2, 10.3, 10.4<br>• Restructured Appendix A - Certificate Profiles|
 ## <span id="page-11-0"></span> **1.3 PKI Participants**
 
 This CP/CPS is applicable to all certificates issued by Starfield CAs within the Starfield PKI. This document defines the specific communities for which a specific class or type of certificate is applicable, specific Starfield PKI practices and requirements for the issuance and management of such certificates, and the intended purposes and uses of such certificates.
@@ -560,7 +524,7 @@ source: [diagrams/GoDaddy_R1_Hierarchy.mmd](diagrams/GoDaddy_R1_Hierarchy.mmd)
 
 ### <span id="page-14-0"></span> **1.3.2 Registration Authorities**
 
-Registration Authorities (RAs) evaluate and either approve or reject Subscriber certificate management transactions (including certificate requests, renewal and re-key requests, and revocation requests). Starfield serves as the sole RA for the Starfield PKI; Starfield does not delegate RA authority to unaffiliated third parties, but MAY rely on Delegated Third Parties for limited, well-defined functions as described below.
+Registration Authorities (RAs) evaluate and either approve or reject Subscriber certificate management transactions (including certificate requests, renewal and re-key requests, and revocation requests). Starfield serves as the sole RA for the Starfield PKI; Starfield does not delegate RA authority to any Delegated Third Parties.
 
 Root CAs. For Starfield Root CAs, the Subscribers are Subordinate CAs under Starfield's control. The RA function for these certificates is performed entirely manually by authorized Starfield PKI personnel, and certificate issuance additionally requires a deliberate, multi-person authorized command (see Section 4.3.1.1).
 
@@ -578,8 +542,6 @@ Functions that always require human approval, regardless of certificate type:
 - Any manual override of an automated validation failure.
 
 **Role of automation** - Automated systems perform domain control and CAA validation determinations, generate and check Random Values/Request Tokens, run Multi-Perspective Issuance Corroboration, and lint each to-be-signed certificate for technical conformance with the Baseline Requirements prior to signing (Sections 4.3.1.2–4.3.1.3). Automation is not limited to workflow routing — for DV issuance, the automated validation result is itself the basis for issuance authorization, subject to linting and CAA gating controls that can block issuance even after validation passes.
-
-**Delegated Third Parties** - Where a Delegated Third Party (as defined in Section 1.6.1) participates in the Certificate Management Process — for example, providing or hosting a Random Value used in DNS Change domain validation (Section 3.2.2.4.7) — Starfield remains fully responsible for the resulting validation and issuance decision. Starfield authorizes Delegated Third Parties only under a written agreement that obligates them to comply with the applicable requirements of this CP/CPS and the Baseline Requirements, and Starfield does not treat any output from a Delegated Third Party as a substitute for Starfield's own validation, approval, or issuance-authorization functions. 
 
 ### <span id="page-14-1"></span> **1.3.3 Subscribers**
 
@@ -680,8 +642,8 @@ All changes to this document are approved by a quorum of the Starfield GPC.
 | Attestation Letter                                 |           | A letter attesting that Subject Information is correct written by an accountant, lawyer, government official, or other reliable third party customarily relied upon for such information.                              |
 | Audit Period                                       |           | In a period-of-time audit, the period between the first day (start) and the last day of operations (end) covered by the auditors in their engagement. (This is not the same as the period of time when the auditors are on-site at the CA.) The coverage rules and maximum length of audit periods are defined in [Section 8.1 Frequency or Circumstances of Assessment](#page-71-1) |
 | Audit Report                                       |           | A report from a Qualified Auditor stating the Qualified Auditor's opinion on whether an entity's processes and controls comply with the mandatory provisions of these Requirements.                                    |
-| Authorization Domain Name                          | ADN       | The FQDN used to obtain authorization for a given FQDN to be included in a Certificate. The CA may use the FQDN returned from a DNS CNAME lookup as the FQDN for the purposes of domain validation. If a Wildcard Domain Name is to be included in a Certificate, then the CA MUST remove “*.” from the left-most portion of the Wildcard Domain Name to yield the corresponding FQDN. The CA may prune zero or more Domain Labels of the FQDN from left to right until encountering a Base Domain Name and may use any one of the values that were yielded by pruning (including the Base Domain Name itself) for the purpose of domain validation. |
-| Authorized Port                                    |           | One of the following ports: 80 (http), 443 (http), 115 (sftp), 25 (smtp), 22 (ssh).                                                                                                                                    |
+| Authorization Domain Name                          | ADN       | The Fully-Qualified Domain Name (FQDN) used to obtain authorization for a given FQDN to be included in a Certificate. If a Wildcard Domain Name is to be included in a Certificate, the CA MUST remove "*." from the left-most portion of the Wildcard Domain Name to yield the corresponding FQDN. Where permitted by the applicable domain validation method, the CA MAY prune zero or more Domain Labels of the FQDN from left to right until encountering a Base Domain Name and MAY use any one of the values yielded by pruning (including the Base Domain Name itself) for domain validation. |
+| Authorized Port                                    |           | One of the following ports: 80 (http), 443 (https), 25 (smtp), 22 (ssh).                                                                                                                                    |
 | Base Domain Name                                   |           | The portion of an applied‐for FQDN that is the first Domain Name node left of a registry-controlled or public suffix plus the registry‐controlled or public suffix. (e.g. "example.co.uk" or "example.com"). For FQDNs where the right‐most Domain Name node is a gTLD having ICANN Specification 13 in its registry agreement, the gTLD itself may be used as the Base Domain Name. |
 | Baseline Requirements                              | BR<br>[BR X.X] | **Baseline Requirements for the Issuance and Management of Publicly-Trusted TLS Server Certificates** published by the [CA/Browser Forum](https://www.cabforum.org).<br><br>References to Baseline Requirements sections are denoted in short form using the section number. For example [BR 3.2.2.1] denotes section 3.2.2.1 of the current revision of the **Baseline Requirements for the Issuance and Management of Publicly-Trusted TLS Server Certificates**.  |
 | Certificate Authority Authorization                | CAA       | From [RFC 8659](https://tools.ietf.org/html/rfc8659): “The Certification Authority Authorization (CAA) DNS Resource Record allows a DNS domain name holder to specify one or more Certification Authorities (CAs) authorized to issue certificates for that domain name. CAA Resource Records allow a public CA to implement additional controls to reduce the risk of unintended certificate mis-issue.” |
@@ -889,11 +851,11 @@ Distinguished Names, if present in a certificate,  shall be meaningful. For Subs
 
 ### <span id="page-25-4"></span> **3.1.3 Anonymity or Pseudonymity of Subscribers**
 
-For Internationalized Domain Names (IDNs), Starfield may include the Punycode representation of the name(s) in one or more Subject fields.
+No Stipulation.
 
 ### <span id="page-25-5"></span> **3.1.4 Rules for Interpreting Various Name Forms**
 
-Refer to [Section 3.1.1 Types of Names](#page-25-2)
+For Internationalized Domain Names (IDNs), Starfield may include the Punycode representation of the name(s) in one or more Subject fields.
 
 ### <span id="page-25-6"></span> **3.1.5 Uniqueness of Names**
 
@@ -975,9 +937,9 @@ If the subject:countryName field is present, then Starfield shall verify the cou
 
 Domain names included in the Subject Common Name or Subject Alternative Name fields of an End Entity Certificate may be Fully-Qualified or wildcard. 
 
-Verification of domain name access is performed when a domain name is first requested for a certificate in a given customer account.
+Verification of domain name authorization and control is performed when a domain name is first requested for a certificate in a given customer account.
 
-Verification of domain name access may be performed when a Subscriber requests the renewal of a certificate in accordance with [Section 4.6 Certificate Renewal.](#page-37-5)
+Verification of domain name authorization and control may be performed when a Subscriber requests the renewal of a certificate in accordance with [Section 4.6 Certificate Renewal.](#page-37-5)
 
 Effective March 15, 2026: DNSSEC validation back to the IANA DNSSEC root trust anchor must be performed on all DNS queries associated with the validation of domain authorization or control by the Primary Network Perspective. The DNS resolver used for all DNS queries associated with the validation of domain authorization or control by the Primary Network Perspective must:
 
@@ -994,7 +956,9 @@ DNSSEC validation back to the IANA DNSSEC root trust anchor is considered outsid
 
 DNSSEC validation back to the IANA DNSSEC root trust anchor is considered outside the scope of the logging requirements of Section 5.4.1.
 
-For each Fully-Qualified Domain Name listed in a Certificate, Starfield confirms that, as of the date the Certificate was issued, the Applicant either is the Domain Name Registrant or has control over the FQDN by using one or more of the following methods below. These procedures are intended to comply with the CA/Browser Forum Baseline Requirements.
+For each Fully-Qualified Domain Name listed in a Certificate, Starfield confirms that the Applicant has control over the FQDN using one or more of the following methods in accordance with the CA/Browser Forum Baseline Requirements.
+
+During Authorization Domain Name (ADN) selection, Starfield performs Domain Label pruning where permitted by the applicable domain validation method in accordance with Section 3.2.2.4 of the CA/Browser Forum Baseline Requirements.
 
 ##### 3.2.2.4.1 **Validating the Applicant as a Domain Contact**
 
@@ -1010,7 +974,7 @@ This method of domain validation is not used.
 
 ##### 3.2.2.4.4 **Constructed Email to Domain Contact**
 
-GoDaddy currently supports this method and uses it for non-ACME issuance workflows.
+Starfield currently supports this method and uses it for non-ACME issuance workflows.
 
 Communicating with the Domain's administrator by (i) using an email address created by pre-pending 'admin', 'administrator', 'webmaster', 'hostmaster', or 'postmaster' in the local part, followed by the at-sign ("@"), followed by an Authorization Domain Name, (ii) including a Random Value in the email, and (iii) receiving a confirming response utilizing the Random Value.
 
@@ -1028,15 +992,13 @@ This method of domain validation is not used. Starfield does use method Agreed-U
 
 ##### 3.2.2.4.7 **DNS Change**
 
-GoDaddy currently supports this method and uses it for certain issuance workflows.
+Starfield currently supports this method and uses it for certain issuance workflows.
 
 Having the Applicant demonstrate practical control over the FQDN by confirming the presence of a Random Value generated by Starfield in a DNS TXT record for an Authorization Domain Name or an Authorization Domain Name that is prefixed with a Domain Label that begins with an underscore character.  Starfield does not currently support CNAME or CAA records for this purpose.
 
-If a Random Value is used, Starfield or Delegated Third Party SHALL provide a Random Value unique to the certificate request and SHALL not use the Random Value after (i) 30 days or (ii) if the Applicant submitted the certificate request, the timeframe permitted for reuse of validated information relevant to the certificate.
+If a Random Value is used, Starfield SHALL provide a Random Value unique to the certificate request and SHALL not use the Random Value after (i) 30 days or (ii) if the Applicant submitted the certificate request, the timeframe permitted for reuse of validated information relevant to the certificate.
 
 Starfield has implemented a Multi-Perspective Issuance Corroboration as specified in [BR 3.2.2.9] whereby a Network Perspective observes the same challenge information (i.e. Random Value or Request Token) as the Primary Network Perspective.
-
-Once the FQDN has been validated using this method, Starfield MAY also issue Certificates for other FQDNs that end with all the Domain Labels of the validated FQDN. This method is suitable for validating Wildcard Domain Names.
 
 ##### 3.2.2.4.8 **IP Address**
 
@@ -1056,11 +1018,9 @@ This method of domain validation is not used.
 
 ##### 3.2.2.4.12 **Validating Applicant as a Domain Contact**
 
-GoDaddy currently supports this method and uses it for certain issuance workflows.
+Starfield currently supports this method and uses it for certain issuance workflows.
 
-Confirming the Applicant is the Domain Name Contact directly with GoDaddy, an affiliate of the Starfield CA, and determining that the registered domain and SSL certificate request both originate from the same Domain Contact.  
-
-Once the FQDN has been validated using this method, Starfield MAY also issue Certificates for other FQDNs that end with all the Domain Labels of the validated FQDN. This method is suitable for validating Wildcard Domain Names.
+Confirming the Applicant is the Domain Name Contact directly with Starfield, an affiliate of the Starfield CA, and determining that the registered domain and SSL certificate request both originate from the same Domain Contact.  
 
 ##### 3.2.2.4.13 **Email to DNS CAA Contact**
 
@@ -1084,7 +1044,7 @@ This method of domain validation is not used.
 
 ##### 3.2.2.4.18 **Agreed-Upon Change to Website v2**
 
-GoDaddy currently supports this method and uses it for certain issuance workflows.
+Starfield currently supports this method and uses it for certain issuance workflows.
 
 Confirming the Applicant's control over the FQDN by verifying that the Request Token or Random Value is contained in the contents of a file.
 
@@ -1112,13 +1072,9 @@ If a Random Value is used, then:
 
 Starfield has implemented a Multi-Perspective Issuance Corroboration as specified in [BR 3.2.2.9] whereby a Network Perspective observes the same challenge information (i.e. Random Value or Request Token) as the Primary Network Perspective.
 
-*Note:* 
-*For Certificates issued prior to December 1, 2021, Starfield MAY also issue Certificates for other FQDNs that end with all the labels of the validated FQDN. This method is suitable for validating Wildcard Domain Names.* 
-*For Certificates issued on or after December 1, 2021, Starfield MUST NOT issue Certificates for other FQDNs that end with all the labels of the validated FQDN unless Starfield performs a separate validation for that FQDN using an authorized method. This method is NOT suitable for validating Wildcard Domain Names.*
-
 ##### 3.2.2.4.19 **Agreed-Upon Change to Website - ACME**
 
-GoDaddy currently supports this method and uses it for certain issuance workflows.
+Starfield currently supports this method and uses it for certain issuance workflows.
 
 Confirming the Applicant's control over a FQDN by validating domain control of the FQDN using the ACME HTTP Challenge method defined in [Section 8.3 of RFC 8555](https://www.ietf.org/rfc/rfc8555.txt).
 
@@ -1135,10 +1091,6 @@ If the CA follows redirects, the following apply:
 
 Starfield has implemented a Multi-Perspective Issuance Corroboration as specified in [BR 3.2.2.9] whereby a Network Perspective observes the same challenge information (i.e. Random Value or Request Token) as the Primary Network Perspective.
 
-*Note:* 
-*For Certificates issued prior to December 1, 2021, Starfield MAY also issue Certificates for other FQDNs that end with all the labels of the validated FQDN. This method is suitable for validating Wildcard Domain Names.*
-*For Certificates issued on or after December 1, 2021, Starfield MUST NOT issue Certificates for other FQDNs that end with all the labels of the validated FQDN unless Starfield performs a separate validation for that FQDN using an authorized method. This method is NOT suitable for validating Wildcard Domain Names.*
-
 ##### 3.2.2.4.20 **TLS Using ALPN**
 
 This method of domain validation is not used. 
@@ -1149,7 +1101,7 @@ This method of domain validation is not used.
 
 #### <span id="page-31-0"></span> **3.2.2.5 Authentication for an IP Address**
 
-While the issuing CAs under Starfield’s direct control, do not issue TLS certificates containing IPAddress type SAN entries,  Certainly issuing CAs MAY confirm control of an IP Address by validating the Applicant’s control using the ACME HTTP challenge for IP addresses or the ACME TLS ALPN challenge for IP addresses. Under these methods, the CA verifies that the Applicant can provision the required challenge response at the requested IP address prior to issuance.
+Starfield does not issue TLS certificates containing IPAddress type SAN entries.
 
 #### <span id="page-31-1"></span> **3.2.2.6 Wildcard Domain Validation**
 
@@ -1181,7 +1133,7 @@ Refer to Section 4.2.2.1 CAA Record Processing for CAA record processing require
 
 ##### 3.2.2.8.1 DNSSEC Validation of CAA Records
 
-Refer to Section 4.2.2.2 DNSSEC Validation Requirements for DNSSEC validation of CAA record processing requirements.
+DNSSEC validation of CAA records is performed in accordance with Section 4.2.2.1 of this CP/CPS and the applicable Baseline Requirements.
 
 #### **3.2.2.9 Multi-Perspective Issuance Corroboration**
 Starfield has implemented Multi-Perspective Issuance Corroboration using at least five (5) remote Network Perspectives that fall within at least two (2) distinct Regional Internet Registries. Starfield ensure that the requirements defined in Quorum Requirements Table below are satisfied and the remote Network Perspectives that corroborate the Primary Network Perspective fall within the service
@@ -1312,7 +1264,7 @@ In addition, Starfield has a process that allows an Applicant to specify the ind
 
 ### <span id="page-34-0"></span> **3.2.6 Criteria for Interoperation**
 
-Refer to [Section 10.3 Cross CA Certificates](#page-93-0) for all cross certificates that identify the CA as the Subject.
+Refer to the [repository](https://certs.godaddy.com/repository/) for all cross certificates that identify the CA as the Subject.
 
 ## <span id="page-34-1"></span> **3.3 Identification and Authentication for Re-key Requests**
 
@@ -1389,6 +1341,7 @@ The age of all data used to support issuance of an EV Certificate (before revali
 - Assumed Name – 398 days
 - Physical Existence – 398 days
 - Operational Existence – 398 days
+- Verified Method of Communication - 398 days
 - Domain ownership or exclusive right to use – the maximum data reuse period specified for Domain Names in Section 4.2.1 of the Baseline Requirements
 - Name, title, and authority of contract signer, certificate approver, and certificate requester – 398 days, unless a contract between Starfield and the Applicant specifies a different term, in which case, the term specified in such contract controls.
 
@@ -1423,7 +1376,7 @@ Starfield does not treat a CAA record lookup failure as permission to issue. If 
 
 Starfield documents potential issuances that were prevented by a CAA record in sufficient detail to provide feedback to the CA/Browser Forum on the circumstances.
 
-DNSSEC validation is performed in accordance with Section 4.2.2.2 on all DNS queries associated with CAA record lookups performed by the Primary Network Perspective.
+Starfield performs DNSSEC validation back to the IANA DNSSEC root trust anchor on all DNS queries associated with CAA record lookups performed by the Primary Network Perspective. Starfield does not disable DNSSEC validation through local policy and does not treat DNSSEC validation errors as permission to issue a Certificate.
 
 ##### **4.2.2.1.1 CAA Multi-Perspective Issuance Corroboration**
 
@@ -1523,9 +1476,7 @@ Starfield maintains an internal database of all previously revoked Certificates 
 
 ### <span id="page-37-8"></span> **4.6.3 Processing Certificate Renewal Requests**
 
-Subscribers are permitted to reuse a previous certificate request to replace an expiring or expired Certificate.
-
-Where the Subscriber holds a Certificate, Starfield may use a shared secret to authenticate the Subscriber or authorized Certificate Requestor submitting the renewal request. Authentication using a shared secret does not replace any domain, identity, or other validation required for issuance of the new Certificate. Prior validation information may only be reused within the applicable reuse periods and requirements of the Baseline Requirements and, where applicable, the Guidelines for the Issuance and Management of Extended Validation Certificates.
+Where the Subscriber holds a Certificate, Starfield may use a shared secret to authenticate the Subscriber or authorized Certificate Requestor submitting the renewal request. Authentication using a shared secret does not replace any domain, identity, or other validation required for issuance of the new Certificate. Prior validation information may only be reused within the applicable reuse periods and requirements of the Baseline Requirements and, where applicable, the Guidelines for the Issuance and Management of Extended Validation Certificates. Renewal results in the issuance of a new Certificate and does not extend the validity period of the original Certificate.
 
 Starfield will require re-verification if Starfield believes that the information has become inaccurate.
 
@@ -2019,6 +1970,7 @@ Starfield SHALL retain, for at least two (2) years:
 2. Subscriber Certificate lifecycle management event records (as set forth in Section 5.4.1 (2)) after the revocation or expiration of the Subscriber Certificate.
 
 3. Any security event records (as set forth in Section 5.4.1 (3)) after the event occurred
+   
 ### <span id="page-53-2"></span> **5.4.4 Protection of Audit Log**
 
 Production and archived logical and physical audit logs are protected using physical and logical access controls. Access to centralized logging systems is restricted to authorized personnel and is periodically reviewed. Stored logs are protected against unauthorized modification and deletion.
@@ -2125,16 +2077,13 @@ Subscriber key pair generation is performed by the Subscriber. It is recommended
 
 #### **6.1.1.1 CA Key Pair Generation**
 
-For CA Key Pairs that are either:
-1.	used as a CA Key Pair for a Root Certificate or
-2.	used as a CA Key Pair for a Subordinate CA Certificate, where the Subordinate CA is not the operator of the Root CA or an Affiliate of the Root CA,
-
-Starfield will:
-1.	prepare and follow a Key Generation Script
-2.	have a Qualified Auditor witness the CA Key Pair generation process or record a video of the entire CA Key Pair generation process, and
+For CA Key Pairs that are used as a CA Key Pair for a Root Certificate Starfield will:
+1.	prepare and follow a Key Generation Script;
+2.	have a Qualified Auditor witness the CA Key Pair generation process in person or, when a Qualified Auditor is unable to attend in person, record a video of the entire CA Key Pair generation process; and
 3.	have a Qualified Auditor issue a report opining that the CA followed its key ceremony during its Key and Certificate generation process and the controls used to ensure the integrity and confidentiality of the Key Pair.
 
-For other CA Key Pairs that are for the operator of the Root CA or an Affiliate of the Root CA, Starfield will prepare and follow a Key Generation Script and may have a Qualified Auditor witness the CA Key Pair generation process or record a video of the entire CA Key Pair generation process.
+For CA Key Pairs that are used as a CA Key Pair for a Subordinate Certificate Starfield will:
+1.	prepare and follow a Key Generation Script.
 
 In all cases, Starfield will:
 1.	generate the CA Key Pair in a physically secured environment as described in the CA's Certificate Policy and/or Certification Practice Statement;
@@ -2154,7 +2103,7 @@ Starfield will reject a certificate request if one or more of the following cond
 2.	There is clear evidence that the specific method used to generate the Private Key was flawed;
 3.	Starfield is aware of a demonstrated or proven method that exposes the Applicant's Private Key to compromise;
 4.	Starfield has previously been notified that the Applicant's Private Key has suffered a Key Compromise using the procedure for revocation request as described in 4.9.3	Procedure for Revocation Request.
-5.	The Public Key corresponds to an industry-demonstrated weak Private Key. For requests submitted on or after November 15, 2024, at least the following precautions SHALL be implemented:
+5.	The Public Key corresponds to an industry-demonstrated weak Private Key. At least the following precautions SHALL be implemented:
 	-	In the case of Debian weak keys vulnerability (https://wiki.debian.org/SSLkeys), Starfield will reject all keys found at https://github.com/cabforum/Debian-weak-keys/ for each key type (e.g. RSA, ECDSA) and size listed in the repository. For all other keys meeting the requirements of [BR 6.1.5](#615-key-sizes), with the exception of RSA key sizes greater than 8192 bits, Starfield will reject Debian weak keys.
 	-	In the case of ROCA vulnerability, Starfield will reject keys identified by the tools available at https://github.com/crocs-muni/roca or equivalent.
 	-	In the case of Close Primes vulnerability (https://fermatattack.secvuln.info/), Starfield will reject weak keys which can be factored within 100 rounds using Fermat’s factorization method.  
@@ -2190,34 +2139,13 @@ Starfield currently uses the following algorithms and key sizes for CA Certifica
 | Subordinate CA Certificates | SHA-256 | 2048 |
 | TLS Subscriber Certificates | SHA-256 | 2048 |
 
-Certificates issued under historical requirements met the algorithm and key size requirements specified below.
-
-#### <span id="page-58-0"></span> **6.1.5.1 Historical Root CA Certificates**
-
-|                                 | Validity period beginning on or before 31 Dec 2010 | Validity period beginning after 31 Dec 2010 |
-|---------------------------------|----------------------------------------------------|---------------------------------------------|
-| Digest algorithm                | MD5 (NOT RECOMMENDED), SHA-1, SHA-256, SHA-384 or SHA-512 | SHA-1, SHA-256, SHA-384 or SHA-512 |
-| Minimum RSA modulus size (bits) | 2048 | 2048 |
-
-#### <span id="page-58-1"></span> **6.1.5.2 Historical Subordinate CA Certificates**
-
-|                                 | Validity period beginning on or before 31 Dec 2010 and ending on or before 31 Dec 2013 | Validity period beginning after 31 Dec 2010 or ending after 31 Dec 2013 |
-|---------------------------------|-----------------------------------------------------------------------------------------|------------------------------------------------------------------------|
-| Digest algorithm                | SHA-1, SHA-256, SHA-384 or SHA-512 | SHA-1, SHA-256, SHA-384 or SHA-512 |
-| Minimum RSA modulus size (bits) | 1024 | 2048 |
-
-#### <span id="page-58-2"></span> **6.1.5.3 Historical Subscriber Certificates**
-
-|                                 | Validity period ending on or before 31 Dec 2013 | Validity period ending after 31 Dec 2013 |
-|---------------------------------|-------------------------------------------------|------------------------------------------|
-| Digest algorithm                | SHA-1, SHA-256, SHA-384 or SHA-512 | SHA-1, SHA-256, SHA-384 or SHA-512 |
-| Minimum RSA modulus size (bits) | 1024 | 2048 |
-
 # <span id="page-59-0"></span> **6.1.6 Public Key Parameters Generation and Quality Checking**
 
 Starfield generates CA Key Pairs using secure algorithms and parameters based on current research and industry standards. Starfield uses a cryptomodule that conforms to FIPS 186‐5 and provides random number generation and on‐board generation of up to 4096‐bit RSA Public Keys.
 
-Starfield checks Subscriber RSA public keys to ensure value of this public exponent equates to an odd number equal to three or more.
+Starfield checks Subscriber RSA public keys to ensure:
+the public exponent is an odd number in the range between 65537 and 2^256 - 1.
+ the modulus is an odd number, is not the power of a prime, and has no factors smaller than 752.
 
 ### <span id="page-59-1"></span> **6.1.7 Key Usage Purposes**
 
@@ -2249,7 +2177,7 @@ The escrow of CA and Subscriber private keys, for purposes of access by law enfo
 
 ### <span id="page-60-0"></span> **6.2.4 Private Key Backup**
 
-CA private keys are securely stored following the expiration of the associated CA Certificate. CA private keys are securely destroyed no later than two years after the expiration of the associated CA Certificate. HSMs containing the CA private key are zeroized and/or securely destroyed.
+CA private keys are securely stored and backed up throughout their lifecycle. CA private keys are securely destroyed no later than two years after the expiration of the associated CA Certificate. HSMs containing the CA private key are zeroized and/or securely destroyed.
 
 Subscriber private keys are not archived by the Starfield PKI.
 
@@ -2328,7 +2256,7 @@ No Stipulation.
 
 Starfield's systems maintaining CA software and data files are secured from unauthorized access. Access to production systems is limited to authorized individuals with a valid business need for such access.
 
-Starfield's production network is separated from other network components. This separation restricts network access to authorized application processes and services. Starfield maintains access controls designed to protect the production network from unauthorized internal and external access and to restrict access to production systems. Access controls include multifactor authentication.
+Starfield's production network is separated from other network components. This separation restricts network access to authorized application processes and services. Starfield maintains access controls designed to protect the production network from unauthorized internal and external access and to restrict access to production systems. Access controls include multifactor authentication. Starfield enforces multifactor authentication for all accounts capable of directly causing Certificate issuance.
 
 Starfield maintains technical and administrative controls designed to protect the confidentiality, integrity, and availability of its Certificate Systems and Certificate Management Systems. These controls include:
 
@@ -2422,10 +2350,6 @@ Extensions used in Starfield certificates are documented in Appendix A.
 
 Starfield signs certificates with the following algorithm: **sha256RSA** 1.2.840.113549.1.1.11  
 
-Starfield has historically signed some certificates with these algorithms:
-**ECDSAsha384** 1.2.840.10045.4.3.3
-**Sha1RSA** 1.2.840.113549.1.1.5
-
 ### <span id="page-63-5"></span> **7.1.4 Name Forms**
 
 #### **7.1.4.1 Name Encoding**
@@ -2441,12 +2365,12 @@ Subject attributes MUST NOT contain only metadata such as '.', '-', and ' ' (i.e
 #### <span id="page-63-6"></span> **7.1.4.2.1 Subject Alternative Name Extension**
 
 
-See the "Subject Alternative Name" fields in the applicable subsections of 10.4 End Entity SSL Certificates for details on SAN requirements for Subscriber Certificates by Certificate profile.
+See the "Subject Alternative Name" field in Section 10.4 Subscriber Certificate Profile for details on SAN requirements for Subscriber Certificates.
 
 ##### <span id="page-64-0"></span> **7.1.4.2.2 Subject Distinguished Name Fields**
 
 
-See the Subject Distinguished Name Fields" in the applicable subsections of 10.4 End Entity SSL Certificates for details on Subject Distinguished Name requirements for each Subscriber Certificate profile.
+See the Subject Distinguished Name Fields" in Section 10.4 Subscriber Certificate Profile for details on Subject Distinguished Name requirements for Subscriber Certificates.
 
 #### **7.1.4.3 Subject Information - Root Certificates and Subordinate CA Certificates**
 
@@ -2454,9 +2378,7 @@ For Root Certificates, Starfield establishes the Subject Distinguished Name as p
 
 ##### **7.1.4.3.1 Subject Distinguished Name Fields**
 
-See the "Subject Distinguished Name Fields" in the applicable subsections of 10.1 Root CA Certificates for details on Subject Distinguished Name requirements for each Root Certificate profile. 
-
-See the "Subject Distinguished Name Fields" in the applicable subsections of 10.2 Issuing CAs for details on Subject Distinguished Name requirements for each Issuing CA Certificate profile.
+See the "Subject Distinguished Name Fields" in Section 10.1 Root CA Certificate Profile and in Section 10.3 Subordinate CA Certificate Profiles. In addition, historical certificate profiles are available in our [repository](https://certs.godaddy.com/repository/).
 
 ### <span id="page-67-0"></span> **7.1.5 Name Constraints**
 
@@ -2548,6 +2470,7 @@ The following CRL profile is used for Starfield Issuing CAs.
 | Next Update                                                             | 10 or less days after<br>This Update.                                                                                                                                                                                                                                      |
 | CRL extensions |  |                                                                                                                                                                                                                                                                          |
 | CRL Number                                                              | Unique value for each CRL issued by the corresponding Issuing CA<br>certificate.                                                                                                                                                                                           |
+| Issuing Distribution Point                                                              | Present for Partitioned CRLs.  Omitted for full CRLs.                                                                                                                                                                                           |
 | Authority Key Identifier                                                | Identical to the Subject Key Identifier of signing certificate                                                                                                                                                                                                |
 | Revoked Certificates                                                    | List of information regarding revoked certificates. CRL entries<br>include:<br>•Serial Number, identifying the revoked certificate<br>•Revocation Date, including the date and time of certificate<br>revocation                                                   |
 | CRL Entry Extensions | Optional for any given CRL entry |                                                                                                                                                                                                                                                                            |
@@ -2558,7 +2481,6 @@ The following CRL profile is used for Starfield Issuing CAs.
 |  | cessationOfOperation (5) |
 |  | privilegeWithdrawn (9) |
 | Invalidity Date                                                         | A GeneralizedTime denoting the effective time when the given<br>serial number is to be considered invalid.                                                                                                                                                                 |
-
 
 ## <span id="page-70-0"></span> **7.3 OCSP Profile**
 
@@ -2666,7 +2588,7 @@ No Stipulation.
 
 ### <span id="page-74-4"></span> **9.3.1 Scope of Confidential Information**
 
-Sensitive Starfield PKI information must remain confidential to Starfield. The following information is considered confidential to Starfield and may not be disclosed:
+Sensitive Starfield PKI information must remain confidential and be protected from unauthorized disclosure. The following information is considered confidential to Starfield:
 
 - Starfield PKI policies, procedures and technical documentation supporting this CP/CPS
 - Subscriber registration records, including:
@@ -2683,7 +2605,7 @@ This CP/CPS and Certificates and CRLs issued by Starfield are not considered con
 
 ### <span id="page-74-6"></span>**9.3.3 Responsibility to Protect Confidential Information**
 
-No Stipulation.
+Starfield is responsible for protecting the confidential information identified in Section 9.3.1 from unauthorized access, use, and disclosure. Starfield maintains appropriate physical, procedural, and technical security controls, as described in Sections 5 and 6 of this CP/CPS, to protect such information.
 
 ## <span id="page-74-7"> **9.4 Privacy of Personal Information**
 
@@ -2909,15 +2831,15 @@ Any notice, demand, or request pertaining to this CP/CPS shall be communicated e
 
 ### <span id="page-84-2"></span> **9.12.1 Procedure for Amendment**
 
-No Stipulation.
+See Section 8.8.
 
 ### <span id="page-84-3"></span> **9.12.2 Notification Mechanism and Period**
 
-No Stipulation.
+See Section 8.8.
 
 ### <span id="page-84-4"></span> **9.12.3 Circumstances Under Which OID Must be Changed**
 
-No Stipulation.
+Starfield protects confidential information identified in Section 9.3.1 against unauthorized access, use, and disclosure.
 
 ## <span id="page-84-5"></span> **9.13 Dispute Resolution Provisions**
 
@@ -2971,1024 +2893,150 @@ Not applicable.
 
 # <span id="page-86-0"></span> **10 APPENDIX A – CERTIFICATE PROFILES**
 
-## <span id="page-86-1"></span> **10.1 Root CAs**
 
-### <span id="page-86-2"></span> **10.1.1 Starfield Class 2 Certification Authority**
-
-The following certificate profile is used for the Starfield Class 2 Certification Authority.
-
-| Field             | Description                                                                                                    |
-|-------------------|----------------------------------------------------------------------------------------------------------------|
-| Version           | V3                                                                                                             |
-| Serial Number     | 0 (0x0)                                                                                                        |
-| Signature Algorithm Identifier | sha1RSA (OID: 1.2.840.113549.1.1.5)                                                               |
-| Issuer            | OU=Starfield Class 2 Certification Authority<br>O=Starfield Technologies, Inc.<br>C=US                         |
-| Valid From        | June 29, 2004 17:39:16 GMT                                                                                     |
-| Valid To          | June 29, 2034 17:39:16 GMT                                                                                     |
-| Subject           | OU=Starfield Class 2 Certification Authority<br>O=Starfield Technologies, Inc.<br>C=US                         |
-| Subject Public Key Information | RSA (2048 bits)                                                                                   |
-
-| Extensions:       | Values                                                                                                         |
-|-------------------|-----------------------------------------------------------------------------------                             |
-| Basic Constraints | Subject Type=CA <br>Path Length Constraint=None                                                                |
-| Authority Key Identifier     | KeyID: bf 5f b7 d1 ce dd 1f 86 f4 5b 55 ac dc d7 10 c2 0e a9 88 e7<br>Certificate Issuer:<br>Directory Address:<br>OU=Starfield Class 2 Certification Authority<br>O=Starfield Technologies, Inc.<br>C=US<br>Certificate SerialNumber=00 |
-| Subject Key Identifier       | bf 5f b7 d1 ce dd 1f 86 f4 5b 55 ac dc d7 10 c2 0e a9 88 e7                                         |
-
-### <span id="page-87-0"></span> **10.1.2 Starfield Root Certificate Authority – G2**
-
-The following certificate profile is used for the Starfield Root Certificate Authority – G2.
-
-| Field             | Description                                                                                                    |
-|-------------------|----------------------------------------------------------------------------------------------------------------|
-| Version           | V3                                                                                                             |
-| Serial Number     | 0 (0x0)                                                                                                        |
-| Signature Algorithm Identifier | sha256RSA (OID: 1.2.840.113549.1.1.11)                                                            |
-| Issuer            | CN=Starfield Root Certificate Authority - G2<br>O=Starfield Technologies, Inc.<br>L=Scottsdale<br>S=Arizona<br>C=US |
-| Valid From        | September 1, 2009 00:00:00 GMT                                                                                    |
-| Valid To          | December 31, 2037 23:59:59 GMT                                                                                    |
-| Subject           | CN=Starfield Root Certificate Authority - G2<br>O=Starfield Technologies, Inc.<br>L=Scottsdale<br>S=Arizona<br>C=US |
-| Subject Public Key Information | RSA (2048 bits)                                                                                   |
-
-| Extensions:                  | Values                                                                                              |
-|------------------------------|-----------------------------------------------------------------------------------                  |
-| Basic Constraints (critical) | Subject Type=CA <br>Path Length Constraint=None                                                     |
-| Key Usage (critical)         | keyCertSign, cRLSign                                                                                |
-| Authority Key Identifier     | 7c 0c 32 1f a7 d9 30 7f c4 7d 68 a3 62 a8 a1 ce ab 07 5b 27                                         |
-| Subject Key Identifier       | 7c 0c 32 1f a7 d9 30 7f c4 7d 68 a3 62 a8 a1 ce ab 07 5b 27                                         |   
-
-### <span id="page-87-1"></span> **10.1.3 Go Daddy Class 2 Certification Authority**
-
-The following certificate profile is used for the Go Daddy Class 2 Certification Authority.
-
-| Field             | Description                                                                                                    |
-|-------------------|----------------------------------------------------------------------------------------------------------------|
-| Version           | V3                                                                                                             |
-| Serial Number     | 0 (0x0)                                                                                                        |
-| Signature Algorithm Identifier | sha1RSA (OID: 1.2.840.113549.1.1.5)                                                               |
-| Issuer            | OU=Go Daddy Class 2 Certification Authority<br>O=The Go Daddy Group, Inc.<br>C=US                              |
-| Valid From        | June 29, 2004 17:06:20 GMT                                                                                     |
-| Valid To          | June 29, 2034 17:06:20 GMT                                                                                     |
-| Subject           | OU=Go Daddy Class 2 Certification Authority<br>O=The Go Daddy Group, Inc.<br>C=US                              |
-| Subject Public Key Information | RSA (2048 bits)                                                                                   |
-
-| Extensions:       | Values                                                                                                         |
-|-------------------|-----------------------------------------------------------------------------------                             |
-| Basic Constraints | Subject Type=CA <br>Path Length Constraint=None                                                                |
-| Authority Key Identifier     | KeyID: d2 c4 b0 d2 91 d4 4c 11 71 b3 61 cb 3d a1 fe dd a8 6a d4 e3<br>Certificate Issuer:<br>Directory Address:<br>OU=Go Daddy Class 2 Certification Authority<br>O=The Go Daddy Group, Inc.<br>C=US<br>Certificate SerialNumber=00 |
-| Subject Key Identifier       | d2 c4 b0 d2 91 d4 4c 11 71 b3 61 cb 3d a1 fe dd a8 6a d4 e3                                         |
-
-### <span id="page-88-0"></span> **10.1.4 Go Daddy Root Certificate Authority – G2**
-
-The following certificate profile is used for the Go Daddy Root Certificate Authority – G2.
-
-| Field             | Description                                                                                                    |
-|-------------------|----------------------------------------------------------------------------------------------------------------|
-| Version           | V3                                                                                                             |
-| Serial Number     | 0 (0x0)                                                                                                        |
-| Signature Algorithm Identifier | sha256RSA (OID: 1.2.840.113549.1.1.11)                                                            |
-| Issuer            | CN=Go Daddy Root Certificate Authority - G2<br>O=GoDaddy.com, Inc.<br>L=Scottsdale<br>S=Arizona<br>C=US        |
-| Valid From        | September 1, 2009 00:00:00 GMT                                                                                 |
-| Valid To          | December 31, 2037 23:59:59 GMT                                                                                 |
-| Subject           | CN=Go Daddy Root Certificate Authority - G2<br>O=GoDaddy.com, Inc.<br>L=Scottsdale<br>S=Arizona<br>C=US        |
-| Subject Public Key Information | RSA (2048 bits)                                                                                   |
-
-| Extensions:       | Values                                                                                                         |
-|-------------------|-----------------------------------------------------------------------------------                             |
-| Basic Constraints (critical) | Subject Type=CA <br>Path Length Constraint=None                                                     |
-| Key Usage (critical)         | keyCertSign, cRLSign                                                                                |
-| Authority Key Identifier     | 3a 9a 85 07 10 67 28 b6 ef f6 bd 05 41 6e 20 c1 94 da 0f de                                         |
-| Subject Key Identifier       | 3a 9a 85 07 10 67 28 b6 ef f6 bd 05 41 6e 20 c1 94 da 0f de                                         |   
-
-### <span id="page-89-0"></span> **10.1.5 Starfield Services Root Certification Authority**
-
-The following certificate profile is used for the Starfield Services Root Certification Authority.
-
-| Field             | Description                                                                                                    |
-|-------------------|----------------------------------------------------------------------------------------------------------------|
-| Version           | V3                                                                                                             |
-| Serial Number     | 0 (0x0)                                                                                                        |
-| Signature Algorithm Identifier | sha1RSA (OID: 1.2.840.113549.1.1.5)                                                               |
-| Issuer            | OU=Starfield Services Root Certification Authority<br>OU=http://certificates.starfieldtech.com/repository/<br>O=Starfield Technologies, Inc.<br>L=Scottsdale<br>S=Arizona<br>C=US |
-| Valid From        | June 2, 2008 00:00:00 GMT                                                                                      |
-| Valid To          | December 31, 2029 23:59:59 GMT                                                                                 |
-| Subject           | OU=Starfield Services Root Certification Authority<br>OU=http://certificates.starfieldtech.com/repository/<br>O=Starfield Technologies, Inc.<br>L=Scottsdale<br>S=Arizona<br>C=US |
-| Subject Public Key Information | RSA (2048 bits)                                                                                   |
-
-| Extensions:       | Values                                                                                                         |
-|-------------------|-----------------------------------------------------------------------------------                             |
-| Basic Constraints (critical) | Subject Type=CA <br>Path Length Constraint=None                                                     |
-| Key Usage (critical)         | keyCertSign, cRLSign                                                                                |
-| Authority Key Identifier     | b4 c6 7f 1a 43 cc 9b 75 5d 2f c4 4b f2 8b 98 10 e9 f1 51 10                                         |
-| Subject Key Identifier       | b4 c6 7f 1a 43 cc 9b 75 5d 2f c4 4b f2 8b 98 10 e9 f1 51 10                                         |
-
-### <span id="page-89-1"></span> **10.1.6 GoDaddy Root Certificate Authority - G5 (Historical)**
-
-The following certificate profile is used for the GoDaddy Root Certificate Authority - G5.
-
- Field              | Description                                                                                                    |
-|-------------------|----------------------------------------------------------------------------------------------------------------|
-| Version           | V3                                                                                                             |
-| Serial Number     | 13:7f:6d:56:eb:b7:14:c0:cf:c6:2d:bd:61:85:a0:42                                                                |
-| Signature Algorithm Identifier | sha256RSA (OID: 1.2.840.113549.1.1.11)                                                            |
-| Issuer            | CN=Go Daddy Root Certificate Authority – G5<br>O=GoDaddy.com, Inc.<br>C=US                                     |
-| Valid From        | June 21, 2022 00:00:00 GMT                                                                                     |
-| Valid To          | June 21, 2042 00:00:00 GMT                                                                                     |
-| Subject           | CN=Go Daddy Root Certificate Authority – G5<br>O=GoDaddy.com, Inc.<br>C=US                                     |
-| Subject Public Key Information | RSA (4096 bits)                                                                                   |
-
-| Extensions:       | Values                                                                                                         |
-|-------------------|-----------------------------------------------------------------------------------                             |
-| Basic Constraints (critical) | Subject Type=CA <br>Path Length Constraint=None                                                     |
-| Key Usage (critical)         | keyCertSign, cRLSign                                                                                |
-| Authority Key Identifier     | CF:CF:BB:19:B2:9F:F8:CB:F5:C2:9E:63:84:B1:7B:E6:17:07:31:58                                         |
-| Subject Key Identifier       | CF:CF:BB:19:B2:9F:F8:CB:F5:C2:9E:63:84:B1:7B:E6:17:07:31:58                                         |   
-
-### <span id="page-90-0"></span> **10.1.7 Starfield Root Certificate Authority - G5 (Historical)**
-
-The following certificate profile is used for the Starfield Root Certificate Authority - G5.
-
- Field              | Description                                                                                                    |
-|-------------------|----------------------------------------------------------------------------------------------------------------|
-| Version           | V3                                                                                                             |
-| Serial Number     | f0:f8:38:64:b9:0f:43:32:d1:bf:cb:19:1c:ae:8a:32                                                                |
-| Signature Algorithm Identifier | sha256RSA (OID: 1.2.840.113549.1.1.11)                                                            |
-| Issuer            | CN=Starfield Root Certificate Authority – G5<br>O=Starfield Technologies, Inc.<br>C=US                         |
-| Valid From        | June 21, 2022 00:00:00 GMT                                                                                     |
-| Valid To          | June 21, 2042 00:00:00 GMT                                                                                     |
-| Subject           | CN=Starfield Root Certificate Authority – G5<br>O=Starfield Technologies, Inc.<br>C=US                         |
-| Subject Public Key Information | RSA (4096 bits)                                                                                   |
-
-| Extensions:       | Values                                                                                                         |
-|-------------------|-----------------------------------------------------------------------------------                             |
-| Basic Constraints (critical) | Subject Type=CA <br>Path Length Constraint=None                                                     |
-| Key Usage (critical)         | keyCertSign, cRLSign                                                                                |
-| Authority Key Identifier     | E3:11:A7:2D:79:1E:3D:11:54:C3:69:2D:6B:07:A9:F8:05:03:D9:30                                         |
-| Subject Key Identifier       | E3:11:A7:2D:79:1E:3D:11:54:C3:69:2D:6B:07:A9:F8:05:03:D9:30                                         |  
-
-### <span id="page-90-1"></span> **10.1.8 GoDaddy Root Certificate Authority – G6 (Historical)**
-
-The following certificate profile is used for the GoDaddy Root Certificate Authority – G6.
-
- Field              | Description                                                                                                    |
-|-------------------|----------------------------------------------------------------------------------------------------------------|
-| Version           | V3                                                                                                             |
-| Serial Number     | 18:3c:e3:59:e1:7c:f2:86:8c:65:a7:0a:46:e0:5c:c3                                                                |
-| Signature Algorithm Identifier | ecdsa-with-SHA384 (OID: 1.2.840.10045.4.3.3)                                                      |
-| Issuer            | CN=Go Daddy Root Certificate Authority – G6<br>O=GoDaddy.com, Inc.<br>C=US                                     |
-| Valid From        | June 21, 2022 00:00:00 GMT                                                                                     |
-| Valid To          | June 21, 2052 00:00:00 GMT                                                                                     |
-| Subject           | CN=Go Daddy Root Certificate Authority – G6<br>O=GoDaddy.com, Inc.<br>C=US                                     |
-| Subject Public Key Information | ECC, NIST P-384                                                                                   |
-
-| Extensions:       | Values                                                                                                         |
-|-------------------|-----------------------------------------------------------------------------------                             |
-| Basic Constraints (critical) | Subject Type=CA <br>Path Length Constraint=None                                                     |
-| Key Usage (critical)         | keyCertSign, cRLSign                                                                                |
-| Authority Key Identifier     | 59:C1:AE:05:B3:82:9E:CB:31:C3:F5:9B:E3:18:BC:DD:C6:23:A9:BF                                         |
-| Subject Key Identifier       | 59:C1:AE:05:B3:82:9E:CB:31:C3:F5:9B:E3:18:BC:DD:C6:23:A9:BF                                         | 
-
-### <span id="page-91-0"></span> **10.1.9 Starfield Root Certificate Authority - G6 (Historical)**
-
-The following certificate profile is used for the Starfield Root Certificate Authority - G6.
-
- Field              | Description                                                                                                    |
-|-------------------|----------------------------------------------------------------------------------------------------------------|
-| Version           | V3                                                                                                             |
-| Serial Number     | 54:27:7b:51:ae:50:1f:7e:a4:51:82:3e:36:06:db:7c                                                                |
-| Signature Algorithm Identifier | ecdsa-with-SHA384 (OID: 1.2.840.10045.4.3.3)                                                      |
-| Issuer            | CN=Starfield Root Certificate Authority – G6<br>O=Starfield Technologies, Inc.<br>C=US                         |
-| Valid From        | June 21, 2022 00:00:00 GMT                                                                                     |
-| Valid To          | June 21, 2052 00:00:00 GMT                                                                                     |
-| Subject           | CN=Starfield Root Certificate Authority – G6<br>O=Starfield Technologies, Inc.<br>C=US                         |
-| Subject Public Key Information | ECC, NIST P-384                                                                                   |
-
-| Extensions:       | Values                                                                                                         |
-|-------------------|-----------------------------------------------------------------------------------                             |
-| Basic Constraints (critical) | Subject Type=CA <br>Path Length Constraint=None                                                     |
-| Key Usage (critical)         | keyCertSign, cRLSign                                                                                |
-| Authority Key Identifier     | 1B:C1:8D:B1:2B:19:78:D7:FF:21:82:0C:DE:60:B8:54:0D:7A:93:CC                                         |
-| Subject Key Identifier       | 1B:C1:8D:B1:2B:19:78:D7:FF:21:82:0C:DE:60:B8:54:0D:7A:93:CC                                         | 
-
-### <span id="page-91-1"></span> **10.1.10 GoDaddy TLS Root CA - R1**
-
-The following certificate profile is used for the GoDaddy TLS Root CA - R1.
-
-Starfield will rotate the GoDaddy TLS Root CA - R1 every 5 years.
-
- Field              | Description                                                                                                    |
-|-------------------|----------------------------------------------------------------------------------------------------------------|
-| Version           | V3                                                                                                             |
-| Serial Number     | da:62:ff:9e:26:19:b1:25:7a:48:09:36:8e:e8:e3:f7                                                              |
-| Signature Algorithm Identifier | sha256RSA (OID: 1.2.840.113549.1.1.11).                                                           |
-| Issuer            | CN=GoDaddy TLS Root CA - R1<br>O=GoDaddy.com<br>C=US                                     |
-| Valid From        | August 28, 2025 12:00:00 GMT                                                                                   |
-| Valid To          | August 24, 2040 11:59:59 GMT                                                                                   |
-| Subject           | CN=GoDaddy TLS Root CA - R1<br>O=GoDaddy.com<br>C=US                                     |
-| Subject Public Key Information | RSA (4096 bits)                                                                                  |
-
-| Extensions:       | Values                                                                                                         |
-|-------------------|-----------------------------------------------------------------------------------                             |
-| Basic Constraints (critical) | Subject Type=CA <br>Path Length Constraint=None                                                     |
-| Key Usage (critical)         | Digital Signature, Certificate Signing, CRL Signing                                                                                |
-| Authority Key Identifier     | EC:52:11:95:70:73:19:C8:DE:CA:48:43:97:4B:1C:35:24:22:43:50                                         |
-| Subject Key Identifier       | EC:52:11:95:70:73:19:C8:DE:CA:48:43:97:4B:1C:35:24:22:43:50                                         | 
-
-### <span id="page-91-2"></span> **10.1.11 Starfield TLS Root CA - R1**
-
-The following certificate profile is used for the Starfield TLS Root CA - R1.
-
-Starfield will rotate the Starfield TLS Root CA - R1 every 5 years.
-
- Field              | Description                                                                                                    |
-|-------------------|----------------------------------------------------------------------------------------------------------------|
-| Version           | V3                                                                                                             |
-| Serial Number     | fc:e2:8f:24:9c:bb:80:89:b5:b3:84:ec:8f:c3:3a:1e                                                               |
-| Signature Algorithm Identifier | sha256RSA (OID: 1.2.840.113549.1.1.11).                                                           |
-| Issuer            | CN=Starfield TLS Root CA - R1<br>O=Starfield Technologies<br>C=US                         |
-| Valid From        | August 27, 2025 12:00:00 GMT                                                                                   |
-| Valid To          | August 23, 2040 11:59:59 GMT                                                                                   |
-| Subject           | CN=Starfield TLS Root CA - R1<br>O=Starfield Technologies<br>C=US                         |
-| Subject Public Key Information | RSA (4096 bits)                                                                                   |
-
-| Extensions:       | Values                                                                                                         |
-|-------------------|-----------------------------------------------------------------------------------                             |
-| Basic Constraints (critical) | Subject Type=CA <br>Path Length Constraint=None                                                     |
-| Key Usage (critical)         | Digital Signature, Certificate Signing, CRL Signing                                                                               |
-| Authority Key Identifier     | 65:79:A6:5B:CD:9B:07:16:A5:40:86:B7:49:8E:22:47:C6:0B:DE:4B                                         |
-| Subject Key Identifier       | 65:79:A6:5B:CD:9B:07:16:A5:40:86:B7:49:8E:22:47:C6:0B:DE:4B                                         |  
-
-## <span id="page-92-0"></span> **10.2 Issuing CAs**
-
-### <span id="page-92-1"></span> **10.2.1 Starfield Issuing CA - G1 (Historical)**
-
-The following certificate profile was used for the Starfield Issuing CA - G1.
-
- Field              | Description                                                                                                    |
-|-------------------|----------------------------------------------------------------------------------------------------------------|
-| Version           | V3                                                                                                             |
-| Serial Number     | 02:01                                                                                                          |
-| Signature Algorithm Identifier | sha1RSA (OID: 1.2.840.113549.1.1.5)                                                           |
-| Issuer            | OU=Starfield Class 2 Certification Authority<br>O=Starfield Technologies, Inc.<br>C=US                        |
-| Valid From        | November 16, 2006 01:15:40 GMT                                                                                 |
-| Valid To          | November 16, 2026 01:15:40 GMT                                                                                 |
-| Revoked          | September 17, 2026 17:58:59 GMT                                                                                 |
-| Subject           | CN=Starfield Secure Certification Authority<br>serialNumber=10688435<br>OU=http://certificates.starfieldtech.com/repository<br>O=Starfield Technologies, Inc.<br>L=Scottsdale<br>ST=Arizona<br>C=US |
-| Subject Public Key Information | RSA (2048 bits)                                                                                   |
-
-| Extensions:                  | Values                                                                                              |
-|------------------------------|-----------------------------------------------------------------------------------                  |
-| Basic Constraints (critical) | Subject Type=CA<br>Path Length Constraint=0                                                         |
-| Key Usage (critical)         | Certificate Sign, CRL Sign                                                                          |
-| Certificate Policies         | Policy: Any Policy (2.5.29.32.0)<br>CPS: http://certificates.starfieldtech.com/repository          |
-| CRL Distribution Points      | http://certificates.starfieldtech.com/repository/sfroot.crl                                        |
-| Authority Information Access | OCSP: http://ocsp.starfieldtech.com                                                                 |
-| Authority Key Identifier     | BF:5F:B7:D1:CE:DD:1F:86:F4:5B:55:AC:DC:D7:10:C2:0E:A9:88:E7                                       |
-| Subject Key Identifier       | 49:4B:52:27:D1:1B:BC:F2:A1:21:6A:62:7B:51:42:7A:8A:D7:D5:56                                       |
-
-### <span id="page-92-2"></span> **10.2.2 Starfield Issuing CA - G2**
-
-The following certificate profile is used for the Starfield Issuing CA - G2. While still in use for the purposes of CRL and OCSP, no new certificates are being issued under this Certificate.
-
- Field              | Description                                                                                                    |
-|-------------------|----------------------------------------------------------------------------------------------------------------|
-| Version           | V3                                                                                                             |
-| Serial Number     | 07                                                                                                             |
-| Signature Algorithm Identifier | sha256RSA (OID: 1.2.840.113549.1.1.11)                                                        |
-| Issuer            | CN=Starfield Root Certificate Authority - G2<br>O=Starfield Technologies, Inc.<br>L=Scottsdale<br>ST=Arizona<br>C=US |
-| Valid From        | May 3, 2011 07:00:00 GMT                                                                                       |
-| Valid To          | May 3, 2031 07:00:00 GMT                                                                                       |
-| Subject           | CN=Starfield Secure Certificate Authority - G2<br>OU=http://certs.starfieldtech.com/repository/<br>O=Starfield Technologies, Inc.<br>L=Scottsdale<br>ST=Arizona<br>C=US |
-| Subject Public Key Information | RSA (2048 bits)                                                                                   |
-
-| Extensions:                  | Values                                                                                              |
-|------------------------------|-----------------------------------------------------------------------------------                  |
-| Basic Constraints (critical) | Subject Type=CA<br>Path Length Constraint=None                                                      |
-| Key Usage (critical)         | Certificate Sign, CRL Sign                                                                          |
-| Certificate Policies         | Policy: Any Policy (2.5.29.32.0)<br>CPS: https://certs.starfieldtech.com/repository/               |
-| CRL Distribution Points      | http://crl.starfieldtech.com/sfroot-g2.crl                                                         |
-| Authority Information Access | OCSP: http://ocsp.starfieldtech.com/                                                                |
-| Authority Key Identifier     | 7C:0C:32:1F:A7:D9:30:7F:C4:7D:68:A3:62:A8:A1:CE:AB:07:5B:27                                       |
-| Subject Key Identifier       | 25:45:81:68:50:26:38:3D:3B:2D:2C:BE:CD:6A:D9:B6:3D:B3:66:63                                       |
-
-### <span id="page-92-3"></span> **10.2.3 Starfield TLS Issuing CA DV - R1v1**
-
-The following certificate profile is used for the Starfield TLS Issuing CA DV - R1v1.
-
- Field              | Description                                                                                                    |
-|-------------------|----------------------------------------------------------------------------------------------------------------|
-| Version           | V3                                                                                                             |
-| Serial Number     | c5:e2:25:a1:0d:f6:78:04:ec:53:05:dc:f3:8e:52:34                                                               |
-| Signature Algorithm Identifier | sha256RSA (OID: 1.2.840.113549.1.1.11)                                                        |
-| Issuer            | CN=Starfield TLS Root CA - R1<br>O=Starfield Technologies<br>C=US                                             |
-| Valid From        | August 27, 2025 12:00:00 GMT                                                                                   |
-| Valid To          | August 23, 2040 11:59:59 GMT                                                                                   |
-| Subject           | CN=Starfield TLS Intermediate CA DV - R1v1<br>O=Starfield Technologies<br>C=US                                |
-| Subject Public Key Information | RSA (4096 bits)                                                                                   |
-
-| Extensions:                  | Values                                                                                              |
-|------------------------------|-----------------------------------------------------------------------------------                  |
-| Basic Constraints (critical) | Subject Type=CA<br>Path Length Constraint=0                                                         |
-| Key Usage (critical)         | Digital Signature, Certificate Sign, CRL Sign                                                       |
-| Extended Key Usage           | TLS Web Server Authentication                                                                       |
-| Certificate Policies         | Policy: 2.23.140.1.2.1 (CA/Browser Forum Domain Validated)                                         |
-| CRL Distribution Points      | http://crl.starfieldtech.com/sf_tls_root-r1.crl                                                    |
-| Authority Information Access | CA Issuers: http://certificates.starfieldtech.com/repository/sf_tls_root-r1.crt                    |
-| Authority Key Identifier     | 65:79:A6:5B:CD:9B:07:16:A5:40:86:B7:49:8E:22:47:C6:0B:DE:4B                                       |
-| Subject Key Identifier       | 99:B4:6D:DD:8D:0C:6D:FA:2D:A0:9F:22:21:E8:73:C2:18:BC:85:D9                                       |
-
-### <span id="page-92-4"></span> **10.2.4 Starfield TLS Issuing CA OV - R1v1**
-
-The following certificate profile is used for the Starfield TLS Issuing CA OV - R1v1.
-
- Field              | Description                                                                                                    |
-|-------------------|----------------------------------------------------------------------------------------------------------------|
-| Version           | V3                                                                                                             |
-| Serial Number     | 6b:0d:59:be:8a:8e:58:45:e0:56:e1:16:8b:0c:43:36                                                               |
-| Signature Algorithm Identifier | sha256RSA (OID: 1.2.840.113549.1.1.11)                                                        |
-| Issuer            | CN=Starfield TLS Root CA - R1<br>O=Starfield Technologies<br>C=US                                             |
-| Valid From        | August 27, 2025 12:00:00 GMT                                                                                   |
-| Valid To          | August 23, 2040 11:59:59 GMT                                                                                   |
-| Subject           | CN=Starfield TLS Intermediate CA OV - R1v1<br>O=Starfield Technologies<br>C=US                                |
-| Subject Public Key Information | RSA (4096 bits)                                                                                   |
-
-| Extensions:                  | Values                                                                                              |
-|------------------------------|-----------------------------------------------------------------------------------                  |
-| Basic Constraints (critical) | Subject Type=CA<br>Path Length Constraint=0                                                         |
-| Key Usage (critical)         | Digital Signature, Certificate Sign, CRL Sign                                                       |
-| Extended Key Usage           | TLS Web Server Authentication                                                                       |
-| Certificate Policies         | Policy: 2.23.140.1.2.2 (CA/Browser Forum Organization Validated)                                   |
-| CRL Distribution Points      | http://crl.starfieldtech.com/sf_tls_root-r1.crl                                                    |
-| Authority Information Access | CA Issuers: http://certificates.starfieldtech.com/repository/sf_tls_root-r1.crt                    |
-| Authority Key Identifier     | 65:79:A6:5B:CD:9B:07:16:A5:40:86:B7:49:8E:22:47:C6:0B:DE:4B                                       |
-| Subject Key Identifier       | 37:16:27:88:47:9E:A4:61:2A:3C:E5:3C:26:74:84:A9:50:AA:54:88                                       |
-
-### <span id="page-92-5"></span> **10.2.5 Starfield TLS Issuing CA EV - R1v1**
-
-The following certificate profile is used for the Starfield TLS Issuing CA EV - R1v1.
-
- Field              | Description                                                                                                    |
-|-------------------|----------------------------------------------------------------------------------------------------------------|
-| Version           | V3                                                                                                             |
-| Serial Number     | 71:71:28:19:f1:78:61:1b:06:0c:dd:bc:09:7f:78:e5                                                               |
-| Signature Algorithm Identifier | sha256RSA (OID: 1.2.840.113549.1.1.11)                                                        |
-| Issuer            | CN=Starfield TLS Root CA - R1<br>O=Starfield Technologies<br>C=US                                             |
-| Valid From        | August 27, 2025 12:00:00 GMT                                                                                   |
-| Valid To          | August 23, 2040 11:59:59 GMT                                                                                   |
-| Subject           | CN=Starfield TLS Intermediate CA EV - R1v1<br>O=Starfield Technologies<br>C=US                                |
-| Subject Public Key Information | RSA (4096 bits)                                                                                   |
-
-| Extensions:                  | Values                                                                                              |
-|------------------------------|-----------------------------------------------------------------------------------                  |
-| Basic Constraints (critical) | Subject Type=CA<br>Path Length Constraint=0                                                         |
-| Key Usage (critical)         | Digital Signature, Certificate Sign, CRL Sign                                                       |
-| Extended Key Usage           | TLS Web Server Authentication                                                                       |
-| Certificate Policies         | Policy: 2.23.140.1.1 (CA/Browser Forum Extended Validation)                                        |
-| CRL Distribution Points      | http://crl.starfieldtech.com/sf_tls_root-r1.crl                                                    |
-| Authority Information Access | CA Issuers: http://certificates.starfieldtech.com/repository/sf_tls_root-r1.crt                    |
-| Authority Key Identifier     | 65:79:A6:5B:CD:9B:07:16:A5:40:86:B7:49:8E:22:47:C6:0B:DE:4B                                       |
-| Subject Key Identifier       | 80:E5:60:C4:34:B4:67:A8:C3:37:15:86:FD:E4:F2:0A:3F:E0:85:37                                       |
-
-### <span id="page-92-6"></span> **10.2.6 GoDaddy Issuing CA - G1 (Historical)**
-
-The following certificate profile was used for the GoDaddy Issuing CA - G1.
-
- Field              | Description                                                                                                    |
-|-------------------|----------------------------------------------------------------------------------------------------------------|
-| Version           | V3                                                                                                             |
-| Serial Number     | 03:01                                                                                                          |
-| Signature Algorithm Identifier | sha1RSA (OID: 1.2.840.113549.1.1.5)                                                           |
-| Issuer            | OU=Go Daddy Class 2 Certification Authority<br>O=The Go Daddy Group, Inc.<br>C=US                             |
-| Valid From        | November 16, 2006 01:54:37 GMT                                                                                 |
-| Valid To          | November 16, 2026 01:54:37 GMT                                                                                 |
-| Revoked          | September 17, 2026 17:58:59 GMT                                                                                 |
-| Subject           | CN=Go Daddy Secure Certification Authority<br>serialNumber=07969287<br>OU=http://certificates.godaddy.com/repository<br>O=GoDaddy.com, Inc.<br>L=Scottsdale<br>ST=Arizona<br>C=US |
-| Subject Public Key Information | RSA (2048 bits)                                                                                   |
-
-| Extensions:                  | Values                                                                                              |
-|------------------------------|-----------------------------------------------------------------------------------                  |
-| Basic Constraints (critical) | Subject Type=CA<br>Path Length Constraint=0                                                         |
-| Key Usage (critical)         | Certificate Sign, CRL Sign                                                                          |
-| Certificate Policies         | Policy: Any Policy (2.5.29.32.0)<br>CPS: http://certificates.godaddy.com/repository                |
-| CRL Distribution Points      | http://certificates.godaddy.com/repository/gdroot.crl                                              |
-| Authority Information Access | OCSP: http://ocsp.godaddy.com                                                                       |
-| Authority Key Identifier     | D2:C4:B0:D2:91:D4:4C:11:71:B3:61:CB:3D:A1:FE:DD:A8:6A:D4:E3                                       |
-| Subject Key Identifier       | FD:AC:61:32:93:6C:45:D6:E2:EE:85:5F:9A:BA:E7:76:99:68:CC:E7                                       |
-
-### <span id="page-92-7"></span> **10.2.7 GoDaddy Issuing CA - G2**
-
-The following certificate profile is used for the GoDaddy Issuing CA - G2.  While still in use for the purposes of CRL and OCSP, no new certificates are being issued under this Certificate.
-
- Field              | Description                                                                                                    |
-|-------------------|----------------------------------------------------------------------------------------------------------------|
-| Version           | V3                                                                                                             |
-| Serial Number     | 07                                                                                                             |
-| Signature Algorithm Identifier | sha256RSA (OID: 1.2.840.113549.1.1.11)                                                        |
-| Issuer            | CN=Go Daddy Root Certificate Authority - G2<br>O=GoDaddy.com, Inc.<br>L=Scottsdale<br>ST=Arizona<br>C=US      |
-| Valid From        | May 3, 2011 07:00:00 GMT                                                                                       |
-| Valid To          | May 3, 2031 07:00:00 GMT                                                                                       |
-| Subject           | CN=Go Daddy Secure Certificate Authority - G2<br>OU=http://certs.godaddy.com/repository/<br>O=GoDaddy.com, Inc.<br>L=Scottsdale<br>ST=Arizona<br>C=US |
-| Subject Public Key Information | RSA (2048 bits)                                                                                   |
-
-| Extensions:                  | Values                                                                                              |
-|------------------------------|-----------------------------------------------------------------------------------                  |
-| Basic Constraints (critical) | Subject Type=CA<br>Path Length Constraint=None                                                      |
-| Key Usage (critical)         | Certificate Sign, CRL Sign                                                                          |
-| Certificate Policies         | Policy: Any Policy (2.5.29.32.0)<br>CPS: https://certs.godaddy.com/repository/                     |
-| CRL Distribution Points      | http://crl.godaddy.com/gdroot-g2.crl                                                               |
-| Authority Information Access | OCSP: http://ocsp.godaddy.com/                                                                      |
-| Authority Key Identifier     | 3A:9A:85:07:10:67:28:B6:EF:F6:BD:05:41:6E:20:C1:94:DA:0F:DE                                       |
-| Subject Key Identifier       | 40:C2:BD:27:8E:CC:34:83:30:A2:33:D7:FB:6C:B3:F0:B4:2C:80:CE                                       |
-
-### <span id="page-92-8"></span> **10.2.8 GoDaddy TLS Issuing CA DV - R1v1**
-
-The following certificate profile is used for the GoDaddy TLS Issuing CA DV - R1v1.
-
- Field              | Description                                                                                                    |
-|-------------------|----------------------------------------------------------------------------------------------------------------|
-| Version           | V3                                                                                                             |
-| Serial Number     | 8a:aa:80:51:5c:0b:c6:88:c7:95:5d:70:f2:77:58:ac                                                               |
-| Signature Algorithm Identifier | sha256RSA (OID: 1.2.840.113549.1.1.11)                                                        |
-| Issuer            | CN=GoDaddy TLS Root CA - R1<br>O=GoDaddy.com<br>C=US                                                          |
-| Valid From        | August 28, 2025 12:00:00 GMT                                                                                   |
-| Valid To          | August 24, 2040 11:59:59 GMT                                                                                   |
-| Subject           | CN=GoDaddy TLS Intermediate CA DV - R1v1<br>O=GoDaddy.com<br>C=US                                             |
-| Subject Public Key Information | RSA (4096 bits)                                                                                   |
-
-| Extensions:                  | Values                                                                                              |
-|------------------------------|-----------------------------------------------------------------------------------                  |
-| Basic Constraints (critical) | Subject Type=CA<br>Path Length Constraint=0                                                         |
-| Key Usage (critical)         | Digital Signature, Certificate Sign, CRL Sign                                                       |
-| Extended Key Usage           | TLS Web Server Authentication                                                                       |
-| Certificate Policies         | Policy: 2.23.140.1.2.1 (CA/Browser Forum Domain Validated)                                         |
-| CRL Distribution Points      | http://crl.godaddy.com/gd_tls_root-r1.crl                                                          |
-| Authority Information Access | CA Issuers: http://certificates.godaddy.com/repository/gd_tls_root-r1.crt           |
-| Authority Key Identifier     | EC:52:11:95:70:73:19:C8:DE:CA:48:43:97:4B:1C:35:24:22:43:50                                        |
-| Subject Key Identifier       | 89:EB:E7:1D:79:C3:BE:DB:3F:DC:8E:20:B0:FB:E4:1E:7C:39:F6:2B                                       |
-
-### <span id="page-92-9"></span> **10.2.9 GoDaddy TLS Issuing CA OV - R1v1**
-
-The following certificate profile is used for the GoDaddy TLS Issuing CA OV - R1v1.
-
- Field              | Description                                                                                                    |
-|-------------------|----------------------------------------------------------------------------------------------------------------|
-| Version           | V3                                                                                                             |
-| Serial Number     | fd:61:42:d5:58:ad:39:6c:14:bb:97:0c:ae:a7:10:5b                                                               |
-| Signature Algorithm Identifier | sha256RSA (OID: 1.2.840.113549.1.1.11)                                                        |
-| Issuer            | CN=GoDaddy TLS Root CA - R1<br>O=GoDaddy.com<br>C=US                                                          |
-| Valid From        | August 28, 2025 12:00:00 GMT                                                                                   |
-| Valid To          | August 24, 2040 11:59:59 GMT                                                                                   |
-| Subject           | CN=GoDaddy TLS Intermediate CA OV - R1v1<br>O=GoDaddy.com<br>C=US                                             |
-| Subject Public Key Information | RSA (4096 bits)                                                                                   |
-
-| Extensions:                  | Values                                                                                              |
-|------------------------------|-----------------------------------------------------------------------------------                  |
-| Basic Constraints (critical) | Subject Type=CA<br>Path Length Constraint=0                                                         |
-| Key Usage (critical)         | Digital Signature, Certificate Sign, CRL Sign                                                       |
-| Extended Key Usage           | TLS Web Server Authentication                                                                       |
-| Certificate Policies         | Policy: 2.23.140.1.2.2 (CA/Browser Forum Organization Validated)                                   |
-| CRL Distribution Points      | http://crl.godaddy.com/gd_tls_root-r1.crl                                                          |
-| Authority Information Access | CA Issuers: http://certificates.godaddy.com/repository/gd_tls_root-r1.crt                          |
-| Authority Key Identifier     | EC:52:11:95:70:73:19:C8:DE:CA:48:43:97:4B:1C:35:24:22:43:50                                        |
-| Subject Key Identifier       | 52:6B:9B:67:56:5C:86:69:19:D0:61:CA:2B:68:CC:B8:34:09:81:C2                                       |
-
-### <span id="page-92-10"></span> **10.2.10 GoDaddy TLS Issuing CA EV - R1v1**
-
-The following certificate profile is used for the GoDaddy TLS Issuing CA EV - R1v1.
-
- Field              | Description                                                                                                    |
-|-------------------|----------------------------------------------------------------------------------------------------------------|
-| Version           | V3                                                                                                             |
-| Serial Number     | 88:6c:12:37:be:29:f4:34:a9:04:96:44:64:e5:b8:17                                                               |
-| Signature Algorithm Identifier | sha256RSA (OID: 1.2.840.113549.1.1.11)                                                        |
-| Issuer            | CN=GoDaddy TLS Root CA - R1<br>O=GoDaddy.com<br>C=US                                                          |
-| Valid From        | August 28, 2025 12:00:00 GMT                                                                                   |
-| Valid To          | August 24, 2040 11:59:59 GMT                                                                                   |
-| Subject           | CN=GoDaddy TLS Intermediate CA EV - R1v1<br>O=GoDaddy.com<br>C=US                                             |
-| Subject Public Key Information | RSA (4096 bits)                                                                                   |
-
-| Extensions:                  | Values                                                                                              |
-|------------------------------|-----------------------------------------------------------------------------------                  |
-| Basic Constraints (critical) | Subject Type=CA<br>Path Length Constraint=0                                                         |
-| Key Usage (critical)         | Digital Signature, Certificate Sign, CRL Sign                                                       |
-| Extended Key Usage           | TLS Web Server Authentication                                                                       |
-| Certificate Policies         | Policy: 2.23.140.1.1 (CA/Browser Forum Extended Validation)                                        |
-| CRL Distribution Points      | http://crl.godaddy.com/gd_tls_root-r1.crl                                                          |
-| Authority Information Access | CA Issuers: http://certificates.godaddy.com/repository/gd_tls_root-r1.crt                           |
-| Authority Key Identifier     | EC:52:11:95:70:73:19:C8:DE:CA:48:43:97:4B:1C:35:24:22:43:50                                        |
-| Subject Key Identifier       | 93:86:30:25:E7:2E:08:89:00:FA:42:9F:3C:2B:63:65:43:C3:43:2C                                       |
-
-
-
-## <span id="page-93-0"></span> **10.3 Cross CA Certificates**
-
-This section discloses all cross certificates that Starfield is aware of that list a CA covered by this CPS as the Subject.
-
-### <span id="page-93-1"></span> **10.3.1 Go Daddy Root Certificate Authority - G2 + Go Daddy Class 2 Certification Authority**
-
-The following certificate profile is used for the certificate which cross certifies the Go Daddy Root Certificate Authority - G2 with the Go Daddy Class 2 Certification Authority root.
-
- Field              | Description                                                                                                    |
-|-------------------|----------------------------------------------------------------------------------------------------------------|
-| Version           | V3                                                                                                             |
-| Serial Number     | 1b e7 15                                                                                                       |
-| Signature Algorithm Identifier | sha256RSA (OID: 1.2.840.113549.1.1.11)                                                            |
-| Issuer            | OU=Go Daddy Class 2 Certification Authority<br>O=The Go Daddy Group, Inc.<br>C=US                              |
-| Valid From        | January 1, 2014 07:00:00 GMT                                                                                   |
-| Valid To          | May 30, 2031 07:00:00 GMT                                                                                      |
-| Subject           | CN=Go Daddy Root Certificate Authority – G2<br>O=GoDaddy.com, Inc.<br>L=Scottsdale<br>S=Arizona<br>C=US        |
-| Subject Public Key Information | RSA (2048 bit)                                                                                    |
-
-| Extensions:                  | Values                                                                                              |
-|------------------------------|-----------------------------------------------------------------------------------                  |
-| Basic Constraints (critical) | Subject Type=CA                                                                                     |
-| Key Usage (critical)         | keyCertSign, cRLSign                                                                                |
-| Extended Key Usage           | Optional: When intended to sign SSL/TLS certificates: Server Authentication, Client Authentication  |
-| CRL Distribution Points      | CRL Distribution Point<br>Distribution Point Name:<br>Full Name:<br>URL = http://crl.godaddy.com/gdroot.crl |
-| Certificate Policies         | [1]Certificate Policy:<br>Policy Identifier=anyPolicy (OID: 2.5.29.32.0)<br>[1,1]Policy Qualifier Info:<br>Policy Qualifier Id=CPS<br>Qualifier:<br>https://certs.godaddy.com/repository/  |
-| Authority Information Access | [1]Authority Info Access<br>Access Method=On-line Certificate Status Protocol (1.3.6.1.5.5.7.48.1)<br>Alternative Name:<br>URL=http://ocsp.godaddy.com |
-| Authority Key Identifier     | KeyID= d2 c4 b0 d2 91 d4 4c 11 71 b3 61 cb 3d a1 fe dd a8 6a d4 e3                                  |
-| Subject Key Identifier       | 3a 9a 85 07 10 67 28 b6 ef f6 bd 05 41 6e 20 c1 94 da 0f de                                         |
-
-*Note: The above certificate has been reissued. The prior instance is Valid From May 3, 2011 07:00:00 GMT, has the Serial Number 20 03, and includes Subject: OU=https://certs.godaddy.com.com/repository/.*
-
-### <span id="page-95-0"></span> **10.3.2 Starfield Root Certificate Authority - G2 + Starfield Class 2 Certification Authority**
-
-The following certificate profile is used for the certificate which cross certifies the Starfield Root Certificate Authority - G2 with the Starfield Class 2 Certification Authority root.
-
- Field              | Description                                                                                                    |
-|-------------------|----------------------------------------------------------------------------------------------------------------|
-| Version           | V3                                                                                                             |
-| Serial Number     | 39 14 84                                                                                                       |
-| Signature Algorithm Identifier | sha256RSA (OID: 1.2.840.113549.1.1.11)                                                            |
-| Issuer            | OU=Starfield Class 2 Certification Authority<br>O=Starfield Technologies, Inc.<br>C=US                         |
-| Valid From        | January 1, 2014 07:00:00 GMT                                                                                   |
-| Valid To          | May 3, 2031 07:00:00 GMT                                                                                       |
-| Subject           | CN=Starfield Root Certificate Authority – G2<br>O=Starfield Technologies, Inc.<br>L=Scottsdale<br>S=Arizona<br>C=US |
-| Subject Public Key Information | RSA (2048 bit)                                                                                    |
-
-| Extensions:                  | Values                                                                                              |
-|------------------------------|-----------------------------------------------------------------------------------                  |
-| Basic Constraints (critical) | Subject Type=CA                                                                                     |
-| Key Usage (critical)         | keyCertSign, cRLSign                                                                                |
-| Extended Key Usage           | Optional: When intended to sign SSL/TLS certificates: Server Authentication, Client Authentication  |
-| CRL Distribution Points      | CRL Distribution Point<br>Distribution Point Name:<br>Full Name:<br>URL = http://crl.starfieldtech.com/sfroot.crl |
-| Certificate Policies         | [1]Certificate Policy:<br>Policy Identifier=anyPolicy (OID: 2.5.29.32.0)<br>[1,1]Policy Qualifier Info:<br>Policy Qualifier Id=CPS<br>Qualifier:<br>https://certs.starfieldtech.com/repository/ |
-| Authority Information Access | [1]Authority Info Access<br>Access Method=On-line Certificate Status Protocol (1.3.6.1.5.5.7.48.1)<br>Alternative Name:<br>URL=http://ocsp.starfieldtech.com |
-| Authority Key Identifier     | bf 5f b7 d1 ce dd 1f 86 f4 5b 55 ac dc d7 10 c2 0e a9 88 e7                                         |
-| Subject Key Identifier       | 7c 0c 32 1f a7 d9 30 7f c4 7d 68 a3 62 a8 a1 ce ab 07 5b 27                                         |
-
-*Note: The above certificate has been reissued. The prior instance is Valid From May 3, 2011 07:00:00 GMT, has the Serial Number 20 06, and includes Subject: OU=https://certs.starfieldtech.com/repository/.*
-
-### <span id="page-96-0"></span> **10.3.3 Starfield Services Root Certificate Authority + Starfield Services Root Certificate Authority**
-
-The following certificate profile is used for the certificate which cross certifies the Starfield Services Root Certificate Authority - G2 with the Starfield Services Root Certificate Authority root.
-
- Field              | Description                                                                                                    |
-|-------------------|----------------------------------------------------------------------------------------------------------------|
-| Version           | V3                                                                                                             |
-| Serial Number     | 30 dc a9                                                                                                       |
-| Signature Algorithm Identifier | sha256RSA (OID: 1.2.840.113549.1.1.11)                                                            |
-| Issuer            | CN=Starfield Services Root Certificate Authority<br>OU=http://certificates.starfieldtech.com/repository/<br>O=Starfield Technologies, Inc.<br>L=Scottsdale<br>S=Arizona<br>C=US | |
-| Valid From        | January 1, 2014 07:00:00 GMT                                                                                   |
-| Valid To          | May 3, 2031 07:00:00 GMT                                                                                       |
-| Subject           | CN=Starfield Root Certificate Authority – G2<br>O=Starfield Technologies, Inc.<br>L=Scottsdale<br>S=Arizona<br>C=US |
-| Subject Public Key Information | RSA (2048 bit)                                                                                    |
-
-| Extensions:                  | Values                                                                                              |
-|------------------------------|-----------------------------------------------------------------------------------                  |
-| Basic Constraints (critical) | Subject Type=CA                                                                                     |
-| Key Usage (critical)         | keyCertSign, cRLSign                                                                                |
-| CRL Distribution Points      | CRL Distribution Point<br>Distribution Point Name:<br>Full Name:<br>URL = http://crl.starfieldtech.com/sfsroot.crl |
-| Certificate Policies         | [1]Certificate Policy:<br>Policy Identifier=anyPolicy (OID: 2.5.29.32.0)<br>[1,1]Policy Qualifier Info:<br>Policy Qualifier Id=CPS<br>Qualifier:<br>https://certs.starfieldtech.com/repository/ |
-| Authority Information Access | [1]Authority Info Access<br>Access Method=On-line Certificate Status Protocol (1.3.6.1.5.5.7.48.1)<br>Alternative Name:<br>URL=http://ocsp.starfieldtech.com |
-| Authority Key Identifier     | b4 c6 7f 1a 43 cc 9b 75 5d 2f c4 4b f2 8b 98 10 e9 f1 51 10                                         |
-| Subject Key Identifier       | 9c 5f 00 df aa 01 d7 30 2b 38 88 a2 b8 6d 4a 9c f2 11 91 83                                         |
-
-*Note: The above certificate has been reissued. The prior instance is Valid From May 3, 2011 07:00:00 GMT, has the Serial Number 20 06, and includes Subject: OU=https://certs.starfieldtech.com/repository/.*
-
-### <span id="page-97-0"></span> **10.3.4 Starfield Services Root Certificate Authority - G2 + Starfield Class 2 Certification Authority**
-
-The following certificate profile is used for a certificate which cross certifies the Starfield Services Root Certificate Authority - G2 with the Starfield Class 2 Certification Authority root.
-
- Field              | Description                                                                                                    |
-|-------------------|----------------------------------------------------------------------------------------------------------------|
-| Version           | V3                                                                                                             |
-| Serial Number     | 00 d8 c9 33 43 fe 5d 39 29                                                                                     |
-| Signature Algorithm Identifier | sha256RSA (OID: 1.2.840.113549.1.1.11)                                                            |
-| Issuer            | OU=Starfield Class 2 Certification Authority<br>O=Starfield Technologies, Inc.<br>C=US                         |
-| Valid From        | September 2, 2009 00:00:00 GMT                                                                                 |
-| Valid To          | June 28, 2034 18:00:00 GMT                                                                                     |
-| Subject           | CN=Starfield Services Root Certificate Authority – G2<br>O=Starfield Technologies, Inc.<br>L=Scottsdale<br>S=Arizona<br>C=US |
-| Subject Public Key Information | RSA (2048 bit)                                                                                    |
-
-| Extensions:                  | Values                                                                                              |
-|------------------------------|-----------------------------------------------------------------------------------                  |
-| Basic Constraints (critical) | Subject Type=CA                                                                                     |
-| Key Usage (critical)         | keyCertSign, cRLSign                                                                                |
-| CRL Distribution Points      | CRL Distribution Point<br>Distribution Point Name:<br>Full Name:<br>URL = http://s.ss2.us/r.crl |
-| Certificate Policies         | [1]Certificate Policy:<br>Policy Identifier=anyPolicy (OID: 2.5.29.32.0) |
-| Authority Information Access | [1]Authority Info Access<br>Access Method=On-line Certificate Status Protocol (1.3.6.1.5.5.7.48.1)<br>Alternative Name:<br>URL=http://o.ss2.us<br>[2]Authority Info Access<br>Access Method=Certification Authority Issuer (1.3.6.1.5.5.7.48.2)<br>Alternative Name:<br>URL=http://x.ss2.us/x.cer |
-| Authority Key Identifier     | bf 5f b7 d1 ce dd 1f 86 f4 5b 55 ac dc d7 10 c2 0e a9 88 e7                                  |
-| Subject Key Identifier       | 9c 5f 00 df aa 01 d7 30 2b 38 88 a2 b8 6d 4a 9c f2 11 91 83                                         |
-
-*Note: The above certificate has been reissued. The prior instance has the Serial Number 00 a7 0e 4a 4c 34 82 b7 7f and a Valid To date of June 28, 2034 17:39:16 GMT.*
-
-### <span id="page-98-0"></span> **10.3.5 Certainly E1 + Starfield Services Root Certificate Authority - G2**
-
-The following certificate profile is used for the certificate which cross certifies the Certainly E1 with the Starfield Services Root Certificate Authority - G2.
-
- Field              | Description                                                                                                    |
-|-------------------|----------------------------------------------------------------------------------------------------------------|
-| Version           | V3                                                                                                             |
-| Serial Number     | 00 a2 07 da 71 8b ab a3 62                                                                                     |
-| Signature Algorithm Identifier | sha256RSA (OID: 1.2.840.113549.1.1.11)                                                            |
-| Issuer            | CN=Starfield Root Certificate Authority – G2<br>O=Starfield Technologies, Inc.<br>L=Scottsdale<br>S=Arizona<br>C=US |
-| Valid From        | June 22, 2022 00:00:00 GMT                                                                                     |
-| Valid To          | June 21, 2032 23:59:59 GMT                                                                                     |
-| Subject           | CN=Certainly Intermediate E1<br>O=Certainly<br>C=US                                                            |
-| Subject Public Key Information | ECC, NIST P-384                                                                                   |
-
-| Extensions:                  | Values                                                                                              |
-|------------------------------|-----------------------------------------------------------------------------------                  |
-| Basic Constraints (critical) | Subject Type=CA                                                                                     |
-| Key Usage (critical)         | Digital Signature, Certificate Sign, CRL Sign                                                       |
-| CRL Distribution Points      | CRL Distribution Point<br>Distribution Point Name:<br>Full Name:<br>URL=http://crl.starfieldtech.com/sfroot-g2.crl |
-| Certificate Policies         | [1]Certificate Policy:<br>Policy Identifier=2.23.140.1.2.1<br>[2]Certificate Policy:<br>Policy Identifier=1.3.6.1.4.1.49945.1.1<br>Qualifier:<br>https://certs.starfieldtech.com/repository/ |
-| Authority Information Access | [1]Authority Info Access<br>Access Method=Certification Authority Issuer (1.3.6.1.5.5.7.48.2)<br>Alternative Name:<br>URL=http://certificates.starfieldtech.com/repository/sfroot-g2.crt.cer |
-| Authority Key Identifier     | 7C:0C:32:1F:A7:D9:30:7F:C4:7D:68:A3:62:A8:A1:CE:AB:07:5B:27                                         |
-| Subject Key Identifier       | 0A:98:98:AE:4F:3A:D7:DD:67:86:E7:97:25:5A:9B:23:4F:5B:58:1D                                         |
-
-### <span id="page-99-0"></span> **10.3.6 Certainly R1 + Starfield Services Root Certificate Authority - G2**
-
-The following certificate profile is used for the certificate which cross certifies the Certainly R1 with the Starfield Services Root Certificate Authority - G2.
-
- Field              | Description                                                                                                    |
-|-------------------|----------------------------------------------------------------------------------------------------------------|
-| Version           | V3                                                                                                             |
-| Serial Number     | 00 a2 07 da 71 8b ab a3 62                                                                                     |
-| Signature Algorithm Identifier | sha256RSA (OID: 1.2.840.113549.1.1.11)                                                            |
-| Issuer            | CN=Starfield Root Certificate Authority – G2<br>O=Starfield Technologies, Inc.<br>L=Scottsdale<br>S=Arizona<br>C=US |
-| Valid From        | June 22, 2022 00:00:00 GMT                                                                                     |
-| Valid To          | June 21, 2032 23:59:59 GMT                                                                                     |
-| Subject           | CN=Certainly Intermediate R1<br>O=Certainly<br>C=US                                                            |
-| Subject Public Key Information | RSA (2048 bit)                                                                                    |
-
-| Extensions:                  | Values                                                                                              |
-|------------------------------|-----------------------------------------------------------------------------------                  |
-| Basic Constraints (critical) | Subject Type=CA                                                                                     |
-| Key Usage (critical)         | Digital Signature, Certificate Sign, CRL Sign                                                       |
-| CRL Distribution Points      | CRL Distribution Point<br>Distribution Point Name:<br>Full Name:<br>URL=http://crl.starfieldtech.com/sfroot-g2.crl |
-| Certificate Policies         | [1]Certificate Policy:<br>Policy Identifier=2.23.140.1.2.1<br>[2]Certificate Policy:<br>Policy Identifier=1.3.6.1.4.1.49945.1.1<br>Qualifier:<br>https://certs.starfieldtech.com/repository/ |
-| Authority Information Access | [1]Authority Info Access<br>Access Method=Certification Authority Issuer (1.3.6.1.5.5.7.48.2)<br>Alternative Name:<br>URL=http://certificates.starfieldtech.com/repository/sfroot-g2.crt.cer |
-| Authority Key Identifier     | 7C:0C:32:1F:A7:D9:30:7F:C4:7D:68:A3:62:A8:A1:CE:AB:07:5B:27                                         |
-| Subject Key Identifier       | BD:97:9D:df:A1:D8:1B:25:99:E3:0C:04:06:89:64:12:D7:65:24:C7                                         |
-
-### <span id="page-99-0"></span> **10.3.7 GoDaddy TLS Root CA - R1 + Go Daddy Root Certificate Authority - G2**
-
-The following certificate profile is used for the certificate which cross certifies the GoDaddy TLS Root CA - R1 with the Go Daddy Root Certificate Authority - G2.
-
- Field              | Description                                                                                                    |
-|-------------------|----------------------------------------------------------------------------------------------------------------|
-| Version           | V3                                                                                                             |
-| Serial Number     | 90 de 6c 7f b3 b5 0b 3c 06 17 72 4f c1 34 02 ad  |
-| Signature Algorithm Identifier | sha256RSA (OID: 1.2.840.113549.1.1.11)                                                            |
-| Issuer            | CN=Go Daddy Root Certificate Authority - G2<br>O=GoDaddy.com, Inc.<br>L=Scottsdale<br>S=Arizona<br>C=US |
-| Valid From        | Sept 24, 2025 12:00:00 GMT  |
-| Valid To          | December 31, 2037 23:59:59 GMT  |
-| Subject           | CN=GoDaddy TLS Root CA - R1<br>O=GoDaddy.com<br>C=US   |
-| Subject Public Key Information | RSA (4096 bit) |
-
-| Extensions:                  | Values                                                                                              |
-|------------------------------|-----------------------------------------------------------------------------------                  |
-| Basic Constraints (critical) | Subject Type=CA                                                                                     |
-| Key Usage (critical)         | Digital Signature, Certificate Sign, CRL Sign      |
-| Extended Key Usage           | Server Authentication (1.3.6.1.5.5.7.3.1)  |
-| CRL Distribution Points      | CRL Distribution Point<br>Distribution Point Name:<br>Full Name:<br>URL=http://crl.godaddy.com/gdroot-g2.crl |
-| Certificate Policies         | [1]Certificate Policy:<br>Policy Identifier=2.23.140.1.2.1<br>[2]Certificate Policy:<br>Policy Identifier=2.23.140.1.2.2<br>[3]Certificate Policy:<br>Policy Identifier=2.23.140.1.1<br> |
-| Authority Information Access | [1]Authority Info Access<br>Access Method=Certification Authority Issuer (1.3.6.1.5.5.7.48.2)<br>Alternative Name:<br>URL=http://certificates.godaddy.com/repository/gdroot-g2.crt |
-| Authority Key Identifier     | 3A:9A:85:07:10:67:28:B6:EF:F6:BD:05:41:6E:20:C1:94:DA:0F:DE    |
-| Subject Key Identifier       | EC:52:11:95:70:73:19:C8:DE:CA:48:43:97:4B:1C:35:24:22:43:50    |
-
-### <span id="page-99-0"></span> **10.3.8 Starfield TLS Root CA - R1 + Starfield Root Certificate Authority - G2**
-
-The following certificate profile is used for the certificate which cross certifies the Starfield TLS Root CA - R1 with the Starfield Root Certificate Authority - G2.
-
- Field              | Description                                                                                                    |
-|-------------------|----------------------------------------------------------------------------------------------------------------|
-| Version           | V3                                                                                                             |
-| Serial Number     | 46 67 02 aa 31 94 1f a2 c1 96 ef e6 d0 9b af 6c  |
-| Signature Algorithm Identifier | sha256RSA (OID: 1.2.840.113549.1.1.11)                                                            |
-| Issuer            | CN=Starfield Root Certificate Authority - G2<br>O=Starfield Technologies, Inc.<br>L=Scottsdale<br>S=Arizona<br>C=US |
-| Valid From        | Sept 24, 2025 12:00:00 GMT  |
-| Valid To          | December 31, 2037 23:59:59 GMT  |
-| Subject           | CN=Starfield TLS Root CA - R1<br>O=Starfield Technologies<br>C=US   |
-| Subject Public Key Information | RSA (4096 bit) |
-
-| Extensions:                  | Values                                                                                              |
-|------------------------------|-----------------------------------------------------------------------------------                  |
-| Basic Constraints (critical) | Subject Type=CA                                                                                     |
-| Key Usage (critical)         | Digital Signature, Certificate Sign, CRL Sign      |
-| Extended Key Usage           | Server Authentication (1.3.6.1.5.5.7.3.1)  |
-| CRL Distribution Points      | CRL Distribution Point<br>Distribution Point Name:<br>Full Name:<br>URL=http://crl.starfieldtech.com/sfroot-g2.crl |
-| Certificate Policies         | [1]Certificate Policy:<br>Policy Identifier=2.23.140.1.2.1<br>[2]Certificate Policy:<br>Policy Identifier=2.23.140.1.2.2<br>[3]Certificate Policy:<br>Policy Identifier=2.23.140.1.1<br> |
-| Authority Information Access | [1]Authority Info Access<br>Access Method=Certification Authority Issuer (1.3.6.1.5.5.7.48.2)<br>Alternative Name:<br>URL=http://certificates.starfieldtech.com/repository/sfroot-g2.crt |
-| Authority Key Identifier     | 7C:0C:32:1F:A7:D9:30:7F:C4:7D:68:A3:62:A8:A1:CE:AB:07:5B:27    |
-| Subject Key Identifier       | 65:79:A6:5B:CD:9B:07:16:A5:40:86:B7:49:8E:22:47:C6:0B:DE:4B    |
-
-## <span id="page-100-0"></span> **10.4 End Entity SSL Certificates**
-
-### <span id="page-100-1"></span> **10.4.1 Go Daddy Issuing CA: Subscriber Certificates (Historical)**
-
-The following certificate profile is used for Go Daddy branded Subscriber Certificates issued from the Go Daddy Issuing CA. At a minimum, the following fields will be populated as described, in accordance with IETF [RFC 5280.](https://tools.ietf.org/html/rfc5280)
-
- Field              | Description                                                                                                    |
-|-------------------|----------------------------------------------------------------------------------------------------------------|
-| Version           | V3                                                                                                             |
-| Serial Number     | Unique value with 64-bits of entropy for each certificate issued by the Issuing CA                             |
-| Signature Algorithm Identifier | sha256RSA (OID: 1.2.840.113549.1.1.11)                                                            |
-| Issuer            | serialNumber = 07969287<br>CN = Go Daddy Secure Certification Authority<br>OU = http://certificates.godaddy.com/repository<br>O = GoDaddy.com, Inc.<br>L=Scottsdale<br>S=Arizona<br>C=US |
-| Valid From        | Date and time of Certificate issuance                                                                          |
-| Valid To          | A date up to the maximum permitted validity period at the time of issuance after Certificate issuance (depending on SSL certificate type). |
-| Subject <br>(DV Certificates) | CN = domain name of Subscriber's web site<br>OU = "Domain Control Verified" or similar text indicating the assurance level of the certificate (on certificates issued prior to July 15, 2021). |
-| Subject <br>(OV Certificates) | CN = domain name of Subscriber's web site<br>O = Subscriber's organization<br>L = City/town<br>S = State<br>C = Country |
-| Subject <br>(Extended Validation Certificates) | CN = domain name of Subscriber's web site<br>O = Subscriber's full legal organization name. An assumed name or DBA may also be included<br>L = City/town of place of business<br>S = State of place of business<br>C = Country of place of business<br><br>serialNumber= Registration number assigned by incorporating authority or date of<br>incorporation or registration businessCategory=vetting category used to issue<br>certificate as defined in the CA/Browser Forum Guidelines for the<br>Issuance and Management of Extended Validation Certificates<br><br>jurisdictionLocalityName= City/town of incorporation or registration (if applicable)<br>jurisdictionStateOrProvinceName= State of incorporation or registration (if applicable)<br>jurisdictionCountryName= Country of incorporation or registration |
-| Subject Public Key Information | RSA (2048 bits or greater)                                                                        |
-
-| Extensions:                  | Values                                                                                |
-|------------------------------|-----------------------------------------------------------------------------------    |
-| Basic Constraints (critical) | Subject Type=End Entity<br>Path Length Constraint=None                                |
-| Key Usage (critical)         | Digital Signature, Key Encipherment                                                   |
-| Extended Key Usage           | Server Authentication (1.3.6.1.5.5.7.3.1), Client Authentication (1.3.6.1.5.5.7.3.2)  |
-| CRL Distribution Points      | CRL Distribution Point<br>Distribution Point Name:<br>Full Name:<br>URL = <current crl="" uri=""></current> <br>The specific URI will vary depending on certificate type and CRL scope. |
-| Certificate Policies<br>(DV Certificates) | [1]Certificate Policy:<br>Policy Identifier=2.16.840.1.114413.1.7.23.1<br>[1,1]Policy Qualifier Info:<br>Policy Qualifier Id=CPS<br>Qualifier:<br>http://certificates.godaddy.com/repository/ |
-| Certificate Policies<br>(OV Certificates) | [1]Certificate Policy:<br>Policy Identifier=2.16.840.1.114413.1.7.23.2<br>[1,1]Policy Qualifier Info:<br>Policy Qualifier Id=CPS<br>Qualifier:<br>http://certificates.godaddy.com/repository/ |
-| Certificate Policies<br>(Extended Validation Certificates) | [1]Certificate Policy:<br>Policy Identifier=2.16.840.1.114413.1.7.23.3<br>[1,1]Policy Qualifier Info:<br>Policy Qualifier Id=CPS<br>Qualifier:<br>http://certificates.godaddy.com/repository/ |
-| Authority Information Access | <br> [1]Authority Info Access<br>Access Method=On-line Certificate Status Protocol (1.3.6.1.5.5.7.48.1)<br>Alternative Name:<br>URL=http://ocsp.godaddy.com<br>[2]Authority Info Access<br>Access Method=Certification Authority Issuer (1.3.6.1.5.5.7.48.2)<br>Alternative Name:<br>URL=http://certificates.godaddy.com/repository/gd_intermediate.crt | 
-| Authority Key Identifier     | fd ac 61 32 93 6c 45 d6 e2 ee 85 5f 9a ba e7 76 99 68 cc e7                                           |
-| Subject Alternative Name     | Contains dNSName entries corresponding to Fully-Qualified Domain Names or Wildcard Domain Names validated in accordance with Section 3.2.2.4. Wildcard Domain Names are additionally validated in accordance with Section 3.2.2.6. Internal Names and Domain Names ending in an IP Address Reverse Zone Suffix are not permitted. Each Domain Name is encoded using P-Labels or Non-Reserved LDH Labels, as applicable, separated by the U+002E FULL STOP (".") character. The zero-length Domain Label representing the DNS root zone is not included. |
-| Subject Key Identifier       | SHA-1 hash of the public key contained within this certificate                                      |
-| Extended Validation Certificates<br>(OID: 1.3.6.1.4.1.11129.2.4.2) | One or more RFC 6962 Signed Certificate Timestamps |
-
-### <span id="page-102-0"></span> **10.4.2 Starfield Issuing CA: Subscriber Certificates (Historical)**
-
-The following certificate profile is used for Starfield branded Subscriber Certificates issued from the Starfield Issuing CA. At a minimum, the following fields will be populated as described, in accordance with IETF [RFC 5280.](https://tools.ietf.org/html/rfc5280)
-
- Field              | Description                                                                                                    |
-|-------------------|----------------------------------------------------------------------------------------------------------------|
-| Version           | V3                                                                                                             |
-| Serial Number     | Unique value with 64-bits of entropy for each certificate issued by the Issuing CA                             |
-| Signature Algorithm Identifier | sha256RSA (OID: 1.2.840.113549.1.1.11)                                                            |
-| Issuer            | serialNumber = 10688435<br>CN = Starfield Secure Certification Authority<br>OU = http://certificates.starfieldtech.com/repository <br>O = Starfield Technologies, Inc.<br>L=Scottsdale<br>S=Arizona<br>C=US |
-| Valid From        | Date and time of Certificate issuance                                                                          |
-| Valid To          | A date up to the maximum permitted validity period at the time of issuance after Certificate issuance (depending on SSL certificate type). |
-| Subject <br>(DV Certificates) | CN = domain name of Subscriber's web site<br>OU = "Domain Control Verified" or similar text indicating the assurance level of the certificate (on certificates issued prior to July 15, 2021). |
-| Subject <br>(OV Certificates) | CN = domain name of Subscriber's web site<br>O = Subscriber's organization or individual name<br>L = City/town<br>S = State<br>C = Country |
-| Subject <br>(Extended Validation Certificates) | CN = domain name of Subscriber's web site<br>O = Subscriber's full legal organization name. An assumed name or DBA may also be included<br>L = City/town of place of business<br>S = State of place of business<br>C = Country of place of business<br><br>serialNumber= Registration number assigned by incorporating authority or date of<br>incorporation or registration businessCategory=vetting category used to issue<br>certificate as defined in the CA/Browser Forum Guidelines for the<br>Issuance and Management of Extended Validation Certificates<br><br>jurisdictionLocalityName= City/town of incorporation or registration (if applicable)<br>jurisdictionStateOrProvinceName= State of incorporation or registration (if applicable)<br>jurisdictionCountryName= Country of incorporation or registration |
-| Subject Public Key Information | RSA (2048 bits or greater)                                                                        |
-
-| Extensions:                  | Values                                                                                |
-|------------------------------|-----------------------------------------------------------------------------------    |
-| Basic Constraints (critical) | Subject Type=End Entity<br>Path Length Constraint=None                                |
-| Key Usage (critical)         | Digital Signature, Key Encipherment                                                   |
-| Extended Key Usage           | Server Authentication (1.3.6.1.5.5.7.3.1), Client Authentication (1.3.6.1.5.5.7.3.2)  |
-| CRL Distribution Points      | CRL Distribution Point<br>Distribution Point Name:<br>Full Name:<br>URL = <current crl="" uri=""></current> <br>The specific URI will vary depending on certificate type and CRL scope. |
-| Certificate Policies<br>(DV Certificates) | [1]Certificate Policy:<br>Policy Identifier=2.16.840.1.114413.1.7.23.1<br>[1,1]Policy Qualifier Info:<br>Policy Qualifier Id=CPS<br>Qualifier:<br>http://certificates.starfieldtech.com/repository/ |
-| Certificate Policies<br>(OV Certificates) | [1]Certificate Policy:<br>Policy Identifier=2.16.840.1.114413.1.7.23.2<br>[1,1]Policy Qualifier Info:<br>Policy Qualifier Id=CPS<br>Qualifier:<br>http://certificates.starfieldtech.com/repository/ |
-| Certificate Policies<br>(Extended Validation Certificates) | [1]Certificate Policy:<br>Policy Identifier=2.16.840.1.114413.1.7.23.3<br>[1,1]Policy Qualifier Info:<br>Policy Qualifier Id=CPS<br>Qualifier:<br>http://certificates.starfieldtech.com/repository/ |
-| Authority Information Access | [1]Authority Info Access<br>Access Method=On-line Certificate Status Protocol (1.3.6.1.5.5.7.48.1)<br>Alternative Name:<br>URL=http://ocsp.starfieldtech.com<br>[2]Authority Info Access<br>Access Method=Certification Authority Issuer (1.3.6.1.5.5.7.48.2)<br>Alternative Name:<br>URL=http://certificates.starfieldtech.com/repository/sf_intermediate.crt | 
-| Authority Key Identifier     | 49 4b 52 27 d1 1b bc f2 a1 21 6a 62 7b 51 42 7a 8a d7 d5 56                                          |
-| Subject Alternative Name     | Contains dNSName entries corresponding to Fully-Qualified Domain Names or Wildcard Domain Names validated in accordance with Section 3.2.2.4. Wildcard Domain Names are additionally validated in accordance with Section 3.2.2.6. Internal Names and Domain Names ending in an IP Address Reverse Zone Suffix are not permitted. Each Domain Name is encoded using P-Labels or Non-Reserved LDH Labels, as applicable, separated by the U+002E FULL STOP (".") character. The zero-length Domain Label representing the DNS root zone is not included. |
-| Subject Key Identifier       | 160-bit SHA1 hash of the public key contained within this certificate                                      |
-| Extended Validation Certificates<br>(OID: 1.3.6.1.4.1.11129.2.4.2) | One or more RFC 6962 Signed Certificate Timestamps |
-
-### <span id="page-104-0"></span> **10.4.3 Go Daddy Issuing CA – G2: Subscriber Certificates (Historical)**
-
-The following certificate profile is used for Go Daddy branded Subscriber Certificates issued from the Go Daddy Issuing CA – G2. At a minimum, the following fields will be populated as described, in accordance with IETF [RFC 5280.](https://tools.ietf.org/html/rfc5280)
-
- Field              | Description                                                                                                    |
-|-------------------|----------------------------------------------------------------------------------------------------------------|
-| Version           | V3                                                                                                             |
-| Serial Number     | Unique value with 64-bits of entropy for each certificate issued by the Issuing CA                             |
-| Signature Algorithm Identifier | sha256RSA (OID: 1.2.840.113549.1.1.11)                                                            |
-| Issuer            | CN = Go Daddy Secure Certificate Authority - G2<br>OU=http://certs.godaddy.com/repository/<br>O = GoDaddy.com, Inc.<br>L=Scottsdale<br>S=Arizona<br>C=US |
-| Valid From        | Date and time of Certificate issuance                                                                          |
-| Valid To          | A date up to the maximum permitted validity period at the time of issuance after Certificate issuance (depending on SSL certificate type). |
-| Subject <br>(DV Certificates) | CN = domain name of Subscriber's web site<br>OU = "Domain Control Verified" or similar text indicating the assurance level of the certificate (on certificates issued prior to July 15, 2021). |
-| Subject <br>(OV Certificates) | CN = domain name of Subscriber's web site<br>O = Subscriber's organization or individual name<br>L = City/town<br>S = State<br>C = Country |
-| Subject <br>(Extended Validation Certificates) | CN = domain name of Subscriber's web site<br>O = Subscriber's full legal organization name. An assumed name or DBA may also be included<br>L = City/town of place of business<br>S = State of place of business<br>C = Country of place of business<br><br>serialNumber= Registration number assigned by incorporating authority or date of<br>incorporation or registration businessCategory=vetting category used to issue<br>certificate as defined in the CA/Browser Forum Guidelines for the<br>Issuance and Management of Extended Validation Certificates<br><br>jurisdictionLocalityName= City/town of incorporation or registration (if applicable)<br>jurisdictionStateOrProvinceName= State of incorporation or registration (if applicable)<br>jurisdictionCountryName= Country of incorporation or registration |
-| Subject Public Key Information | RSA (2048 bits or greater)                                                                        |
-
-| Extensions:                  | Values                                                                                |
-|------------------------------|-----------------------------------------------------------------------------------    |
-| Basic Constraints (critical) | Subject Type=End Entity<br>Path Length Constraint=None                                |
-| Key Usage (critical)         | Digital Signature, Key Encipherment                                                   |
-| Extended Key Usage           | Server Authentication (1.3.6.1.5.5.7.3.1), Client Authentication (1.3.6.1.5.5.7.3.2)  |
-| CRL Distribution Points      | CRL Distribution Point<br>Distribution Point Name:<br>Full Name:<br>URL = <current crl="" uri=""></current> <br>The specific URI will vary depending on certificate type and CRL scope. |
-| Certificate Policies<br>(DV Certificates) | [1]Certificate Policy:<br>Policy Identifier=2.16.840.1.114413.1.7.23.1<br>[1,1]Policy Qualifier Info:<br>Policy Qualifier Id=CPS<br>Qualifier:<br>http://certificates.godaddy.com/repository/<br>[2]Certificate Policy:<br>Policy Identifier=2.23.140.1.2.1 |
-| Certificate Policies<br>(OV Certificates) | [1]Certificate Policy:<br>Policy Identifier=2.16.840.1.114413.1.7.23.2<br>[1,1]Policy Qualifier Info:<br>Policy Qualifier Id=CPS<br>Qualifier:<br>http://certificates.godaddy.com/repository/<br>[2]Certificate Policy:<br>Policy Identifier=2.23.140.1.2.2 (OV) or 2.23.140.1.2.3 (IV) |
-| Certificate Policies<br>(Extended Validation Certificates) | [1]Certificate Policy:<br>Policy Identifier=2.16.840.1.114413.1.7.23.3<br>[1,1]Policy Qualifier Info:<br>Policy Qualifier Id=CPS<br>Qualifier:<br>http://certificates.godaddy.com/repository/<br>[2]Certificate Policy:<br>Policy Identifier=2.23.140.1.1 |
-| Authority Information Access | [1]Authority Info Access<br>Access Method=Certification Authority Issuer (1.3.6.1.5.5.7.48.2)<br>Alternative Name:<br>URL=http://certificates.godaddy.com/repository/gdig2.crt <br>*URL of the appropriate OCSP responder if OCSP revocation checking is supported* <br> [2]Authority Info Access<br>Access Method=On-line Certificate Status Protocol (1.3.6.1.5.5.7.48.1)<br>Alternative Name:<br>URL=http://ocsp.godaddy.com | 
-| Authority Key Identifier     | 40 c2 bd 27 8e cc 34 83 30 a2 33 d7 fb 6c b3 f0 b4 2c 80 ce                                          |
-| Subject Alternative Name     | Contains dNSName entries corresponding to Fully-Qualified Domain Names or Wildcard Domain Names validated in accordance with Section 3.2.2.4. Wildcard Domain Names are additionally validated in accordance with Section 3.2.2.6. Internal Names and Domain Names ending in an IP Address Reverse Zone Suffix are not permitted. Each Domain Name is encoded using P-Labels or Non-Reserved LDH Labels, as applicable, separated by the U+002E FULL STOP (".") character. The zero-length Domain Label representing the DNS root zone is not included. |
-| Subject Key Identifier       | 160-bit SHA1 hash of the public key contained within this certificate                                      |
-| Extended Validation Certificates<br>(OID: 1.3.6.1.4.1.11129.2.4.2) | One or more RFC 6962 Signed Certificate Timestamps | 
-
-### <span id="page-106-0"></span> **10.4.4 Starfield Issuing CA – G2: Subscriber Certificates (Historical)**
-
-The following certificate profile is used for Starfield branded Subscriber Certificates issued from the Starfield Issuing CA – G2. At a minimum, the following fields will be populated as described, in accordance with IETF [RFC 5280](https://tools.ietf.org/html/rfc5280).
-
- Field              | Description                                                                                                    |
-|-------------------|----------------------------------------------------------------------------------------------------------------|
-| Version           | V3                                                                                                             |
-| Serial Number     | Unique value with 64-bits of entropy for each certificate issued by the Issuing CA                             |
-| Signature Algorithm Identifier | sha256RSA (OID: 1.2.840.113549.1.1.11)                                                            |
-| Issuer            | CN = Starfield Secure Certificate Authority - G2<br>OU=http://certs.starfieldtech.com/repository/<br>O = Starfield Technologies, Inc.<br>L=Scottsdale<br>S=Arizona<br>C=US |
-| Valid From        | Date and time of Certificate issuance                                                                          |
-| Valid To          | A date up to the maximum permitted validity period at the time of issuance after Certificate issuance (depending on SSL certificate type). |
-| Subject <br>(DV Certificates) | CN = domain name of Subscriber's web site<br>OU = "Domain Control Verified" or similar text indicating the assurance level of the certificate (on certificates issued prior to July 15, 2021). |
-| Subject <br>(OV Certificates) | CN = domain name of Subscriber's web site<br>O = Subscriber's organization or individual name<br>L = City/town<br>S = State<br>C = Country |
-| Subject <br>(Extended Validation Certificates) | CN = domain name of Subscriber's web site<br>O = Subscriber's full legal organization name. An assumed name or DBA may also be included<br>L = City/town of place of business<br>S = State of place of business<br>C = Country of place of business<br><br>serialNumber= Registration number assigned by incorporating authority or date of incorporation or registration<br>businessCategory=vetting category used to issue certificate as defined in the CA/Browser Forum Guidelines for the<br>Issuance and Management of Extended Validation Certificates<br><br>jurisdictionLocalityName= City/town of incorporation or registration (if applicable)<br>jurisdictionStateOrProvinceName= State of incorporation or registration (if applicable)<br>jurisdictionCountryName= Country of incorporation or registration |
-| Subject Public Key Information | RSA (2048 bits or greater)                                                                        |
-
-| Extensions:                  | Values                                                                                |
-|------------------------------|-----------------------------------------------------------------------------------    |
-| Basic Constraints (critical) | Subject Type=End Entity<br>Path Length Constraint=None                                |
-| Key Usage (critical)         | Digital Signature, Key Encipherment                                                   |
-| Extended Key Usage           | Server Authentication (1.3.6.1.5.5.7.3.1)<br>Client Authentication (1.3.6.1.5.5.7.3.2)  |
-| CRL Distribution Points      | CRL Distribution Point<br>Distribution Point Name:<br>Full Name:<br>URL = <current crl="" uri=""></current> <br>The specific URI will vary depending on certificate type and CRL scope. |
-| Certificate Policies<br>(DV Certificates) | [1]Certificate Policy:<br>Policy Identifier=2.16.840.1.114414.1.7.23.1<br>[1,1]Policy Qualifier Info:<br>Policy Qualifier Id=CPS<br>Qualifier:<br>http://certificates.starfieldtech.com/repository/<br>[2]Certificate Policy:<br>Policy Identifier=2.23.140.1.2.1 |
-| Certificate Policies<br>(OV Certificates) | [1]Certificate Policy:<br>Policy Identifier=2.16.840.1.114414.1.7.23.2<br>[1,1]Policy Qualifier Info:<br>Policy Qualifier Id=CPS<br>Qualifier:<br>http://certificates.starfieldtech.com/repository/<br>[2]Certificate Policy:<br>Policy Identifier=2.23.140.1.2.2 (OV) or 2.23.140.1.2.3 (IV) |
-| Certificate Policies<br>(Extended Validation Certificates) | [1]Certificate Policy:<br>Policy Identifier=2.16.840.1.114414.1.7.23.3<br>[1,1]Policy Qualifier Info:<br>Policy Qualifier Id=CPS<br>Qualifier:<br>http://certificates.starfieldtech.com/repository/<br>[2]Certificate Policy:<br>Policy Identifier=2.23.140.1.1 |
-| Authority Information Access | [1]Authority Info Access<br>Access Method=Certification Authority Issuer (1.3.6.1.5.5.7.48.2)<br>Alternative Name:<br>URL=http://certificates.starfieldtech.com/repository/sfig2.crt<br>*URL of the appropriate OCSP responder if OCSP revocation checking is supported* <br> [2]Authority Info Access<br>Access Method=On-line Certificate Status Protocol (1.3.6.1.5.5.7.48.1)<br>Alternative Name:<br>URL=http://ocsp.starfieldtech.com | 
-| Authority Key Identifier     | 25 45 81 68 50 26 38 3d 3b 2d 2c be cd 6a d9 b6 3d b3 66 63                                         |
-| Subject Alternative Name     | Contains dNSName entries corresponding to Fully-Qualified Domain Names or Wildcard Domain Names validated in accordance with Section 3.2.2.4. Wildcard Domain Names are additionally validated in accordance with Section 3.2.2.6. Internal Names and Domain Names ending in an IP Address Reverse Zone Suffix are not permitted. Each Domain Name is encoded using P-Labels or Non-Reserved LDH Labels, as applicable, separated by the U+002E FULL STOP (".") character. The zero-length Domain Label representing the DNS root zone is not included. |
-| Subject Key Identifier       | 160-bit SHA1 hash of the public key contained within this certificate                                      |
-| Extended Validation Certificates<br>(OID: 1.3.6.1.4.1.11129.2.4.2) | One or more RFC 6962 Signed Certificate Timestamps | 
-
-### <span id="page-107-0"></span> **10.4.5 GoDaddy TLS Intermediate CA DV - R1v1: Subscriber Certificates**
-
-The following certificate profile is used for Go Daddy branded Subscriber Certificates issued from the GoDaddy TLS Intermediate CA DV - R1v1. At a minimum, the following fields will be populated as described, in accordance with IETF [RFC 5280.](https://tools.ietf.org/html/rfc5280)
-
- Field              | Description                                                                                                    |
-|-------------------|----------------------------------------------------------------------------------------------------------------|
-| Version           | V3                                                                                                             |
-| Serial Number     | Unique value with 64-bits of entropy for each certificate issued by the Issuing CA                             |
-| Signature Algorithm Identifier | sha256RSA (OID: 1.2.840.113549.1.1.11)                                                            |
-| Issuer            | CN = GoDaddy TLS Intermediate CA DV - R1v1<br>O = GoDaddy.com<br><br>C=US                                      |
-| Valid From        | Date and time of Certificate issuance                                                                          |
-| Valid To          | A date up to the maximum permitted validity period at the time of issuance after Certificate issuance (depending on SSL certificate type). |
-| Subject           | CN = domain name of Subscriber's web site                                                                      |
-| Subject Public Key Information | RSA (2048 bits or greater)                                                                        |
-
-| Extensions:                  | Values                                                                                |
-|------------------------------|-----------------------------------------------------------------------------------    |
-| Basic Constraints (critical) | Subject Type=End Entity<br>Path Length Constraint=None                                |
-| Key Usage (critical)         | Digital Signature, Key Encipherment                                                   |
-| Extended Key Usage           | Server Authentication (1.3.6.1.5.5.7.3.1)                                             |
-| CRL Distribution Points      | CRL Distribution Point<br>Distribution Point Name:<br>Full Name:<br>URL = <current crl="" uri=""></current> <br>The specific URI will vary depending on certificate type and CRL scope. |
-| Certificate Policies<br>(DV Certificates) | [1]Certificate Policy:<br>Policy Identifier=2.23.140.1.2.1 (DV) <br> [2]Certificate Policy:<br>Policy Identifier=2.16.840.1.114413.1.7.23.1<br>[2,2]Policy Qualifier Info:<br>Policy Qualifier Id=CPS<br>Qualifier:<br>http://certificates.godaddy.com/repository/ |
-| Authority Information Access | [1]Authority Info Access<br>Access Method=Certification Authority Issuer (1.3.6.1.5.5.7.48.2)<br>Alternative Name:<br>URL=http://certificates.godaddy.com/repository/gd_tls_issuing_dv-r1v1.crt<br>*URL of the appropriate OCSP responder if OCSP revocation checking is supported* <br> [2]Authority Info Access<br>Access Method=On-line Certificate Status Protocol (1.3.6.1.5.5.7.48.1)<br>Alternative Name:<br>URL=http://ocsp.godaddy.com<br> | 
-| Authority Key Identifier     | 89:EB:E7:1D:79:C3:BE:DB:3F:DC:8E:20:B0:FB:E4:1E:7C:39:F6:2B                                          |
-| Subject Alternative Name     | Contains dNSName entries corresponding to Fully-Qualified Domain Names or Wildcard Domain Names validated in accordance with Section 3.2.2.4. Wildcard Domain Names are additionally validated in accordance with Section 3.2.2.6. Internal Names and Domain Names ending in an IP Address Reverse Zone Suffix are not permitted. Each Domain Name is encoded using P-Labels or Non-Reserved LDH Labels, as applicable, separated by the U+002E FULL STOP (".") character. The zero-length Domain Label representing the DNS root zone is not included. |
-| Subject Key Identifier       | 160-bit SHA1 hash of the public key contained within this certificate                                      |
-
-
-### <span id="page-107-0"></span> **10.4.6 GoDaddy TLS Intermediate CA OV - R1v1: Subscriber Certificates**
-
-The following certificate profile is used for Go Daddy branded Subscriber Certificates issued from the GoDaddy TLS Intermediate CA OV - R1v1. At a minimum, the following fields will be populated as described, in accordance with IETF [RFC 5280.](https://tools.ietf.org/html/rfc5280)
-
- Field              | Description                                                                                                    |
-|-------------------|----------------------------------------------------------------------------------------------------------------|
-| Version           | V3                                                                                                             |
-| Serial Number     | Unique value with 64-bits of entropy for each certificate issued by the Issuing CA                             |
-| Signature Algorithm Identifier | sha256RSA (OID: 1.2.840.113549.1.1.11)                                                            |
-| Issuer            | CN = GoDaddy TLS Intermediate CA OV - R1v1<br>O = GoDaddy.com<br><br>C=US                                      |
-| Valid From        | Date and time of Certificate issuance                                                                          |
-| Valid To          | A date up to the maximum permitted validity period at the time of issuance after Certificate issuance (depending on SSL certificate type). |
-| Subject           | CN = domain name of Subscriber's web site<br>O = Subscriber's organization or individual name<br>L = City/town<br>S = State<br>C = Country |
-| Subject Public Key Information | RSA (2048 bits or greater)                                                                        |
-
-| Extensions:                  | Values                                                                                |
-|------------------------------|-----------------------------------------------------------------------------------    |
-| Basic Constraints (critical) | Subject Type=End Entity<br>Path Length Constraint=None                                |
-| Key Usage (critical)         | Digital Signature, Key Encipherment                                                   |
-| Extended Key Usage           | Server Authentication (1.3.6.1.5.5.7.3.1)                                             |
-| CRL Distribution Points      | CRL Distribution Point<br>Distribution Point Name:<br>Full Name:<br>URL = <current crl="" uri=""></current> <br>The specific URI will vary depending on certificate type and CRL scope. |
-| Certificate Policies         | [1]Certificate Policy:<br>Policy Identifier=2.23.140.1.2.2 (OV) <br> [2]Certificate Policy:<br>Policy Identifier=2.16.840.1.114413.1.7.23.2<br>[2,2]Policy Qualifier Info:<br>Policy Qualifier Id=CPS<br>Qualifier:<br>http://certificates.godaddy.com/repository/<br> |
-| Authority Information Access | [1]Authority Info Access<br>Access Method=Certification Authority Issuer (1.3.6.1.5.5.7.48.2)<br>Alternative Name:<br>URL=http://certificates.godaddy.com/repository/gd_tls_issuing_ov-r1v1.crt<br>*URL of the appropriate OCSP responder if OCSP revocation checking is supported* <br> [2]Authority Info Access<br>Access Method=On-line Certificate Status Protocol (1.3.6.1.5.5.7.48.1)<br>Alternative Name:<br>URL=http://ocsp.godaddy.com<br> | 
-| Authority Key Identifier     | 52:6B:9B:67:56:5C:86:69:19:D0:61:CA:2B:68:CC:B8:34:09:81:C2                                          |
-| Subject Alternative Name     | Contains dNSName entries corresponding to Fully-Qualified Domain Names or Wildcard Domain Names validated in accordance with Section 3.2.2.4. Wildcard Domain Names are additionally validated in accordance with Section 3.2.2.6. Internal Names and Domain Names ending in an IP Address Reverse Zone Suffix are not permitted. Each Domain Name is encoded using P-Labels or Non-Reserved LDH Labels, as applicable, separated by the U+002E FULL STOP (".") character. The zero-length Domain Label representing the DNS root zone is not included. |
-| Subject Key Identifier       | 160-bit SHA1 hash of the public key contained within this certificate                                      |
-
-### <span id="page-107-0"></span> **10.4.7 GoDaddy TLS Intermediate CA EV - R1v1: Subscriber Certificates**
-
-The following certificate profile is used for Go Daddy branded Subscriber Certificates issued from the GoDaddy TLS Intermediate CA EV - R1v1. At a minimum, the following fields will be populated as described, in accordance with IETF [RFC 5280.](https://tools.ietf.org/html/rfc5280)
-
- Field              | Description                                                                                                    |
-|-------------------|----------------------------------------------------------------------------------------------------------------|
-| Version           | V3                                                                                                             |
-| Serial Number     | Unique value with 64-bits of entropy for each certificate issued by the Issuing CA                             |
-| Signature Algorithm Identifier | sha256RSA (OID: 1.2.840.113549.1.1.11)                                                            |
-| Issuer            | CN = GoDaddy TLS Intermediate CA EV - R1v1<br>O = GoDaddy.com<br><br>C=US                                      |
-| Valid From        | Date and time of Certificate issuance                                                                          |
-| Valid To          | A date up to the maximum permitted validity period at the time of issuance after Certificate issuance (depending on SSL certificate type). |
-| Subject <br>(Extended Validation Certificates) | CN = domain name of Subscriber's web site<br>O = Subscriber's full legal organization name. An assumed name or DBA may also be included<br>L = City/town of place of business<br>S = State of place of business<br>C = Country of place of business<br><br>serialNumber= Registration number assigned by incorporating authority or date of incorporation or registration<br>businessCategory=vetting category used to issue certificate as defined in the CA/Browser Forum Guidelines for the<br>Issuance and Management of Extended Validation Certificates<br><br>jurisdictionLocalityName= City/town of incorporation or registration (if applicable)<br>jurisdictionStateOrProvinceName= State of incorporation or registration (if applicable)<br>jurisdictionCountryName= Country of incorporation or registration |
-| Subject Public Key Information | RSA (2048 bits or greater)                                                                        |
-
-| Extensions:                  | Values                                                                                |
-|------------------------------|-----------------------------------------------------------------------------------    |
-| Basic Constraints (critical) | Subject Type=End Entity<br>Path Length Constraint=None                                |
-| Key Usage (critical)         | Digital Signature, Key Encipherment                                                   |
-| Extended Key Usage           | Server Authentication (1.3.6.1.5.5.7.3.1)                                             |
-| CRL Distribution Points      | CRL Distribution Point<br>Distribution Point Name:<br>Full Name:<br>URL = <current crl="" uri=""></current> <br>The specific URI will vary depending on certificate type and CRL scope. |
-| Certificate Policies         | [1]Certificate Policy:<br>Policy Identifier=2.23.140.1.1 (EV) <br> [2]Certificate Policy:<br>Policy Identifier=2.16.840.1.114413.1.7.23.3<br>[2,2]Policy Qualifier Info:<br>Policy Qualifier Id=CPS<br>Qualifier:<br>http://certificates.godaddy.com/repository/<br> |
-| Authority Information Access | [1]Authority Info Access<br>Access Method=Certification Authority Issuer (1.3.6.1.5.5.7.48.2)<br>Alternative Name:<br>URL=http://certificates.godaddy.com/repository/gd_tls_issuing_ev-r1v1.crt<br>*URL of the appropriate OCSP responder if OCSP revocation checking is supported* <br> [2]Authority Info Access<br>Access Method=On-line Certificate Status Protocol (1.3.6.1.5.5.7.48.1)<br>Alternative Name:<br>URL=http://ocsp.godaddy.com<br> | 
-| Authority Key Identifier     | 93:86:30:25:E7:2E:08:89:00:FA:42:9F:3C:2B:63:65:43:C3:43:2C                                          |
-| Subject Alternative Name     | Required, set to:<br>1. NS=Fully-Qualified Domain Name of the Subscriber's site,<br> domain name remaining after removing "www." from the left hand portion of the Fully-Qualified Domain Name. <br>And/or:<br>2. DNS=domain name of Subscriber's site, domain name of additional sites<br>which have undergone the following verification step as part of the authentication<br>process: the individual requesting the certificate has access to the domain<br>name(s) that are specified<br>in the certificate application (per 3.2.12) |
-| Subject Key Identifier       | 160-bit SHA1 hash of the public key contained within this certificate   
-
-
-### <span id="page-108-0"></span> **10.4.8 Starfield TLS Intermediate CA DV - R1v1: Subscriber Certificates**
-
-The following certificate profile is used for Go Daddy branded Subscriber Certificates issued from the Starfield TLS Intermediate CA DV - R1v1. At a minimum, the following fields will be populated as described, in accordance with IETF [RFC 5280.](https://tools.ietf.org/html/rfc5280)
-
- Field              | Description                                                                                                    |
-|-------------------|----------------------------------------------------------------------------------------------------------------|
-| Version           | V3                                                                                                             |
-| Serial Number     | Unique value with 64-bits of entropy for each certificate issued by the Issuing CA                             |
-| Signature Algorithm Identifier | sha256RSA (OID: 1.2.840.113549.1.1.11)                                                            |
-| Issuer            | CN = Starfield TLS Intermediate CA DV - R1v1<br>O = Starfield Technologies<br><br>C=US                                      |
-| Valid From        | Date and time of Certificate issuance                                                                          |
-| Valid To          | A date up to the maximum permitted validity period at the time of issuance after Certificate issuance (depending on SSL certificate type). |
-| Subject           | CN = domain name of Subscriber's web site                                                                      |
-| Subject Public Key Information | RSA (2048 bits or greater)                                                                        |
-
-| Extensions:                  | Values                                                                                |
-|------------------------------|-----------------------------------------------------------------------------------    |
-| Basic Constraints (critical) | Subject Type=End Entity<br>Path Length Constraint=None                                |
-| Key Usage (critical)         | Digital Signature, Key Encipherment                                                   |
-| Extended Key Usage           | Server Authentication (1.3.6.1.5.5.7.3.1)                                             |
-| CRL Distribution Points      | CRL Distribution Point<br>Distribution Point Name:<br>Full Name:<br>URL = <current crl="" uri=""></current> <br>The specific URI will vary depending on certificate type and CRL scope. |
-| Certificate Policies<br>(DV Certificates) | [1]Certificate Policy:<br>Policy Identifier=2.23.140.1.2.1 (DV) <br> [2]Certificate Policy:<br>Policy Identifier=2.16.840.1.114414.1.7.23.1<br>[2,2]Policy Qualifier Info:<br>Policy Qualifier Id=CPS<br>Qualifier:<br>http://certificates.starfieldtech.com/repository/ |
-| Authority Information Access | [1]Authority Info Access<br>Access Method=Certification Authority Issuer (1.3.6.1.5.5.7.48.2)<br>Alternative Name:<br>URL=http://certificates.starfieldtech.com/repository/sf_tls_issuing_dv-r1v1.crt<br>*URL of the appropriate OCSP responder if OCSP revocation checking is supported* <br> [2]Authority Info Access<br>Access Method=On-line Certificate Status Protocol (1.3.6.1.5.5.7.48.1)<br>Alternative Name:<br>URL=http://ocsp.starfieldtech.com | 
-| Authority Key Identifier     | 99:B4:6D:DD:8D:0C:6D:FA:2D:A0:9F:22:21:E8:73:C2:18:BC:85:D9                                          |
-| Subject Alternative Name     | Contains dNSName entries corresponding to Fully-Qualified Domain Names or Wildcard Domain Names validated in accordance with Section 3.2.2.4. Wildcard Domain Names are additionally validated in accordance with Section 3.2.2.6. Internal Names and Domain Names ending in an IP Address Reverse Zone Suffix are not permitted. Each Domain Name is encoded using P-Labels or Non-Reserved LDH Labels, as applicable, separated by the U+002E FULL STOP (".") character. The zero-length Domain Label representing the DNS root zone is not included. |
-| Subject Key Identifier       | 160-bit SHA1 hash of the public key contained within this certificate                                      |
-
-
-### <span id="page-108-0"></span> **10.4.9 Starfield TLS Intermediate CA OV - R1v1: Subscriber Certificates**
-
-The following certificate profile is used for Go Daddy branded Subscriber Certificates issued from the Starfield TLS Intermediate CA OV - R1v1. At a minimum, the following fields will be populated as described, in accordance with IETF [RFC 5280.](https://tools.ietf.org/html/rfc5280)
-
- Field              | Description                                                                                                    |
-|-------------------|----------------------------------------------------------------------------------------------------------------|
-| Version           | V3                                                                                                             |
-| Serial Number     | Unique value with 64-bits of entropy for each certificate issued by the Issuing CA                             |
-| Signature Algorithm Identifier | sha256RSA (OID: 1.2.840.113549.1.1.11)                                                            |
-| Issuer            | CN = Starfield TLS Intermediate CA OV - R1v1<br>O = Starfield Technologies<br><br>C=US                                      |
-| Valid From        | Date and time of Certificate issuance                                                                          |
-| Valid To          | A date up to the maximum permitted validity period at the time of issuance after Certificate issuance (depending on SSL certificate type). |
-| Subject           | CN = domain name of Subscriber's web site<br>O = Subscriber's organization or individual name<br>L = City/town<br>S = State<br>C = Country |
-| Subject Public Key Information | RSA (2048 bits or greater)                                                                        |
-
-| Extensions:                  | Values                                                                                |
-|------------------------------|-----------------------------------------------------------------------------------    |
-| Basic Constraints (critical) | Subject Type=End Entity<br>Path Length Constraint=None                                |
-| Key Usage (critical)         | Digital Signature, Key Encipherment                                                   |
-| Extended Key Usage           | Server Authentication (1.3.6.1.5.5.7.3.1)                                             |
-| CRL Distribution Points      | CRL Distribution Point<br>Distribution Point Name:<br>Full Name:<br>URL = <current crl="" uri=""></current> <br>The specific URI will vary depending on certificate type and CRL scope. |
-| Certificate Policies         | [1]Certificate Policy:<br>Policy Identifier=2.23.140.1.2.2 (OV) <br> [2]Certificate Policy:<br>Policy Identifier=2.16.840.1.114414.1.7.23.2<br>[2,2]Policy Qualifier Info:<br>Policy Qualifier Id=CPS<br>Qualifier:<br>http://certificates.starfieldtech.com/repository/<br> |
-| Authority Information Access | [1]Authority Info Access<br>Access Method=Certification Authority Issuer (1.3.6.1.5.5.7.48.2)<br>Alternative Name:<br>URL=http://certificates.starfieldtech.com/repository/sf_tls_issuing_ov-r1v1.crt <br>*URL of the appropriate OCSP responder if OCSP revocation checking is supported* <br> [2]Authority Info Access<br>Access Method=On-line Certificate Status Protocol (1.3.6.1.5.5.7.48.1)<br>Alternative Name:<br>URL=http://ocsp.starfieldtech.com<br> | 
-| Authority Key Identifier     | 37:16:27:88:47:9E:A4:61:2A:3C:E5:3C:26:74:84:A9:50:AA:54:88                                          |
-| Subject Alternative Name     | Contains dNSName entries corresponding to Fully-Qualified Domain Names or Wildcard Domain Names validated in accordance with Section 3.2.2.4. Wildcard Domain Names are additionally validated in accordance with Section 3.2.2.6. Internal Names and Domain Names ending in an IP Address Reverse Zone Suffix are not permitted. Each Domain Name is encoded using P-Labels or Non-Reserved LDH Labels, as applicable, separated by the U+002E FULL STOP (".") character. The zero-length Domain Label representing the DNS root zone is not included. |
-| Subject Key Identifier       | 160-bit SHA1 hash of the public key contained within this certificate                                      |
-
-### <span id="page-108-0"></span> **10.4.10 Starfield TLS Intermediate CA EV - R1v1: Subscriber Certificates**
-
-The following certificate profile is used for Go Daddy branded Subscriber Certificates issued from the Starfield TLS Intermediate CA EV - R1v1. At a minimum, the following fields will be populated as described, in accordance with IETF [RFC 5280.](https://tools.ietf.org/html/rfc5280)
-
- Field              | Description                                                                                                    |
-|-------------------|----------------------------------------------------------------------------------------------------------------|
-| Version           | V3                                                                                                             |
-| Serial Number     | Unique value with 64-bits of entropy for each certificate issued by the Issuing CA                             |
-| Signature Algorithm Identifier | sha256RSA (OID: 1.2.840.113549.1.1.11)                                                            |
-| Issuer            | CN = Starfield TLS Intermediate CA EV - R1v1<br>O = Starfield Technologies<br><br>C=US                                      |
-| Valid From        | Date and time of Certificate issuance                                                                          |
-| Valid To          | A date up to the maximum permitted validity period at the time of issuance after Certificate issuance (depending on SSL certificate type). |
-| Subject <br>(Extended Validation Certificates) | CN = domain name of Subscriber's web site<br>O = Subscriber's full legal organization name. An assumed name or DBA may also be included<br>L = City/town of place of business<br>S = State of place of business<br>C = Country of place of business<br><br>serialNumber= Registration number assigned by incorporating authority or date of incorporation or registration<br>businessCategory=vetting category used to issue certificate as defined in the CA/Browser Forum Guidelines for the<br>Issuance and Management of Extended Validation Certificates<br><br>jurisdictionLocalityName= City/town of incorporation or registration (if applicable)<br>jurisdictionStateOrProvinceName= State of incorporation or registration (if applicable)<br>jurisdictionCountryName= Country of incorporation or registration |
-| Subject Public Key Information | RSA (2048 bits or greater)                                                                        |
-
-| Extensions:                  | Values                                                                                |
-|------------------------------|-----------------------------------------------------------------------------------    |
-| Basic Constraints (critical) | Subject Type=End Entity<br>Path Length Constraint=None                                |
-| Key Usage (critical)         | Digital Signature, Key Encipherment                                                   |
-| Extended Key Usage           | Server Authentication (1.3.6.1.5.5.7.3.1)                                             |
-| CRL Distribution Points      | CRL Distribution Point<br>Distribution Point Name:<br>Full Name:<br>URL = <current crl="" uri=""></current> <br>The specific URI will vary depending on certificate type and CRL scope. |
-| Certificate Policies         | [1]Certificate Policy:<br>Policy Identifier=2.23.140.1.1 (EV) <br> [2]Certificate Policy:<br>Policy Identifier=2.16.840.1.114414.1.7.23.3<br>[2,2]Policy Qualifier Info:<br>Policy Qualifier Id=CPS<br>Qualifier:<br>http://certificates.starfieldtech.com/repository/<br> |
-| Authority Information Access | [1]Authority Info Access<br>Access Method=Certification Authority Issuer (1.3.6.1.5.5.7.48.2)<br>Alternative Name:<br>URL=http://certificates.starfieldtech.com/repository/sf_tls_issuing_ev-r1v1.crt<br>*URL of the appropriate OCSP responder if OCSP revocation checking is supported* <br> [2]Authority Info Access<br>Access Method=On-line Certificate Status Protocol (1.3.6.1.5.5.7.48.1)<br>Alternative Name:<br>URL=http://ocsp.starfieldtech.com<br> | 
-| Authority Key Identifier     | 80:E5:60:C4:34:B4:67:A8:C3:37:15:86:FD:E4:F2:0A:3F:E0:85:37                                          |
-| Subject Alternative Name     | Contains dNSName entries corresponding to Fully-Qualified Domain Names or Wildcard Domain Names validated in accordance with Section 3.2.2.4. Wildcard Domain Names are additionally validated in accordance with Section 3.2.2.6. Internal Names and Domain Names ending in an IP Address Reverse Zone Suffix are not permitted. Each Domain Name is encoded using P-Labels or Non-Reserved LDH Labels, as applicable, separated by the U+002E FULL STOP (".") character. The zero-length Domain Label representing the DNS root zone is not included. |
-| Subject Key Identifier       | 160-bit SHA1 hash of the public key contained within this certificate   
+The following sections describe our current certificate profiles. Historical certificate profiles are available in our [repository](https://certs.godaddy.com/repository/).
+
+### 10.1 Root CA Certificate Profile
+
+The following certificate profile describes the GoDaddy and Starfield R1 and G2 Root CA Certificates. The R1 hierarchies are the only hierarchies currently used for active TLS certificate issuance. The G2 hierarchies are no longer used for active certificate issuance.
+
+| Field | Description |
+|---|---|
+| `tbsCertificate` | |
+| `version` | X.509 Version 3 |
+| `serialNumber` | Contains the unique serial number assigned to the Root CA Certificate. |
+| `signature` | SHA-256 with RSA Encryption (`sha256WithRSAEncryption`). |
+| `issuer` | Byte-for-byte identical to the `subject` field of the Root CA Certificate. |
+| `validity` | Contains the `notBefore` and `notAfter` dates defining the validity period of the Root CA Certificate. |
+| `subject` | Contains the Root CA Common Name (`CN`), Organization (`O`), and Country (`C`). G2 Root CA Certificates additionally contain Locality (`L`) and State or Province (`ST`). |
+| `subjectPublicKeyInfo` | RSA public key, minimum 2048 bits. |
+| `issuerUniqueID` | Not present |
+| `subjectUniqueID` | Not present |
+| `extensions` | |
+| `basicConstraints` | Critical, with `cA` set to `TRUE`. |
+| `certificatePolicies` | Contains the applicable certificate policy identifiers and policy qualifiers, if present. |
+| `keyUsage` | Critical, containing keyCertSign (5) and cRLSign (6). R1 Root CA Certificates additionally contain digitalSignature (0). |
+| `subjectKeyIdentifier` | Contains the key identifier associated with the Root CA public key. |
+| Any other extension | As specified in the applicable Root CA Certificate. |
+| `signatureAlgorithm` | Byte-for-byte identical to the `tbsCertificate.signature` field. |
+| `signatureValue` | A signature appropriate to the `signatureAlgorithm` field. |
+
+### 10.2 Cross-Signed CA Certificate Profile
+
+The following certificate profile describes Cross-Signed CA Certificates associated with the GoDaddy and Starfield certificate hierarchies. 
+
+| Field | Description |
+|---|---|
+| `tbsCertificate` | |
+| `version` | X.509 Version 3 |
+| `serialNumber` | Contains the unique serial number assigned to the Cross-Signed CA Certificate. |
+| `signature` | Contains the signature algorithm used by the issuing CA. |
+| `issuer` | Byte-for-byte identical to the `subject` field of the issuing CA Certificate. |
+| `validity` | Contains the `notBefore` and `notAfter` dates defining the validity period of the Cross-Signed CA Certificate. |
+| `subject` | Contains the distinguished name of the CA being cross-signed. |
+| `subjectPublicKeyInfo` | Contains the public key of the CA being cross-signed. |
+| `issuerUniqueID` | Not present |
+| `subjectUniqueID` | Not present |
+| `extensions` | |
+| `authorityInformationAccess` | Contains the URI of the issuing CA Certificate, if present. |
+| `authorityKeyIdentifier` | Contains the key identifier associated with the issuing CA public key. |
+| `basicConstraints` | Critical, with `cA` set to `TRUE`. |
+| `certificatePolicies` | Contains the applicable certificate policy identifiers and policy qualifiers, if present. |
+| `crlDistributionPoints` | Contains the applicable CRL distribution point URI, if present. |
+| `keyUsage` | Critical, containing the applicable CA certificate-signing and CRL-signing key usage bits. |
+| `subjectKeyIdentifier` | Contains the key identifier associated with the public key of the CA being cross-signed. |
+| Any other extension | As specified in the applicable Cross-Signed CA Certificate. |
+| `signatureAlgorithm` | Byte-for-byte identical to the `tbsCertificate.signature` field. |
+| `signatureValue` | A signature appropriate to the `signatureAlgorithm` field. |
+
+### 10.3 Subordinate CA Certificate Profiles
+
+All active TLS certificate issuance is performed under the GoDaddy and Starfield R1 hierarchies. The G2 hierarchies are no longer used for certificate issuance. 
+
+#### 10.3.1 R1 Subordinate CA Certificate Profile
+
+| Field | Description |
+|---|---|
+| `tbsCertificate` | |
+| `version` | X.509 Version 3 |
+| `serialNumber` | More than 100 bits of output from a CSPRNG, optionally with additional non-random bits. |
+| `signature` | SHA-256 with RSA Encryption (`sha256WithRSAEncryption`). |
+| `issuer` | Byte-for-byte identical to the `subject` field of the issuing Root CA Certificate. |
+| `validity` | Contains the `notBefore` and `notAfter` dates defining the validity period of the Subordinate CA Certificate. |
+| `subject` | Contains the Subordinate CA Common Name (`CN`), Organization (`O`), and Country (`C`). |
+| `subjectPublicKeyInfo` | RSA public key, 4096 bits. |
+| `issuerUniqueID` | Not present |
+| `subjectUniqueID` | Not present |
+| `extensions` | |
+| `authorityInformationAccess` | Contains the HTTP URI of the issuing Root CA Certificate. |
+| `authorityKeyIdentifier` | Contains a `keyIdentifier` corresponding to the `subjectKeyIdentifier` of the issuing Root CA Certificate. |
+| `basicConstraints` | Critical, with `cA` set to `TRUE` and `pathLenConstraint` set to 0. |
+| `certificatePolicies` | Contains the applicable CA/Browser Forum Reserved Policy Identifier based on the certificate type: Domain Validated (DV) `2.23.140.1.2.1`, Organization Validated (OV) `2.23.140.1.2.2`, or Extended Validation (EV) `2.23.140.1.1`. |
+| `crlDistributionPoints` | Contains the HTTP URI of a CRL issued by the issuing Root CA whose scope includes this certificate. |
+| `extKeyUsage` | Contains only TLS Web Server Authentication (`id-kp-serverAuth`, OID `1.3.6.1.5.5.7.3.1`). |
+| `keyUsage` | Critical, with only the `digitalSignature` (0), `keyCertSign` (5), and `cRLSign` (6) bits set. |
+| `subjectKeyIdentifier` | Contains the key identifier associated with the Subordinate CA public key. |
+| Any other extension | Not present |
+| `signatureAlgorithm` | Byte-for-byte identical to the `tbsCertificate.signature` field. |
+| `signatureValue` | A signature appropriate to the `signatureAlgorithm` field. |
+
+#### 10.3.2 G2 Subordinate CA Certificate Profile
+
+| Field | Description |
+|---|---|
+| `tbsCertificate` | |
+| `version` | X.509 Version 3 |
+| `serialNumber` | `07` |
+| `signature` | SHA-256 with RSA Encryption (`sha256WithRSAEncryption`). |
+| `issuer` | Byte-for-byte identical to the `subject` field of the applicable G2 Root CA Certificate. |
+| `validity` | Contains the `notBefore` and `notAfter` dates defining the validity period of the Subordinate CA Certificate. |
+| `subject` | Contains the Subordinate CA Common Name (`CN`), Organization (`O`), Organizational Unit (`OU`), Locality (`L`), State or Province (`ST`), and Country (`C`). |
+| `subjectPublicKeyInfo` | RSA public key, 2048 bits. |
+| `issuerUniqueID` | Not present |
+| `subjectUniqueID` | Not present |
+| `extensions` | |
+| `authorityInformationAccess` | Contains an OCSP responder URI: `http://ocsp.godaddy.com/` for GoDaddy or `http://ocsp.starfieldtech.com/` for Starfield. |
+| `authorityKeyIdentifier` | Contains the key identifier associated with the issuing G2 Root CA public key. |
+| `basicConstraints` | Critical, with `cA` set to `TRUE`. No path length constraint. |
+| `certificatePolicies` | Contains `anyPolicy` (`2.5.29.32.0`) with a CPS URI policy qualifier: `https://certs.godaddy.com/repository/` for GoDaddy or `https://certs.starfieldtech.com/repository/` for Starfield. |
+| `crlDistributionPoints` | Contains `http://crl.godaddy.com/gdroot-g2.crl` for GoDaddy or `http://crl.starfieldtech.com/sfroot-g2.crl` for Starfield. |
+| `extKeyUsage` | Not present |
+| `keyUsage` | Critical, with only the `keyCertSign` (5) and `cRLSign` (6) bits set. |
+| `subjectKeyIdentifier` | Contains the key identifier associated with the Subordinate CA public key. |
+| Any other extension | Not present |
+| `signatureAlgorithm` | Byte-for-byte identical to the `tbsCertificate.signature` field. |
+| `signatureValue` | A signature appropriate to the `signatureAlgorithm` field. |
+
+### 10.4 Subscriber Certificate Profile
+
+The following certificate profile describes actively issued TLS Subscriber Certificates, including Domain Validated (DV), Organization Validated (OV), and Extended Validation (EV) Certificates.
+
+| Field | Description |
+|---|---|
+| `tbsCertificate` | |
+| `version` | X.509 Version 3 |
+| `serialNumber` | Unique serial number containing at least 64 bits of output from a CSPRNG, in accordance with the Baseline Requirements. Optionally with additional non-random bits. |
+| `signature` | SHA-256 with RSA Encryption (`sha256WithRSAEncryption`). |
+| `issuer` | Byte-for-byte identical to the `subject` field of the Issuing CA Certificate. |
+| `validity` | Contains `notBefore` and `notAfter` dates, with a validity period not exceeding the maximum permitted by the Baseline Requirements at the time of issuance. |
+| `subject` | **DV:** Contains the domain name of Subscriber's web site (`CN`), when present. **OV:** Contains `CN`, Subscriber's organization (`O`), and Country (`C`). State or Province (`ST`) is required when Locality (`L`) is absent and is otherwise optional. Locality (`L`) is required when State or Province (`ST`) is absent and is otherwise optional. **EV:** Contains the applicable OV fields, `serialNumber`, `businessCategory`, `jurisdictionCountryName`, and, where required, `jurisdictionStateOrProvinceName` and `jurisdictionLocalityName`, in accordance with the EV Guidelines. |
+| `subjectPublicKeyInfo` | RSA public key, 2048 bits or greater. |
+| `issuerUniqueID` | Not present |
+| `subjectUniqueID` | Not present |
+| `extensions` | |
+| `authorityInformationAccess` | Contains the HTTP URI of the Issuing CA Certificate and, if supported, the URI of the applicable OCSP responder. |
+| `authorityKeyIdentifier` | Contains a `keyIdentifier` byte-for-byte identical to the `subjectKeyIdentifier` of the Issuing CA Certificate. |
+| `basicConstraints` | Critical, with `cA` set to `FALSE`. |
+| `certificatePolicies` | Contains the applicable CA/Browser Forum Reserved Policy Identifier for DV (`2.23.140.1.2.1`), OV (`2.23.140.1.2.2`), or EV (`2.23.140.1.1`), along with the applicable GoDaddy policy identifier (`2.16.840.1.114413.1.7.23.x`) or Starfield policy identifier (`2.16.840.1.114414.1.7.23.x`), where `x` is `1` for DV, `2` for OV, or `3` for EV. The applicable CA-specific policy identifier includes a CPS URI policy qualifier. |
+| `crlDistributionPoints` | Contains the HTTP URI of a CRL issued by the Issuing CA whose scope includes this certificate. |
+| `extKeyUsage` | Contains TLS Web Server Authentication (`id-kp-serverAuth`, OID `1.3.6.1.5.5.7.3.1`). |
+| `keyUsage` | Critical, with the `digitalSignature` (0) and `keyEncipherment` (2) bits set for RSA Subscriber Certificates. |
+| `subjectAltName` | Contains dNSName entries corresponding to Fully-Qualified Domain Names or Wildcard Domain Names validated in accordance with Section 3.2.2.4. Wildcard Domain Names are permitted in DV and OV Certificates only and are not permitted in EV Certificates. Wildcard Domain Names are additionally validated in accordance with Section 3.2.2.6. Internal Names and Domain Names ending in an IP Address Reverse Zone Suffix are not permitted. Each Domain Name is encoded using P-Labels or Non-Reserved LDH Labels, as applicable, separated by the U+002E FULL STOP (".") character. The zero-length Domain Label representing the DNS root zone is not included. |
+| `subjectKeyIdentifier` | Contains the key identifier associated with the Subscriber public key. |
+| Any other extension | Not present, except as permitted or required by applicable requirements and the certificate profile. |
+| `signatureAlgorithm` | Byte-for-byte identical to the `tbsCertificate.signature` field. |
+| `signatureValue` | A signature appropriate to the `signatureAlgorithm` field. |
+   
 
 # <span id="page-116-0"></span> **11 APPENDIX B: TEST SITES**
 
