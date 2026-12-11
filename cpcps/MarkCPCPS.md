@@ -6,8 +6,8 @@ Mark Certificate<br>
 Certificate Policy and<br>
 Certification Practice Statement (CP/CPS)</h1>
 
-**Version 1.3**  
-**Date: November 11, 2026**
+**Version 2.0**  
+**Date: December 11, 2026**
 </div>
 
 ## Table of Contents
@@ -343,6 +343,7 @@ The OID-arcs associated with this document is **2.16.840.1.114413.1.7.23.4**.
 | 1.1 | 2026-07-31 | Updated the following sections: 3.2.2.7.1.2, 9  |
 | 1.2 | 2026-08-26 | Updated the Definitions, Acronyms, and References section to include definitions for BIMI and Mark Certificate Guidelines  |
 | 1.3 | 2026-11-11 | Updated the following sections: 10.1.1, 10.2.1, 10.3.1   |
+| 2.0 | 2026-12-11 | Updated the following sections: 1.5.2, 2.2, 3.2.2.3.4, 3.2.2.3.7, 3.2.2.3.12, 3.2.2.3.18, 3.2.2.3.19, 4.2.2, 4.3.1.2, 4.6.3, 4.7.1, 4.7.3, 4.9.1.1, 4.9.1.2, 4.9.2, 4.9.4, 4.9.5, 4.9.9, 4.9.10, 5, 5.1.1, 5.1.2, 5.2.4, 5.3.2, 5.3.3, 5.4.2, 5.4.4, 5.4.6, 5.4.8, 5.5.6, 5.5.7, 5.7.1, 5.7.3, 6.1.1.1, 6.1.1.3, 6.1.6, 6.2.4, 6.2.5, 6.2.6, 6.5.1, 6.6.1, 6.6.2, 6.7, 7.1.4.2.1, 7.1.4.3.1, 7.2.2.1, 7.2.2.2, 8.1, 8.2, 8.3, 8.4, 8.5, 8.6, 8.7, 8.8.1, 8.8.2, 9.12.1, 9.12.2, 9.13, 9.15, 9.16.1, 9.16.2, 9.16.3, 9.16.4 <br> Added the following section: 3.2.2.6.2|
 
 ### 1.3 PKI Participants
 
@@ -449,9 +450,14 @@ Starfield Technologies, LLC
 100 S Mill Ave, Suite 1600  
 Tempe, AZ 85281  
 Phone: 480-505-8800  
-E-mail: practices@starfieldtech.com
+E-mail: [practices@starfieldtech.com](mailto:practices@starfieldtech.com)
 
-In case of a Certificate Problem Report, that concerns a key compromised certificate, a misissued certificate, or any other type of suspicious activity with a certificate, contact us at (480) 505-8852, or practices@starfieldtech.com.
+To submit a Certificate Problem Report concerning a compromised key, a misissued Certificate, or any other suspicious activity involving a Certificate, please contact Starfield using one of the following methods:
+
+- Phone: (480) 505-8852
+- Email: [practices@starfieldtech.com](mailto:practices@starfieldtech.com)
+- GoDaddy Certificate Problem Report, accessible through the [GoDaddy PKI Repository](https://certs.godaddy.com/repository): [https://sec.godaddy.com/report-certificate](https://sec.godaddy.com/report-certificate)
+- Starfield Certificate Problem Report, accessible through the [Starfield PKI Repository](https://certs.secureserver.net/repository): [https://sec.secureserver.net/report-certificate](https://sec.secureserver.net/report-certificate)
 
 The Starfield GPC consists of representatives from executive management, corporate security, PKI operations, and legal.
 
@@ -671,7 +677,7 @@ The Starfield Repository is located at https://certs.starfieldtech.com/repositor
 
 ### 2.2 Publication of Certification Information
 
-The Starfield repository shall contain the current and historical versions of this CP/CPS, a fingerprint of the Starfield Root CAs, current CRLs for the Starfield CAs, and other information relevant to Subscribers and Relying Parties. This CP/CPS is structured in accordance with RFC 3647 in alignment with the most recent published version of the MC Requirements published at https://bimigroup.org.
+The Starfield repository shall contain the current and historical versions of this CP/CPS, a fingerprint of the Starfield Root CAs, current CRLs for the Starfield CAs, and other information relevant to Subscribers and Relying Parties. The Starfield Repository is located at [https://certs.starfieldtech.com/repository](https://certs.starfieldtech.com/repository) and is available on a 24x7 basis. This CP/CPS is structured in accordance with RFC 3647 in alignment with the most recent published version of the MC Requirements published at https://bimigroup.org.
 
 ### 2.3 Time or Frequency of Publication
 
@@ -779,12 +785,11 @@ This method of domain validation is not used.
 
 ###### 3.2.2.3.4 Constructed Email to Domain Contact
 
+Starfield currently supports this method and uses it for non-ACME issuance workflows.
+
 Communicating with the Domain's administrator by (i) using an email address created by pre-pending 'admin', 'administrator', 'webmaster', 'hostmaster', or 'postmaster' in the local part, followed by the at-sign ("@"), followed by an Authorization Domain Name, (ii) including a Random Value in the email, and (iii) receiving a confirming response utilizing the Random Value.
 
-Effective March 15, 2028:
-
-- Starfield MUST NOT rely on this method.
-- Prior validations using this method and validation data gathered according to this method MUST NOT be used to issue Subscriber Certificates.
+Effective March 15, 2028: Starfield MUST NOT rely on this method. Prior validations using this method and validation data gathered according to this method MUST NOT be used to issue Subscriber Certificates.
 
 ###### 3.2.2.3.5 Domain Authorization Document
 
@@ -796,13 +801,13 @@ This method of domain validation is not used. Starfield does use method Agreed-U
 
 ###### 3.2.2.3.7 DNS Change
 
-Having the Applicant demonstrate practical control over the FQDN by confirming the presence of a Random Value generated by Starfield in a DNS TXT or CAA record for an Authorization Domain Name or an Authorization Domain Name that is prefixed with a Domain Label that begins with an underscore character.
+Starfield currently supports this method and uses it for certain issuance workflows.
 
-If a Random Value is used, Starfield or Delegated Third Party SHALL provide a Random Value unique to the certificate request and SHALL not use the Random Value after (i) 30 days or (ii) if the Applicant submitted the certificate request, the timeframe permitted for reuse of validated information relevant to the certificate.
+Having the Applicant demonstrate practical control over the FQDN by confirming the presence of a Random Value generated by Starfield in a DNS TXT record for an Authorization Domain Name or an Authorization Domain Name that is prefixed with a Domain Label that begins with an underscore character.  Starfield does not currently support CNAME or CAA records for this purpose.
+
+If a Random Value is used, Starfield SHALL provide a Random Value unique to the certificate request and SHALL not use the Random Value after (i) 30 days or (ii) if the Applicant submitted the certificate request, the timeframe permitted for reuse of validated information relevant to the certificate.
 
 Starfield has implemented a Multi-Perspective Issuance Corroboration whereby a Network Perspective observes the same challenge information (i.e. Random Value or Request Token) as the Primary Network Perspective.
-
-Once the FQDN has been validated using this method, Starfield MAY also issue Certificates for other FQDNs that end with all the Domain Labels of the validated FQDN.
 
 ###### 3.2.2.3.8 IP Address
 
@@ -822,17 +827,9 @@ This method of domain validation is not used.
 
 ###### 3.2.2.3.12 Validating Applicant as a Domain Contact
 
-Confirming the Applicant is the Domain Name Contact directly with the Domain Name Registrar by determining that the domain was registered using the same account as the certificate.
+Starfield currently supports this method and uses it for certain issuance workflows.
 
-Once the FQDN has been validated using this method, Starfield MAY also issue Certificates for other FQDNs that end with all the Domain Labels of the validated FQDN. This method is suitable for validating Wildcard Domain Names.
-
-When issuing Subscriber Certificates, Starfield MUST NOT rely on Domain Contact information obtained using an HTTPS website, regardless of whether previously obtained information is within the allowed reuse period.
-
-When obtaining Domain Contact information for a requested Domain Name, Starfield:
-
-- if using the WHOIS protocol (RFC 3912), MUST query IANA's WHOIS server and follow referrals to the appropriate WHOIS server.
-- if using the Registry Data Access Protocol (RFC 7482), MUST utilize IANA's bootstrap file to identify and query the correct RDAP server for the domain.
-- MUST NOT rely on cached 1) WHOIS server information that is more than 48 hours old, or 2) RDAP bootstrap data from IANA that is more than 48 hours old, to ensure that it relies upon up-to-date and accurate information.
+Confirming the Applicant is the Domain Name Contact directly with Starfield, an affiliate of the Starfield CA, and determining that the registered domain and SSL certificate request both originate from the same Domain Contact.  
 
 ###### 3.2.2.3.13 Email to DNS CAA Contact
 
@@ -855,6 +852,8 @@ This method of domain validation is not used.
 This method of domain validation is not used.
 
 ###### 3.2.2.3.18 Agreed-Upon Change to Website v2
+
+Starfield currently supports this method and uses it for certain issuance workflows.
 
 Confirming the Applicant's control over the FQDN by verifying that the Request Token or Random Value is contained in the contents of a file.
 
@@ -885,6 +884,8 @@ If a Random Value is used, then:
 Starfield has implemented a Multi-Perspective Issuance Corroboration whereby a Network Perspective observes the same challenge information (i.e. Random Value or Request Token) as the Primary Network Perspective.
 
 ###### 3.2.2.3.19 Agreed-Upon Change to Website - ACME
+
+Starfield currently supports this method and uses it for certain issuance workflows.
 
 Confirming the Applicant's control over a FQDN by validating domain control of the FQDN using the ACME HTTP Challenge method defined in Section 8.3 of RFC 8555.
 
@@ -1019,6 +1020,10 @@ Starfield may accept the following forms of modification of the Registered Mark 
 3. For Word Marks and Combined Marks where the word mark element consists of a single word, the one word MAY be separated into multiple parts which may be stacked or not.
 4. For Word Marks and Combined Marks where the word mark element consists of multiple words, MAY be separated into multiple parts which may be stacked or not, or the multiple words MAY be combined into a single word.
 5. Modified Registered Marks MAY be shown in any font or color against a colored or patterned background.
+
+##### 3.2.2.6.2 Provisional Mark Verification
+
+Not applicable - Starfield does not issue Provisional Mark Verification.
 
 ##### 3.2.2.7 Mark Verification in Verified Mark Certificates
 
@@ -1176,6 +1181,8 @@ An authorization letter from the owner of record of the Registered Mark or Gover
 
 #### 4.2.2 Approval or Rejection of Certificate Applications
 
+Following completion of the verification procedures, a second Validation Specialist who was not responsible for the collection of information reviews all information and documentation assembled in support of the Mark Certificate application, in accordance with Section 3.2.19 of the MC Requirements. Any identified discrepancies must be resolved before the Mark Certificate request is approved. If a discrepancy cannot be resolved, Starfield will reject the Mark Certificate request.
+
 Starfield will reject any Certificate application that cannot be verified. Starfield may also reject a certificate application if Starfield believes that issuing the Certificate could damage or diminish Starfield's reputation or business.
 
 Starfield SHALL NOT issue Certificates containing Internal Names, as such names cannot be validated according to Section 3.2.2.3.
@@ -1198,7 +1205,7 @@ Certificate issuance by any Starfield Root CA requires an individual authorized 
 
 ##### 4.3.1.2 Linting of to-be-signed Certificate content
 
-Starfield has implemented a Linting process to test the technical conformity with the BR’s of each to-be-signed artifact prior to signing it.
+Starfield has implemented a Linting process to test the technical conformity of each to-be-signed artifact prior to signing it. Issuance is automatically prevented when pre-issuance linting identifies an error that would result in non-compliance with applicable requirements. Starfield uses a combination of industry-recognized linting tools and custom lints, and maintains the linting process as part of its Certificate issuance controls.
 
 ##### 4.3.1.3 Linting of issued Certificates
 
@@ -1253,7 +1260,7 @@ Starfield maintains an internal database of all previously revoked Certificates 
 
 #### 4.6.3 Processing Certificate Renewal Requests
 
-Subscribers are permitted to reuse a previous certificate request to replace an expiring or expired Certificate. Where the Subscriber holds a Certificate and the initial Subscriber identification and authentication process (as described in Section 3.2 Initial Identity Validation) has been performed within the maximum time permitted for reuse, Starfield may authenticate a renewal certificate request using a shared secret. Starfield will require re‐verification if Starfield believes that the information has become inaccurate.
+Where the Subscriber holds a Certificate, Starfield may use a shared secret to authenticate the Subscriber or authorized Certificate Requestor submitting the renewal request. Authentication using a shared secret does not replace any domain, identity, or other validation required for issuance of the new Certificate. Prior validation information may only be reused within the applicable reuse periods and requirements of the MC Requirements. Renewal results in the issuance of a new Certificate and does not extend the validity period of the original Certificate.
 
 #### 4.6.4 Notification of New Certificate Issuance to Subscriber
 
@@ -1275,7 +1282,7 @@ No Stipulation.
 
 #### 4.7.1 Circumstance for Certificate Re-key
 
-Subscribers are permitted to submit an unlimited number of requests to re-key any valid Certificate during the validity period of the Certificate. After re‐keying a Certificate, Starfield may revoke the old Certificate in up to 72 hours.
+Subscribers are permitted to submit an unlimited number of requests to re-key any valid Certificate during the validity period of the Certificate. When re-keying is performed for replacement of an otherwise-valid Certificate, Starfield will generally revoke the replaced Certificate as part of standard business processing after the replacement is issued. If re-keying results from circumstances requiring revocation under Section 4.9.1.1, the Certificate is revoked within the applicable timeframe specified in Section 4.9.1.1.
 
 #### 4.7.2 Who May Request Certification of a New Public Key
 
@@ -1283,7 +1290,8 @@ Starfield, the Applicant, or an authorized Certificate Requestor may submit re-k
 
 #### 4.7.3 Processing Certificate Re-keying Requests
 
-Re-key requests generally follow the process used for renewals (as described in Section 4.6.3 Processing Certificate Renewal Requests).
+Re-key requests follow the process used for renewals (as described in Section 4.6.3 Processing Certificate Renewal Requests.
+The Re-keyed Certificate is verified in accordance with Section 4.2.1 Performing Identification and Authentication Functions and Section 3.2 Initial Identity Validation.
 
 #### 4.7.4 Notification of New Certificate Issuance to Subscriber
 
@@ -1347,7 +1355,7 @@ Starfield SHALL revoke a Certificate within 24 hours and using the corresponding
 2. The Subscriber notifies Starfield that the original certificate request was not authorized and does not retroactively grant authorization (CRLReason 9, **privilegeWithdrawn**);
 3. Starfield obtains evidence that the validation of domain authorization or control for any Fully‐Qualified Domain Name or IP address in the Certificate should not be relied upon (CRLReason 4, **superseded**).
 
-Starfield may revoke a certificate within 24 hours and will revoke a Certificate within 5 days and use the corresponding CRLReason if one or more of the following occurs:
+Starfield will revoke a Certificate and apply the corresponding CRLReason if one or more of the following circumstances occur. Starfield determines the appropriate revocation timeframe based on factors including the nature and severity of the issue, the potential consequences of revocation, the number and source of Certificate Problem Reports received, and any applicable legal requirements. In all cases, Starfield will revoke the Certificate within five days.
 
 1. The Certificate no longer complies with the requirements of Section 6.1.5 Key Sizes and Section 6.1.6 Public Key Parameters Generation and Quality Checking of this CP/CPS (CRLReason 4, **superseded**);
 2. Starfield obtains evidence that the Certificate was misused (CRLReason 9, **privilegeWithdrawn**);
@@ -1361,8 +1369,6 @@ Starfield may revoke a certificate within 24 hours and will revoke a Certificate
 10. Starfield is made aware of a demonstrated or proven method that exposes the Subscriber's Private Key to compromise or if there is clear evidence that the specific method used to generate the Private Key was flawed (CRLReason #1, **keyCompromise**).
 11. For Mark Certificates Starfield receives a Court Order of Infringement, confirms the authenticity of the Court Order of Infringement, and provides 3 business days notice to the Subscriber that the MC will be revoked.
 
-If **a reasonCode** CRL entry extension is present, the CRLReason MUST indicate the most appropriate reason for revocation of the Certificate.
-
 CRLReason MUST be included in the **reasonCode** extension of the CRL entry corresponding to a Subscriber Certificate that is revoked after July 15, 2023, unless the CRLReason is "**unspecified** (0)". Revocation reason code entries for Subscriber Certificates revoked prior to July 15, 2023, do NOT need to be added or changed.
 
 Only the following CRLReasons MAY be present in the CRL reasonCode extension for Subscriber Certificates:
@@ -1373,11 +1379,7 @@ Only the following CRLReasons MAY be present in the CRL reasonCode extension for
 **cessationOfOperation** (RFC 5280 CRLReason #5): Indicates that the website with the Certificate is shut down prior to the expiration of the Certificate, or if the Subscriber no longer owns or controls the Domain Name in the Certificate prior to the expiration of the Certificate; or  
 **privilegeWithdrawn** (RFC 5280 CRLReason #9): Indicates that there has been a subscriberside infraction that has not resulted in keyCompromise, such as the Certificate Subscriber provided misleading information in their Certificate Request or has not upheld their material obligations under the Subscriber Agreement or Terms of Use.
 
-The Subscriber Agreement, or an online resource referenced therein, MUST inform Subscribers about the revocation reason options listed above and provide explanation about when to choose each option. Tools that the CA provides to the Subscriber MUST allow for these options to be easily specified when the Subscriber requests revocation of their Certificate, with the default value being that no revocation reason is provided (i.e. the default corresponds to the CRLReason "**unspecified** (0)" which results in no reasonCode extension being provided in the CRL).
-
 The **privilegeWithdrawn** reasonCode SHOULD NOT be made available to the Subscriber as a revocation reason option, because the use of this reasonCode is determined by the CA and not the Subscriber.
-
-When a CA obtains verifiable evidence of Key Compromise for a Certificate whose CRL entry does not contain a **reasonCode** extension or has a reasonCode extension with a nonkeyCompromise reason, the CA SHOULD update the CRL entry to enter **keyCompromise** as the CRLReason in the **reasonCode** extension. Additionally, the CA SHOULD update the revocation date in a CRL entry when it is determined that the private key of the certificate was compromised prior to the revocation date that is indicated in the CRL entry for that certificate.
 
 ##### 4.9.1.2 Reasons for Revoking a Subordinate CA Certificate
 
@@ -1393,9 +1395,17 @@ Starfield will revoke a Subordinate CA Certificate within seven (7) days if one 
 8. Starfield's or the Subordinate CA's right to issue Certificates under these Requirements expires or is revoked or terminated, unless Starfield has made arrangements to continue maintaining the CRL/OCSP Repository (CRLReason "**unspecified** (0)" which results in no reasonCode extension being provided in the CRL); or
 9. Revocation is required by Starfield's CP/CPS (CRLReason "**unspecified** (0)" which results in no reasonCode extension being provided in the CRL).
 
+A CRLReason Code MUST be present in the CRL reasonCode extension for Subordinate CA Certificates. In cases where a CRLReason Code is not explicitly assigned to a circumstance, Starfield will use the CRLReason Code that most appropriately reflects the circumstances requiring revocation.
+
 #### 4.9.2 Who Can Request Revocation
 
-Subscriber certificate revocation can be initiated by the Subscriber, Starfield or the Issuing CA. Additionally, revocation requests can be initiated by anyone who can access the ACME API endpoint that can complete the revocation procedures in Section 4.9.3 Procedure for Revocation Request.
+Subscriber Certificate revocation can be initiated by the Subscriber, Starfield, the Issuing CA, or an authorized Reseller. An authorized Reseller may initiate revocation of a Subscriber Certificate issued through the Reseller's account. Starfield authenticates the Reseller through its authorized account credentials and verifies that the Certificate is associated with the Reseller's account before permitting the revocation request.
+
+Additionally, revocation requests can be initiated by anyone who:
+
+* accesses the ACME API endpoint and completes the revocation procedures described in Section 4.9.3, Procedure for Revocation Request
+*   emails practices@starfieldtech.com requesting revocation with a valid reason and is able to demonstrate domain control or key compromise for the certificate.
+* submits a request for revocation via https://sec.godaddy.com/report-certificate or https://sec.secureserver.net/report-certificate and is able to demonstrate domain control or key compromise for the certificate. 
 
 #### 4.9.3 Procedure for Revocation Request
 
@@ -1413,7 +1423,7 @@ For reporting suspected private key compromise, certificate misuse, or other typ
 
 #### 4.9.4 Revocation Request Grace Period
 
-Starfield validates automated revocation requests (i.e., where a shared secret is correctly provided) on receipt. Starfield commences the validation of non-automated revocation requests within one business day of receipt.
+Starfield commences authentication and validation of revocation requests within 24 hours of receipt. Authentication and processing of revocation requests and Certificate Problem Reports are performed within the applicable timeframes specified in Sections 4.9.1.1 and 4.9.5.
 
 Starfield immediately processes authenticated revocation requests. A certificate’s revoked status is reflected on a CRL and/or in an OCSP response published at intervals specified below. Revoked certificates are listed in the CRL and in OCSP responses until the certificate expires.
 
@@ -1428,6 +1438,8 @@ After reviewing the facts and circumstances, Starfield will work with the Subscr
 3. The number of Certificate Problem Reports received about a particular Certificate or Subscriber;
 4. The entity making the complaint (for example, a complaint from a law enforcement official that a Web site is engaged in illegal activities should carry more weight than a complaint from a consumer alleging that they didn't receive the goods they ordered); and
 5. Relevant legislation.
+
+The criteria above may inform the timing of revocation within the applicable timeframe but do not extend any mandatory revocation deadline specified in Section 4.9.1.1.
 
 #### 4.9.6 Revocation Checking Requirement for Relying Parties
 
@@ -1450,72 +1462,25 @@ No Stipulation.
 
 #### 4.9.9 On-line Revocation/Status Checking Availability
 
-Relying Parties are required to check certificate status using the applicable CRL and/or OCSP before relying upon a certificate.
+Starfield provides OCSP services for Certificates that include an Authority Information Access extension with an id-ad-ocsp accessMethod.
 
-The validity interval of an OCSP response is the difference in time between the thisUpdate and nextUpdate field, inclusive. For purposes of computing differences, a difference of 3,600 seconds shall be equal to one hour, and a difference of 86,400 seconds shall be equal to one day, ignoring leap-seconds.
+OCSP responders operated by Starfield support the HTTP GET method as described in RFC 6960 and/or RFC 5019. Starfield does not support the Nonce extension (1.3.6.1.5.5.7.48.1.2) described in RFC 8954.
 
-A certificate serial is “assigned” if:
+For Subscriber Certificates and Subordinate CA Certificates, Starfield OCSP responses have a validity interval between 24 and 96 hours. Starfield updates the information provided via OCSP at least eight hours prior to the nextUpdate time.
 
-- a Certificate or Precertificate with that serial number has been issued by the Issuing CA; or
-- a Precertificate with that serial number has been issued by a Precertificate Signing Certificate, associated with the Issuing CA.
+For Subscriber Certificates and corresponding Precertificates, an authoritative OCSP response is available no more than 15 minutes after the Certificate or Precertificate is first published or otherwise made available.
 
-A certificate serial is “unassigned” if it is not “assigned”.
+OCSP responses are signed by either the CA that issued the Certificate whose status is being checked or an OCSP Responder whose Certificate is signed by that CA. Where an authorized OCSP Responder is used, the OCSP signing Certificate contains the id-pkix-ocsp-nocheck extension.
 
-The following SHALL apply for communicating the status of Certificates and Precertificates which include an Authority Information Access extension with an id-ad-ocsp accessMethod.
-
-OCSP responders operated by Starfield support the HTTP GET method, as described in RFC 6960 and/or RFC 5019. Additionally, Starfield may process the Nonce extension (1.3.6.1.5.5.7.48.1.2) in accordance with RFC 8954.
-
-For the status of a Subscriber Certificate or its corresponding Precertificate:
-
-- An authoritative OCSP response MUST be available (i.e. the responder MUST NOT respond with the “unknown” status) starting no more than 15 minutes after the Certificate or Precertificate is first published or otherwise made available.
-- For OCSP responses with validity intervals less than sixteen hours, Starfield will provide an updated OCSP response prior to one-half of the validity period before the nextUpdate.
-- For OCSP responses with validity intervals greater than or equal to sixteen hours, Starfield will provide an updated OCSP response at least eight hours prior to the nextUpdate, and no later than four days after the thisUpdate.
-
-For the status of a Subordinate CA Certificate, Starfield will provide an updated OCSP response at least every twelve months, and within 24 hours after revoking the Certificate.
-
-The following SHALL apply for communicating the status of all Certificates for which an OCSP responder is willing or required to respond.
-
-OCSP responses conform to RFC 6960 and/or RFC 5019. OCSP responses either:
-
-1. Are signed by the CA that issued the Certificates whose revocation status is being checked, or
-2. Are signed by an OCSP Responder whose Certificate is signed by the CA that issued the Certificate whose revocation status is being checked.
-
-In the latter case, the OCSP signing Certificate contains an extension of type id-pkix-ocsp-nocheck, as defined by RFC 6960.
-
-OCSP responses for Subscriber Certificates MUST have a validity interval greater than or equal to eight hours and less than or equal to ten days.
-
-If the OCSP responder receives a request for the status of a certificate serial number that is “unassigned”, then the responder SHOULD NOT respond with a “good” status. If the OCSP responder is for a CA that is not Technically Constrained, the responder MUST NOT respond with a “good” status for such requests.
+Starfield OCSP responders do not return a good status for Certificate serial numbers that have not been issued.
 
 #### 4.9.10 On-line Revocation Checking Requirements
 
-The following SHALL apply for communicating the status of Certificates which include an Authority Information Access extension with an id-ad-ocsp accessMethod.
-
-OCSP responders operated by Starfield support the HTTP GET method, as described in RFC 6960 and/or RFC 5019.
-
-The validity interval of an OCSP response is the difference in time between the thisUpdate and nextUpdate field, inclusive. For purposes of computing differences, a difference of 3,600 seconds shall be equal to one hour, and a difference of 86,400 seconds shall be equal to one day, ignoring leap‐seconds.
-
-For the status of Subscriber Certificates and Subordinate CA Certificates:
-
-- Starfield OCSP responses have a validity interval between 24 and 96 hours.
-- Starfield updates the information provided via an OCSP at least eight hours prior to the nextUpdate.
-
-If the OCSP responder receives a request for status of a certificate that has not been issued, then the responder does not respond with a "good" status.
+Starfield's OCSP practices and requirements are described in Section 4.9.9.
 
 #### 4.9.11 Other Forms of Revocation Advertisements Available
 
 Starfield does not require OCSP stapling.
-
-There is no deviation from the certificate revocation or Certificate Problem Report procedures specified above when the revocation of a Subscriber certificate is due to private key compromise.
-
-Parties may use the following methods to demonstrate private key compromise:
-
-- Submission of the private key
-- Submission of a CSR signed by the private key
-- Submission of a revoke request following the procedures defined in Section 7.6 of RFC 8555 requiring signing the revocation request with the compromised key
-
-If a key compromise is successfully proven, Starfield will revoke the certificate according to the specifications in Section 4.9 Certificate Revocation and Suspension.
-
-In addition to the procedures specified above, if deemed necessary, Starfield uses commercially reasonable efforts to notify potential Relying Parties if Starfield discovers, or has reason to believe, that there has been a compromise of a Starfield CA private key.
 
 #### 4.9.12 Special Requirements Regarding Key Compromise
 
@@ -1575,39 +1540,23 @@ No Stipulation.
 
 ## 5 FACILITY, MANAGEMENT, AND OPERATIONAL CONTROLS
 
-Starfield SHALL develop, implement, and maintain a comprehensive security program designed to:
-
-1. Protect the confidentiality, integrity, and availability of Certificate Data and Certificate Management Processes;
-2. Protect against anticipated threats or hazards to the confidentiality, integrity, and availability of the Certificate Data and Certificate Management Processes;
-3. Protect against unauthorized or unlawful access, use, disclosure, alteration, or destruction of any Certificate Data or Certificate Management Processes;
-4. Protect against accidental loss or destruction of, or damage to, any Certificate Data or Certificate Management Processes; and
-5. Comply with all other security requirements applicable to Starfield by law.
-
-The Certificate Management Process MUST include:
-
-1. physical security and environmental controls;
-2. system integrity controls, including configuration management, integrity maintenance of trusted code, and malware detection/prevention;
-3. network security and firewall management, including port restrictions and IP address filtering;
-4. user management, separate trusted-role assignments, education, awareness, and training; and
-5. logical access controls, activity logging, and inactivity time-outs to provide individual accountability.
-
-Starfield's security program MUST include an annual Risk Assessment that:
-
-1. Identifies foreseeable internal and external threats that could result in unauthorized access, disclosure, misuse, alteration, or destruction of any Certificate Data or Certificate Management Processes;
-2. Assesses the likelihood and potential damage of these threats, taking into consideration the sensitivity of the Certificate Data and Certificate Management Processes; and
-3. Assesses the sufficiency of the policies, procedures, information systems, technology, and other arrangements that Starfield has in place to counter such threats.
-
-Based on the Risk Assessment, Starfield SHALL develop, implement, and maintain a security plan consisting of security procedures, measures, and products designed to achieve the objectives set forth above and to manage and control the risks identified during the Risk Assessment, commensurate with the sensitivity of the Certificate Data and Certificate Management Processes. The security plan MUST include administrative, organizational, technical, and physical safeguards appropriate to the sensitivity of the Certificate Data and Certificate Management Processes. The security plan MUST also take into account then-available technology and the cost of implementing the specific measures, and SHALL implement a reasonable level of security appropriate to the harm that might result from a breach of security and the nature of the data to be protected.
+This section describes the physical, procedural, personnel, system, and operational controls maintained by Starfield to support secure and reliable CA operations. Starfield maintains controls designed to protect the confidentiality, integrity, and availability of Certificate Data and Certificate Management Processes and to detect, prevent, and respond to security threats, vulnerabilities, and incidents. These controls include physical and logical access controls, system integrity and malware prevention, network security, security monitoring, vulnerability management, risk assessment, and business continuity and disaster recovery processes.
 
 ### 5.1 Physical Security Controls
 
 #### 5.1.1 Site Location and Construction
 
-Starfield PKI systems are hosted and managed using secure facilities in the Phoenix, Arizona and Ashburn, Virginia metropolitan areas with multiple levels of physical access controls.
+Starfield PKI systems are hosted and managed using secure facilities in the Phoenix, Arizona and Ashburn, Virginia metropolitan areas. The facilities are designed and constructed to provide physical protection for PKI systems, cryptographic equipment, and associated information against unauthorized access, damage, or interference.
+
+The facilities employ multiple layers of physical security designed to deter, prevent, and detect unauthorized access to Starfield PKI systems and supporting infrastructure.
 
 #### 5.1.2 Physical Access
 
-Production Starfield PKI systems are housed in a secure facility requiring two factor authentication and dual control access to any physical device in the CA environment. Physical access to the CA facility is automatically logged and video recorded on a 24x7 basis. Physical access to the CA facility is monitored 24x7 by onsite security personnel.
+Production Starfield PKI systems are housed in secure facilities with multiple layers of physical access controls. Access to the CA environment is restricted to authorized personnel based on job responsibilities and operational need. Physical access requires two-factor authentication, and access to physical devices within the CA environment is subject to dual control.
+
+Physical access to the CA facilities is automatically logged and video recorded on a 24x7 basis. The facilities are monitored 24x7 by onsite security personnel. Physical security controls include electronic access controls, video surveillance, intrusion detection, and physical barriers designed to prevent and detect unauthorized access to sensitive areas.
+
+Access to areas housing critical PKI systems and cryptographic equipment is further restricted to authorized personnel. Physical access permissions are reviewed on a quarterly basis to verify that access remains appropriate based on job responsibilities and operational need.
 
 #### 5.1.3 Power and Air Conditioning
 
@@ -1657,7 +1606,13 @@ Each person performing a trusted role within the Starfield PKI must be authorize
 
 #### 5.2.4 Roles requiring separation of duties
 
-Approval of Mark Certificate requests must be performed by a person other than the one who verified the information in the request.
+Starfield maintains separation of duties among Trusted Roles to prevent individuals from performing incompatible or security-sensitive functions without appropriate oversight or participation by other authorized personnel.
+
+Personnel performing RA functions do not have CA system administration privileges. Personnel with RA roles may not act as an Applicant Representative. Approval of Mark Certificate requests must be performed by a person other than the person who verified the information in the request. The final cross-correlation and due diligence review is performed in accordance with Section 4.2.2.
+
+Deployment of software changes to the production PKI environment and activation of cryptographic modules require the participation of multiple trusted individuals. Sensitive CA key management operations, including CA key generation, activation, backup, recovery, archival, and destruction, are performed under multi-person control as applicable and are documented through controlled key ceremonies.
+
+CA system users do not have privileges that permit modification of audit logs. Audit logs are available to authorized Security or other independent personnel for review.
 
 ### 5.3 Personnel Controls
 
@@ -1667,7 +1622,7 @@ The recruitment and selection practices for Starfield PKI personnel take into ac
 
 #### 5.3.2 Background Check Procedures
 
-Background checks are performed prior to their commencement of employment with Starfield. Such checks include criminal record and may include other items as applicable to the role.
+Background checks are performed prior to commencement of employment with Starfield. Such checks include criminal record checks and, as applicable to the role, may include verification of identity, employment history, education, professional qualifications, and references. For employees hired into a Validation Specialist role, in-person identity verification is required prior to commencement of employment.
 
 Starfield employees are required to sign a nondisclosure agreement and are required to adhere to Starfield PKI policies and procedures.
 
@@ -1681,7 +1636,7 @@ All Starfield PKI personnel receive on the job training covering some or all of 
 - The use and operation of PKI system software
 - Common threats to the validation process including phishing and other social engineering tactics
 
-Starfield requires all validation specialists to pass an examination provided on this CP/CPS, the Guidelines for Issuance and Management of Mark Certificates and the MC Requirements prior to validating and approving the issuance of Certificates.
+Starfield requires all validation specialists to pass an examination provided on this CP/CPS, the Guidelines for Issuance and Management of Extended Validation Certificates and the Baseline Requirements (BR) prior to validating and approving the issuance of Certificates.
 
 Starfield documents that each validation specialist possesses the skills required by a task before allowing the validation specialist to perform that task.
 
@@ -1762,7 +1717,7 @@ Logging of router and firewall activities MUST at a minimum include:
 
 #### 5.4.2 Frequency of Processing Log
 
-Audit logs are reviewed on an as-needed basis.
+Audit logs are subject to automated monitoring for security events and anomalous activity. Security detections are investigated and responded to by Starfield's 24x7 Security Operations Team. The logging infrastructure is also monitored for interruptions and deviations in log collection and processing, with alerts generated for investigation and response. Starfield performs an end-to-end health check of the logging pipeline at least every six months to verify that the logging infrastructure is operating as expected.
 
 #### 5.4.3 Retention Period for Audit Logs
 
@@ -1778,7 +1733,7 @@ Starfield SHALL retain, for at least two (2) years:
 
 #### 5.4.4 Protection of Audit Log
 
-Production and archived logical and physical audit logs are protected using a combination of physical and logical access controls.
+Production and archived logical and physical audit logs are protected using physical and logical access controls. Access to centralized logging systems is restricted to authorized personnel and is periodically reviewed. Stored logs are protected against unauthorized modification and deletion.
 
 #### 5.4.5 Audit Log Backup Procedures
 
@@ -1786,7 +1741,7 @@ Audit logs are backed up on a periodic basis.
 
 #### 5.4.6 Audit Collection System (Internal vs. External)
 
-Automated audit data is generated and recorded at the application, network, and operating system level. Manually generated audit data is recorded by Starfield employees.
+Starfield utilizes centralized logging and archival systems to collect and retain applicable records. Logs are collected from Certificate Systems and supporting infrastructure using secure log forwarding, host-based logging agents, native operating system logging mechanisms, and other appropriate collection methods. Collected logs are maintained in centralized storage and made available to Starfield's security monitoring systems.
 
 #### 5.4.7 Notification to Event-Causing Subject
 
@@ -1794,13 +1749,17 @@ Where an event is logged by the audit collection system, no notice is required t
 
 #### 5.4.8 Vulnerability Assessments
 
-Starfield performs periodic vulnerability assessments of its PKI environment including:
+Starfield performs vulnerability assessments of its PKI environment, including:
 
-- External vulnerability scans are conducted on at least a quarterly basis. Testing includes applications publicly available.
-- Internal vulnerability scans of internal PKI networks are performed on at least a quarterly basis.
-- Annually or after a significant infrastructure or application change, a penetration test of the entire Starfield PKI is conducted which includes tests of customer facing applications, the certificate vetting application, and critical PKI infrastructure.
+- Internal vulnerability scans of internal PKI networks are performed on at least a weekly basis.
+- External vulnerability scans are performed on at least a bi-weekly basis and include publicly accessible applications.
+- Annually, or after a significant infrastructure or application change, a penetration test of the Starfield PKI environment is conducted, including customer-facing applications, the certificate vetting application, and critical PKI infrastructure.
 
-Upon completion of each assessment, critical and high vulnerabilities identified as part of the assessment are documented and tracked to completion. A Corrective Action Plan will be developed to mitigate any pertinent security issues (i.e., findings) and associated risks identified by the assessment. Critical vulnerabilities that are discovered should be mitigated within the remediation timelines listed in Section 6.7. In the event that the vulnerability cannot be mitigated within those timelines, justification including compensating controls and mitigating risk factors are documented formally in a security exception.
+Identified vulnerabilities are evaluated and assigned a rating based on risk. Vulnerability response and remediation timeframes are specified in Section 6.7 Network Security Controls.
+
+Starfield performs a risk assessment of its PKI environment at least annually. The risk assessment is performed with participation from Information Security Governance, Risk, and Compliance, PKI Development, and PKI Engineering and is reviewed and approved by appropriate leadership.
+
+The risk assessment covers systems, processes, and assets supporting Certificate Management Processes and considers applicable internal and external threats, vulnerabilities, and changes to the PKI environment. Identified risks are evaluated based on likelihood, impact, and the sufficiency of existing controls. Risk treatment activities are documented and incorporated into Starfield's security planning and risk-management processes.
 
 ### 5.5 Records Archival
 
@@ -1809,11 +1768,6 @@ The Starfield PKI maintains an archive of relevant records for each CA.
 #### 5.5.1 Types of Records Archived
 
 Starfield maintains an archive of logs that include the recorded events specified in Section 5.4.1 Types of Events Recorded.
-
-In addition to the logs described in Section 5.4.1, the following records are archived:
-
-- Documentation related to the security of their Certificate Systems, Certificate Management Systems, Root CA Systems, and Delegated Third Party Systems; and
-- Documentation related to their verification, issuance, and revocation of certificate requests and certificates.
 
 #### 5.5.2 Retention Period for Archive
 
@@ -1833,11 +1787,11 @@ Starfield PKI system clocks are synchronized with a third-party time source. Aut
 
 #### 5.5.6 Archive Collection System (Internal or External)
 
-No Stipulation.
+Starfield's archive collection system is described in Section 5.4.6 Audit Collection System.
 
 #### 5.5.7 Procedures to Obtain and Verify Archive Information
 
-No Stipulation.
+Access to archived log information is restricted to authorized personnel through access-controlled logging and archival systems. Starfield protects archived logs against unauthorized modification and deletion and periodically reviews the logging infrastructure to verify that log collection, storage, and retrieval are operating as expected.
 
 ### 5.6 Key Changeover
 
@@ -1847,7 +1801,9 @@ Starfield CAs will stop issuing certificates and will be re-keyed or terminated 
 
 #### 5.7.1 Incident and Compromise Handling Procedures
 
-Starfield has documented business continuity and disaster recovery procedures designed to notify and reasonably protect Application Software Suppliers, Subscribers, and Relying Parties in the event of a disaster, security compromise, or business failure. Starfield performs tests, reviews, and updates to these procedures at least annually.
+Starfield maintains documented business continuity, disaster recovery, and incident response procedures designed to respond to disasters, security compromises, business failures, and other security incidents affecting the Starfield PKI. Starfield performs tests, reviews, and updates to these procedures at least annually. These procedures meet the requirements in [BR 5.7.1].
+
+In the event of a security incident requiring notification or disclosure, Starfield notifies applicable Application Software Suppliers and Root Store Operators and makes any required incident disclosures or notifications within the timelines established by applicable requirements.
 
 Starfield maintains a comprehensive and actionable plan for mass revocation events, performs annual testing of the mass revocation plan, and incorporates lessons learned into such plan in order to continually improve preparedness for mass revocation events over time.
 
@@ -1857,7 +1813,9 @@ Starfield performs regular system backups that can be utilized to recover in the
 
 #### 5.7.3 Entity Private Key Compromise Procedures
 
-Starfield has implemented a combination of physical, logical and procedural controls to guard against CA key compromise. In the event of a known or suspected CA key compromise, Starfield management will assess the situation and determine the appropriate course of action.
+Starfield has implemented a combination of physical, logical, and procedural controls to guard against CA key compromise. In the event of a known or suspected CA private key compromise, Starfield management assesses the nature and scope of the incident and determines the appropriate response, including containment, investigation, remediation, and other actions appropriate to the circumstances.
+
+Starfield's assessment of the appropriate response does not supersede any mandatory notification, disclosure, revocation, or other incident-response requirements. Starfield performs required notifications and disclosures to applicable Application Software Suppliers and Root Store Operators and takes required revocation or other remedial actions within the timelines established by applicable requirements.
 
 #### 5.7.4 Business Continuity Capabilities After a Disaster
 
@@ -1879,27 +1837,21 @@ Subscriber key pair generation is performed by the Subscriber. It is recommended
 
 ##### 6.1.1.1 CA Key Pair Generation
 
-For CA Key Pairs that are either:
+For CA Key Pairs that are either used as a CA Key Pair for a Root Certificate Starfield will:
+1.	prepare and follow a Key Generation Script
+2.	have a Qualified Auditor witness the CA Key Pair generation process or record a video of the entire CA Key Pair generation process, and
+3.	have a Qualified Auditor issue a report opining that the CA followed its key ceremony during its Key and Certificate generation process and the controls used to ensure the integrity and confidentiality of the Key Pair.
 
-1. used as a CA Key Pair for a Root Certificate or
-2. used as a CA Key Pair for a Subordinate CA Certificate, where the Subordinate CA is not the operator of the Root CA or an Affiliate of the Root CA,
-
-Starfield will:
-
-1. prepare and follow a Key Generation Script
-2. have a Qualified Auditor witness the CA Key Pair generation process or record a video of the entire CA Key Pair generation process, and
-3. have a Qualified Auditor issue a report opining that the CA followed its key ceremony during its Key and Certificate generation process and the controls used to ensure the integrity and confidentiality of the Key Pair.
-
-For other CA Key Pairs that are for the operator of the Root CA or an Affiliate of the Root CA, Starfield will prepare and follow a Key Generation Script and may have a Qualified Auditor witness the CA Key Pair generation process or record a video of the entire CA Key Pair generation process.
+For CA Key Pairs that are either used as a CA Key Pair for a Subordinate Certificate Starfield will:
+1.	prepare and follow a Key Generation Script
 
 In all cases, Starfield will:
-
-1. generate the CA Key Pair in a physically secured environment as described in the CA's Certificate Policy and/or Certification Practice Statement;
-2. generate the CA Key Pair using personnel in Trusted Roles under the principles of multiple person control and split knowledge;
-3. generate the CA Key Pair within cryptographic modules meeting the applicable technical and business requirements as stated in 6.1.1 Key Pair Generation
-4. log its CA Key Pair generation activities; and
-5. maintain effective controls to provide reasonable assurance that the Private Key was generated and protected in conformance with the procedures described in this CP/CPS and (if applicable) its Key Generation Script.
-
+1.	generate the CA Key Pair in a physically secured environment as described in the CA's Certificate Policy and/or Certification Practice Statement;
+2.	generate the CA Key Pair using personnel in Trusted Roles under the principles of multiple person control and split knowledge;
+3.	generate the CA Key Pair within cryptographic modules meeting the applicable technical and business requirements as stated in 6.1.1 Key Pair Generation
+4.	log its CA Key Pair generation activities; and
+5.	maintain effective controls to provide reasonable assurance that the Private Key was generated and protected in conformance with the procedures described in this CP/CPS and (if applicable) its Key Generation Script.
+   
 ##### 6.1.1.2 RA Key Pair Generation
 
 No Stipulation.
@@ -1907,15 +1859,14 @@ No Stipulation.
 ##### 6.1.1.3 Subscriber Key Pair Generation
 
 Starfield will reject a certificate request if one or more of the following conditions are met:
-
-1. The Key Pair does not meet the requirements set forth in Section 6.1.5] and/or 6.1.6;
-2. There is clear evidence that the specific method used to generate the Private Key was flawed;
-3. Starfield is aware of a demonstrated or proven method that exposes the Applicant's Private Key to compromise;
-4. Starfield has previously been notified that the Applicant's Private Key has suffered a Key Compromise using the procedure for revocation request as described in 4.9.3 Procedure for Revocation Request.
-5. The Public Key corresponds to an industry-demonstrated weak Private Key. For requests submitted on or after November 15, 2024, at least the following precautions SHALL be implemented:
-   - In the case of Debian weak keys vulnerability (https://wiki.debian.org/SSLkeys), Starfield will reject all keys found at https://github.com/cabforum/Debian-weak-keys/ for each key type (e.g. RSA, ECDSA) and size listed in the repository. For all other keys meeting the requirements of Section 6.1.5, with the exception of RSA key sizes greater than 8192 bits, Starfield will reject Debian weak keys.
-   - In the case of ROCA vulnerability, Starfield will reject keys identified by the tools available at https://github.com/crocs-muni/roca or equivalent.
-   - In the case of Close Primes vulnerability (https://fermatattack.secvuln.info/), Starfield will reject weak keys which can be factored within 100 rounds using Fermat’s factorization method.
+1.	The Key Pair does not meet the requirements set forth in [BR 6.1.5] and/or [BR 6.1.6];
+2.	There is clear evidence that the specific method used to generate the Private Key was flawed;
+3.	Starfield is aware of a demonstrated or proven method that exposes the Applicant's Private Key to compromise;
+4.	Starfield has previously been notified that the Applicant's Private Key has suffered a Key Compromise using the procedure for revocation request as described in 4.9.3	Procedure for Revocation Request.
+5.	The Public Key corresponds to an industry-demonstrated weak Private Key. For requests submitted on or after November 15, 2024, at least the following precautions SHALL be implemented:
+	-	In the case of Debian weak keys vulnerability (https://wiki.debian.org/SSLkeys), Starfield will reject all keys found at https://github.com/cabforum/Debian-weak-keys/ for each key type (e.g. RSA, ECDSA) and size listed in the repository. For all other keys meeting the requirements of [BR 6.1.5](#615-key-sizes), with the exception of RSA key sizes greater than 8192 bits, Starfield will reject Debian weak keys.
+	-	In the case of ROCA vulnerability, Starfield will reject keys identified by the tools available at https://github.com/crocs-muni/roca or equivalent.
+	-	In the case of Close Primes vulnerability (https://fermatattack.secvuln.info/), Starfield will reject weak keys which can be factored within 100 rounds using Fermat’s factorization method.  
 
 Suggested tools for checking for weak keys can be found here: https://cabforum.org/resources/tools/
 
@@ -1962,9 +1913,11 @@ Certificates MUST meet the following requirements for algorithm type and key siz
 
 #### 6.1.6 Public key parameters generation and quality checking
 
-Starfield checks Subscriber RSA public keys to ensure value of this public exponent equates to an odd number equal to three or more.
+Starfield generates CA Key Pairs using secure algorithms and parameters based on current research and industry standards. Starfield uses a cryptomodule that conforms to FIPS 186‐5 and provides random number generation and on‐board generation of up to 4096‐bit RSA Public Keys.
 
-Starfield generates CA Key Pairs using secure algorithms and parameters based on current research and industry standards. Starfield uses a cryptomodule that conforms to the latest FIPS 186 standard and provides random number generation and on‐board generation of up to 4096‐bit RSA Public Keys and a wide range of ECC curves.
+Starfield checks Subscriber RSA public keys to ensure:
+the public exponent is an odd number in the range between 65537 and 2^256 - 1.
+ the modulus is an odd number, is not the power of a prime, and has no factors smaller than 752.
 
 #### 6.1.7 Key Usage Purposes
 
@@ -1988,21 +1941,19 @@ The escrow of CA and Subscriber private keys, for purposes of access by law enfo
 
 #### 6.2.4 Private Key Backup
 
-Backup copies of CA private keys are stored in encrypted form using cryptographic modules that meet the requirements specified in Section 6.2.1 Cryptographic Module Standards and Controls.
+CA private keys are securely stored and backed up throughout their lifecycle. CA private keys are securely destroyed no later than two years after the expiration of the associated CA Certificate. HSMs containing the CA private key are zeroized and/or securely destroyed.
 
-Once a CA has reached the end of its maximum usage period as defined in Section 6.3.2 Certificate Operational Periods and Key Pair Usage Periods, HSMs containing the CA private key will be zeroized and/or securely destroyed.
-
-Subscriber private keys are not backed up by the Starfield PKI.
+Subscriber private keys are not archived by the Starfield PKI.
 
 #### 6.2.5 Private Key Archival
 
-Once a CA has reached the end of its maximum usage period as defined in Section 6.3.2 Certificate Operational Periods and Key Pair Usage Periods, HSMs containing the CA private key will be zeroized and/or securely destroyed.
+CA private keys are securely destroyed no later than two years after the expiration of the associated CA Certificate. HSMs containing the CA private key are zeroized and/or securely destroyed.
 
 Subscriber private keys are not archived by the Starfield PKI.
 
 #### 6.2.6 Private Key Transfer Into or From a Cryptographic Module
 
-Starfield private keys are generated inside HSMs and are only transferred between HSMs for redundancy or backup purposes. The private key exists outside hardware cryptographic modules only in encrypted form. Keys never exist in plain text form outside of HSMs.
+CA private keys are generated and used only within hardware cryptographic modules meeting the requirements of [Section 6.2.1 Cryptographic Module Standards and Controls](#page-59-3). The private key exists outside hardware cryptographic modules only in encrypted form.
 
 #### 6.2.7 Private key storage on cryptographic module
 
@@ -2058,9 +2009,18 @@ No Stipulation.
 
 #### 6.5.1 Specific Computer Security Technical Requirements
 
-Starfield's systems maintaining CA software and data files are secure from unauthorized access. In addition, access to production servers is limited to those individuals with a valid business reason for such access.
+Starfield's systems maintaining CA software and data files are secured from unauthorized access. Access to production systems is limited to authorized individuals with a valid business need for such access.
 
-Starfield's production network is separate from other components. This separation prevents network access except through specific application processes. Starfield has sophisticated access control technologies in place to protect the production network from unauthorized internal and external access and to limit network activities accessing production systems. Access controls in use include, but are not limited to, multifactor authentication.
+Starfield's production network is separated from other network components. This separation restricts network access to authorized application processes and services. Starfield maintains access controls designed to protect the production network from unauthorized internal and external access and to restrict access to production systems. Access controls include multifactor authentication. Starfield enforces multifactor authentication for all accounts capable of directly causing Certificate issuance.
+
+Starfield maintains technical and administrative controls designed to protect the confidentiality, integrity, and availability of its Certificate Systems and Certificate Management Systems. These controls include:
+
+1. **Secure configuration, software-development, and change-management controls** as described in Sections 6.6.1 and 6.6.2;
+2. **Logical and privileged-access controls, including role-based access, separation of duties, and multifactor authentication,** as described in Sections 5.2 and 6.5.1;
+3. **Production-system and network isolation controls** as described in Sections 6.5.1 and 6.7;
+4. **Security event logging and monitoring controls** as described in Section 5.4;
+5. **Vulnerability assessment, penetration testing, risk evaluation, remediation, and security-exception processes** as described in Sections 5.4.8 and 6.7; and
+6. **Malware detection and prevention and patch-management controls** as described in Section 6.7.
 
 #### 6.5.2 Computer Security Rating
 
@@ -2070,11 +2030,23 @@ No Stipulation.
 
 #### 6.6.1 System Development Controls
 
-All CA software is developed in accordance with documented Software Development Life Cycle processes. Reviews of all changes are made during multiple points of the software development. Approval to deploy changes requires multiple individuals. All code is verified, using digital signatures and hashing, before being deployed into the production CA environment.
+All CA software is developed in accordance with documented Software Development Life Cycle processes.
+
+Changes to the production PKI environment are managed through documented change-management processes. Changes that may affect system security, availability, or integrity are documented, assessed for risk and impact, tested, and authorized prior to implementation. Change-management processes apply to software, system configuration, infrastructure and software patching, and database changes.
+
+Production changes are documented with the scope of the change, implementation procedures, rollback procedures, and the approach used to validate the change before and after deployment. Changes are subject to review and approval based on the nature and risk of the change.
+
+Application code changes are subject to peer review and testing prior to production deployment. Developers may not approve their own code changes, and production deployment requires approval by authorized personnel independent of the developer, as applicable.
+
+Emergency changes may use expedited procedures where necessary to restore service or address an emergent production issue. Such changes require authorization by appropriate PKI management and are documented and reviewed following implementation.
+
+All code is verified, using digital signatures and hashing, before being deployed into the production CA environment.
 
 #### 6.6.2 Security Management Controls
 
-Starfield has tools and processes in place to control and monitor the configurations of the CA systems. Starfield validates the integrity of all software before release into production.
+Starfield maintains tools and processes to control and monitor the configurations of CA systems and to maintain approved security configurations.
+
+Configuration changes are managed in accordance with the change-management processes described in Section 6.6.1. Starfield validates the integrity of software prior to release into production and monitors system configurations for unauthorized or unintended changes. Identified configuration or integrity issues are evaluated and addressed through applicable change-management, vulnerability-management, or incident-response processes.
 
 #### 6.6.3 Life Cycle Security Controls
 
@@ -2082,16 +2054,36 @@ No Stipulation.
 
 ### 6.7 Network Security Controls
 
-The Starfield network is secured through the use of preventative (properly configured routers and firewalls) and detective controls (monitoring systems). Starfield performs all CA and RA functions using networks secured in accordance with the Starfield Operations Guide to ensure the systems are secure.
+Starfield operates its Certificate Systems and Certificate Management Systems in accordance with the applicable CA/Browser Forum Network and Certificate System Security Requirements.
 
-When vulnerabilities are identified, they are evaluated and assigned a rating based on risk. Remediation occurs in accordance with the timelines outlined below:
+Starfield maintains preventative and detective network security controls designed to protect Certificate Systems and Certificate Management Systems from unauthorized access and security threats. Network access to production PKI systems is restricted to authorized systems, services, and personnel. Starfield monitors the PKI environment for security events and unauthorized activity and maintains controls designed to protect communications between systems supporting Certificate Management Processes.
 
-| Vulnerability Rating | Remediation Timeline |
-| --- | --- |
-| Critical | 7 days |
-| High | 30 days |
-| Medium | 90 days |
-| Low | 180 days |
+Starfield performs all CA and RA functions using networks secured in accordance with the Starfield Operations Guide.
+
+**Malware Detection and Prevention**
+
+Starfield implements malware detection and prevention controls on applicable Certificate Systems, Certificate Management Systems, and supporting systems within the PKI environment. These controls are designed to detect and prevent viruses, malicious software, and other potentially harmful code.
+
+Malware protection mechanisms are maintained and monitored as part of Starfield's security operations. Malware detections and suspected malicious activity are evaluated and addressed through Starfield's security monitoring and incident-response processes.
+
+**Patch Management**
+
+Starfield maintains a patch-management process for systems supporting the PKI environment. Infrastructure patching for PKI servers is performed on a monthly basis and is managed through the change-management processes described in Section 6.6.1. Patches are documented, authorized, implemented, and validated, and rollback procedures are maintained for applicable changes.
+
+**Vulnerability Remediation Timeline**
+
+Starfield performs vulnerability assessments, penetration testing, vulnerability remediation, and related security-exception processes as described in Section 5.4.8.
+
+Identified vulnerabilities are evaluated and assigned a rating based on risk. Remediation occurs in accordance with the timelines outlined below:
+
+| Vulnerability Rating                                                       | Remediation Timeline                |
+|----------------------------------------------------------------------------|-------------------------------------|
+| Critical                                                                   | 7 days                              |
+| High                                                                       | 30 days                             |
+| Medium                                                                     | 90 days                             |
+| Low                                                                        | 180 days                            |
+
+If a vulnerability cannot be remediated within the required timeframe, the justification, compensating controls, and mitigating risk are formally documented through Starfield's security exception process.
 
 ### 6.8 Time-Stamping
 
@@ -2131,149 +2123,7 @@ Subject attributes MUST NOT contain only metadata such as '.', '-', and ' ' (i.e
 
 ###### 7.1.4.2.1 Subject Alternative Name Extension
 
-**Certificate Field**: extensions:subjectAltName  
-**Required/Optional**: **Required**  
-**Contents**: This extension MUST contain at least one entry. Each entry MUST be a dNSName containing the Fully-Qualified Domain Name. Starfield MUST confirm that the Applicant controls the Fully-Qualified Domain Name or has been granted the right to use it by the Domain Name Registrant, as appropriate. Starfield SHALL NOT issue certificates with a subjectAlternativeName extension containing an Internal Name. Entries in the dNSName MUST be in the "preferred name syntax", as specified in RFC 5280, and thus MUST NOT contain underscore characters ("_").
-
-###### 7.1.4.2.2 Subject Distinguished Name Fields
-
-a. **Certificate Field**: subject:commonName (OID **2.5.4.3**)  
-**Required/Optional: Deprecated** (Discouraged, but not prohibited)  
-**Contents:** If present, this field MUST contain exactly one entry that is one of the values contained in the Certificate's subjectAltName extension (see Section 7.1.4.2.1 Subject Alternative Name Extension) or the Word Mark field defined in Section 7.1.4.2.2 (p) Certificate field: subject:wordmark.
-
-b. **Certificate Field**: subject:organizationName (OID **2.5.4.10**)  
-**Required/Optional: Required**  
-**Contents:** The subject:organizationName field MUST contain the Subject’s full legal organization name as listed in the official records of the Incorporating or Registration Agency in the Subject’s Jurisdiction of Incorporation or Registration or as otherwise verified by Starfield as provided herein.
-
-Starfield MAY abbreviate the organization prefixes or suffixes in the organization name, e.g., if the official record shows “Company Name Incorporated” Starfield MAY include “Company Name, Inc.” When abbreviating a Subject’s full legal name as allowed by this subsection, Starfield MUST use abbreviations that are not misleading in the Jurisdiction of Incorporation or Registration. In addition, an assumed name or DBA name used by the Subject MAY be included at the beginning of this field, provided that it is followed by the full legal organization name in parenthesis.
-
-If the combination of names or the organization name by itself exceeds 64 characters, Starfield MAY abbreviate parts of the organization name, and/or omit non-material words in the organization name in such a way that the text in this field does not exceed the 64-character limit; provided that Starfield checks this field in accordance with Section 3.2.2 and a Relying Party will not be misled into thinking that they are dealing with a different organization. In cases where this is not possible, Starfield MUST NOT issue the Mark Certificate.
-
-c. **Certificate Field:** Number and street: subject:streetAddress (OID: **2.5.4.9**)  
-**Required/Optional: Required**  
-**Contents:** The subject:streetAddress field MUST contain the Subject’s street address information as verified under Section 3.2.2.
-
-d. **Certificate Field:** subject:localityName (OID: **2.5.4.7**)  
-**Required/Optional: Required** if the subject:stateOrProvinceName field is absent.  
-**Optional** if the subject:stateOrProvinceName field is present.  
-**Contents:** If present, the subject:localityName field MUST contain the Subject’s locality information as verified under Section 3.2.2. If the subject:countryName field specifies the ISO 3166-1 user-assigned code of XX in accordance with Section 7.1.4.2.2 (g), the localityName field MAY contain the Subject’s locality and/or state or province information as verified under Section 3.2.2.
-
-e. **Certificate Field:** subject:stateOrProvinceName (OID: **2.5.4.8**)  
-**Required/Optional: Required** if the subject:localityName field is absent.  
-**Optional** if the subject:localityName field is present.  
-**Contents:** If present, the subject:stateOrProvinceName field MUST contain the Subject’s state or province information as verified under Section 3.2.2. If the subject:countryName field specifies the ISO 3166-1 user-assigned code of XX in accordance with Section 7.1.4.2.2 (g), the subject:stateOrProvinceName field MAY contain the full name of the Subject’s country information as verified under Section 3.2.2.
-
-f. **Certificate Field:** subject:postalCode (OID: **2.5.4.17**)  
-**Required/Optional: Optional**  
-**Contents:** The subject:postalCode field MUST contain the Subject’s zip or postal information as verified under Section 3.2.2.
-
-g. **Certificate Field:** subject:countryName (OID: **2.5.4.6**)  
-**Required/Optional: Required**  
-**Contents:** The subject:countryName MUST contain the two-letter ISO 3166-1 country code associated with the location of the Subject verified under Section 3.2.2. If a Country is not represented by an official ISO 3166-1 country code, Starfield MAY specify the ISO 3166-1 user86 assigned code of XX indicating that an official ISO 3166-1 alpha-2 code has not been assigned.
-
-h. **Certificate Field:** subject:organizationalUnitName (OID: **2.5.4.11**)  
-**Required/Optional: Optional**  
-**Contents:** The Organizational Unit Name field specifies an organizational unit. It identifies an organizational unit with which the certificate is affiliated. The designated organizational unit is understood to be part of an organization designated by an organizationName field. The value for Organizational Unit Name is a string chosen by the organization of which it is part (e.g., OU = "Technology Division"). See ISO/IEC 9594-6:2014 (E) Rec. ITU-T X.520 (10/2012).
-
-i. **Certificate Field:** subject:businessCategory (OID: **2.5.4.15**)  
-**Required/Optional: Required**  
-**Contents:** This field MUST contain one of the following strings: Private Organization, Government Entity, Business Entity, or Non-Commercial Entity depending upon whether the Subject qualifies under the terms of Section 3.2.2 1, 2, 3, or 4 of these Requirements, respectively.
-
-j. **Certificate Field:**  
-Locality (if required):  
-subject:jurisdictionLocalityName (OID: 1.3.6.1.4.1.311.60.2.1.1)
-
-State or province (if required):  
-subject:jurisdictionStateOrProvinceName (OID: 1.3.6.1.4.1.311.60.2.1.2)
-
-Country:  
-subject:jurisdictionCountryName (OID: 1.3.6.1.4.1.311.60.2.1.3)
-
-**Required/Optional: Required**  
-**Contents:** These fields MUST NOT contain information that is not relevant to the level of the Incorporating Agency or Registration Agency. For example, the Jurisdiction of Incorporation for an Incorporating Agency or Jurisdiction of Registration for a Registration Agency that operates at the country level MUST include the country information but MUST NOT include the state or province or locality information. Similarly, the jurisdiction for the applicable Incorporating Agency or Registration Agency at the state or province level MUST include both country and state or province information, but MUST NOT include locality information. And, the jurisdiction for the applicable Incorporating Agency or Registration Agency at the locality level MUST include the country and state or province information, where the state or province regulates the registration of the entities at the locality level, as well as the locality information. Country information MUST be specified using the applicable ISO country code. State or province or locality information (where applicable) for the Subject’s Jurisdiction of Incorporation or Registration MUST be specified using the full name of the applicable jurisdiction.
-
-k. **Certificate Field:** subject:serialNumber (OID: **2.5.4.5**)  
-**Required/Optional: Required**  
-**Contents:** For Private Organizations, this field MUST contain the Registration (or similar) Number assigned to the Subject by the Incorporating or Registration Agency in its Jurisdiction of Incorporation or Registration, as appropriate. If the Jurisdiction of Incorporation or Registration does not provide a Registration Number, then the date of Incorporation or Registration SHALL be entered into this field in any one of the common date formats.
-
-For Government Entities that do not have a Registration Number or readily verifiable date of creation, the CA SHALL enter appropriate language to indicate that the Subject is a Government Entity.
-
-For Business Entities, the Registration Number that was received by the Business Entity upon government registration SHALL be entered in this field. For those Business Entities that register with an Incorporating Agency or Registration Agency in a jurisdiction that does not issue numbers pursuant to government registration, the date of the registration SHALL be entered into this field in any one of the common date formats.
-
-l. **Certificate Field:** subject:legalEntityIdentifier (OID: **1.3.6.1.4.1.53087.1.5**)  
-**Required/Optional: Optional**  
-**Contents:** Contains a 20-character alphanumeric LEI string from a valid registration. The validation process is as follows:
-
-1. This information SHALL be validated by matching the organization name and registration number found in the Global LEI Index against the Subject Organization Name Field (see Mark Certifcate Requirements (b)) and Subject Serial Number Field (see Section 7.1.4.2.2 (k)) within the context of the subject’s jurisdiction as specified in Section 7.1.4.2.2 (j)) The address information from Mark validation SHALL be compared to the Headquarters Address information in the LEI record in order to detect potential matching errors or errors in the registration information. If the addresses do not match, the CA will attempt to validate the address found in the LEI record as a confirmed office location for the Subscriber, if possible.
-2. The CA SHALL verify that the ValidationSources field of the associated LEI record contains the designation FULLY_CORROBORATED before including an LEI in a MC.
-
-m. **Certificate Field:** subject:trademarkCountryOrRegionName (OID: **1.3.6.1.4.1.53087.1.3**)  
-**Required/Optional: Required** if the subject:markType field contains one of the following values: “Registered Mark” or “Modified Registered Mark”;  
-**Prohibited** otherwise  
-**Contents:** If the subject:markType field contains “Registered Mark” or “Modified Registered Mark”, then this field MUST containy the country or region of the Trademark Office that registered the Registered Mark as an WIPO ST.3 two letter country and intergovernmental/regional agency code (see list at http://www.wipo.int/export/sites/www/ standards/en/pdf/03-03-01.pdf).
-
-n. **Certificate Field:** subject:trademarkOfficeName (OID: **1.3.6.1.4.1.53087.1.2**)  
-**Required/Optional: Required** if the subject:markType field contains one of the following values: “Registered Mark” or “Modified Registered Mark” and the applicable country/region has more than one national/regional intellectual property agency where trademarks can be registered;  
-**Optional** if the subject:markType otherwise contains one of the following values: “Registered Mark” or “Modified Registered Mark”;  
-**Prohibited** if the subject:markType does not contain one of the following values: “Registered Mark” or “Modified Registered Mark”  
-**Contents:** This string value identifies the Trademark Office by inserting the Trademark Office name listed in the “Office” column in the WIPO directory of country and regional intellectual property agencies at https://www.wipo.int/directory/en/urls.jsp for the Trademark Office that registered the Registered Mark included in the Verified Mark Certificate or is processing the application of the Mark included in the Mark Certificate.
-
-o. **Certificate Field:** subject:trademarkIdentifier (OID: **1.3.6.1.4.1.53087.1.4**)  
-**Required/Optional: Required** if the subject:markType field contains one of the following values: “Registered Mark” or “Modified Registered Mark”;  
-**Prohibited** otherwise  
-**Contents:** This string value contains the identifier assigned by the Trademark Office to identify the Registered Mark or Registered Mark application.
-
-p. **Certificate Field:** subject:wordMark (OID: **1.3.6.1.4.1.53087.1.6**)  
-**Required/Optional: Optional**  
-**Contents:** Contains a Word Mark or the word(s) included in a Combined Mark.
-
-q. **Certificate Field:** subject:organizationIdentifier (OID: **2.5.4.97**)  
-**Required/Optional: Optional**  
-**Contents:** If present, the organizationIdentifier SHALL be validated in accordance with Section 7.1.4.2.2 (q) of the MC Requirements and it SHALL be assigned in accordance to one of the Registration Scheme of Appendix J of the MC Requirements.
-
-r. **Certificate Field:** subject:markType (OID: **1.3.6.1.4.1.53087.1.13**)  
-**Required/Optional: Required**  
-**Contents:** This field MUST contain one of the values corresponding to Section 3.2.16 or Section 3.2.17 of the MC Requirements that Starfield employed to validate the Mark included in the Certificate: “Registered Mark”, “Government Mark”, “Prior Use Mark”, “Modified Registered Mark”.
-
-s. **Certificate fields:**  
-Locality (if required):  
-subject:statuteLocalityName (OID: 1.3.6.1.4.1.53087.3.4)  
-State or province (if required):  
-subject:statuteStateOrProvinceName (OID: 1.3.6.1.4.1.53087.3.3)  
-Country:  
-subject:statuteCountryName (OID: 1.3.6.1.4.1.53087.3.2)
-
-**Required/Optional:** Required if the subject:markType field contains "Government Mark";  
-**Prohibited** otherwise  
-**Contents:** Certificates MUST NOT contain these fields unless they are relevant to the level of the Government Entity or Non-Commercial Entity (International Organization) that established the Government Mark through statute, regulation, treaty, or government action.
-
-For example, the jurisdiction for a Government Entity or Non-Commercial Entity (International Organization) that operates at the country level MUST include the statuteCountry field but MUST NOT include the statuteStateOrProvince and statuteLocality fields.
-
-Similarly, the jurisdiction for the applicable Government Entity or Non-Commercial Entity (International Organization) at the state or province level MUST include both statuteCountry and statuteStateOrProvince fields but MUST NOT include the statuteLocality field. And, the jurisdiction for the applicable Government Entity or Non-Commercial Entity (International Organization) at the locality level MUST include the statuteCountry and statuteStateOrProvince fields, where the state or province regulates the registration of the entities at the locality level, as well as the statuteLocality field.
-
-statuteCountry field values MUST be specified using the applicable ISO country code.  
-statuteStateOrProvince and statuteLocality field values (where applicable) MUST be specified using the full name of the applicable jurisdiction.
-
-t. **Certificate Field:** subject:statuteCitation (OID: **1.3.6.1.4.1.53087.3.5**)  
-**Required/Optional: Required** if the subject:markType field contains "Government Mark";  
-**Prohibited** otherwise  
-**Contents:** If the Certificates contains a Mark verified in accordance with Section 3.2.2.7.2, then this field MUST include the official statute, regulation, treaty, or government action by which the Government Mark was granted or claimed, as confirmed by Starfield. The field may contain common abbreviations, and SHOULD conform, if possible, to applicable legal guidelines in the jurisdiction for how such official statutes, regulations, or government actions are normally cited (e.g., “The Bluebook: A Uniform System of Citation” or other similar standard system of citation.)
-
-In addition, Starfield MAY include brief explanatory text to assist Relying Parties in locating the official statute, regulation, treaty, or government action by which the Government Mark was granted or claimed.
-
-u. **Certificate Field:** subject:statuteURL (OID: **1.3.6.1.4.1.53087.3.6**)  
-**Required/Optional: Optional** if the subject:markType field contains "Government Mark";  
-**Prohibited** otherwise  
-**Contents:** If present, this field MUST contain a HTTP/HTTPS URL where the official statute, regulation, treaty, or government action by which the Government Mark was granted or claimed can be found.
-
-v. **Certificate Field:** subject:priorUseMarkSourceURL (OID: **1.3.6.1.4.1.53087.5.1**)  
-**If the subject:markType field contains “Prior Use Mark”:**  
-**Optional** if the Common Mark Certificate is issued before April 15, 2025  
-**Required** if the Common Mark Certificate is issued on or after April 15, 2025  
-**Prohibited** If the subject:markType field does not contain "Prior Use Mark”  
-**Contents:** This field MUST contain the URL where the Mark Representation included in the Mark Certificate was located by the CA during the verification process.
-
-w. **Other Subject Attributes:** Other attributes MAY be present within the subject field. If present, other attributes MUST contain information that has been verified by Starfield.
+See the "Subject Alternative Name" fields in the applicable subsections of 10.4 End Entity SSL Certificates for details on SAN requirements for Subscriber Certificates by Certificate profile.
 
 ##### 7.1.4.3 Subject Information - Root Certificates and Subordinate CA Certificates
 
@@ -2281,19 +2131,9 @@ By issuing a Subordinate CA Certificate, Starfield represents that it followed t
 
 ###### 7.1.4.3.1 Subject Distinguished Name Fields
 
-1. Subject Distinguished Name Fields:
+See the "Subject Distinguished Name Fields" in the applicable subsections of 10.1 Root CA Certificates for details on Subject Distinguished Name requirements for each Root Certificate profile. 
 
-a. **Certificate Field**: subject:commonName (OID **2.5.4.3**)  
-**Required/Optional: Required**  
-**Contents:** This field MUST be present and the contents SHOULD be an identifier for the certificate such that the certificate's Name is unique across all certificates issued by the issuing certificate.
-
-b. **Certificate Field**: subject:organizationName (OID **2.5.4.10**)  
-**Required/Optional**: **Required**  
-**Contents**: This field MUST be present and the contents MUST contain Subject CA's name as verified under Section 3.2. Starfield may include information in this field that differs slightly from the verified name, such as common variations or abbreviations, provided that Starfield documents the difference and any abbreviations used are locally accepted abbreviations; e.g., if the official record shows "Company Name Incorporated", Starfield MAY use "Company Name Inc." or "Company Name".
-
-c. **Certificate Field**: subject:countryName (OID: **2.5.4.6**)  
-**Required/Optional**: **Required**  
-**Contents**: This field MUST contain the two‐letter ISO 3166‐1 country code for the country in which the CA's place of business is located.
+See the "Subject Distinguished Name Fields" in the applicable subsections of 10.2 Issuing CAs for details on Subject Distinguished Name requirements for each Issuing CA Certificate profile.
 
 #### 7.1.5 Name Constraints
 
@@ -2345,46 +2185,50 @@ The following CRL profile is used for root certificates in the Starfield PKI.
 
 | **Field** | **Description** |
 | --- | --- |
+| Version | v2 |
 | Signature | SHA-256 |
 | Issuer | Subject of the corresponding root certificate |
 | This Update (Effective Date) | Date and time of CRL issuance in UTC format |
 | Next Update | 365 or less days after This Update. |
-| CRL extensions | V2 |
+| CRL extensions |  |
 | CRL Number | Unique value for each CRL issued by the corresponding root certificate. |
 | Authority Key Identifier | Identical to the Subject Key Identifier of signing certificate  |
 | Revoked Certificates | List of information regarding revoked certificates. CRL entries include: |
 |  | Serial Number, identifying the revoked certificate |
 |  | Revocation Date, including the date and time of certificate revocation |
-| CRL Entry Extensions | V2 (optional for any given CRL entry) |
-| CRL Reason Code | One of the following bold reason codes: |
-|  | unspecified (0) |
+| CRL Entry Extensions |  |
+| CRL Reason Code |For any certificate technically capable of issuance use one of the following reason codes: |
 |  | keyCompromise (1) |
-|  | cACompromise (2) |
 |  | affiliationChanged (3) |
 |  | superseded (4) |
 |  | cessationOfOperation (5) |
-|  | removeFromCRL (8) |
 |  | privilegeWithdrawn (9) |
-|  | aACompromise (10) |
 | Invalidity Date | A GeneralizedTime denoting the effective time when the given serial number is to be considered invalid. |
 
 ##### 7.2.2.2 Issuing CAs
 
 The following CRL profile is used for Starfield Issuing CAs.
 
-| **Field** | **Description** |
-| --- | --- |
-| Signature | SHA-256 |
-| Issuer | Subject of the corresponding Issuing CA certificate |
-| This Update (Effective Date) | Date and time of CRL issuance in UTC format |
-| Next Update | 10 or less days after This Update. |
-| CRL extensions | V2 |
-| CRL Number | Unique value for each CRL issued by the corresponding Issuing CA certificate. |
-| Authority Key Identifier | Identical to the Subject Key Identifier of signing certificate |
-| Revoked Certificates | List of information regarding revoked certificates. CRL entries include: Serial Number, identifying the revoked certificate Revocation Date, including the date and time of certificate revocation |
-| CRL Entry Extensions V2 and optional for any given CRL entry) |  |
-| CRL Reason Code | One of the following bold reason codes: unspecified (0) keyCompromise (1) cACompromise (2) affiliationChanged (3) superseded (4) cessationOfOperation (5) removeFromCRL (8) privilegeWithdrawn (9) aACompromise (10) |
-| Invalidity Date | A GeneralizedTime denoting the effective time when the given serial number is to be considered invalid. |
+| Field                                                                   | Description                                                                                                                                                                                                                                                                |
+|-------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Version | v2 |
+| Signature                                                               | SHA-256                                                                                                                                                                                                                                                           |
+| Issuer                                                                  | Subject of the corresponding Issuing CA certificate                                                                                                                                                                                                                        |
+| This Update (Effective Date)                                            | Date and time of CRL issuance in UTC format.                                                                                                                                                                                                                                             |
+| Next Update                                                             | 10 or less days after<br>This Update.                                                                                                                                                                                                                                      |
+| CRL extensions |  |                                                                                                                                                                                                                                                                          |
+| CRL Number                                                              | Unique value for each CRL issued by the corresponding Issuing CA<br>certificate.                                                                                                                                                                                           |
+| Issuing Distribution Point                                                              | Present for Partitioned CRLs.  Omitted for full CRLs.                                                                                                                                                                                           |
+| Authority Key Identifier                                                | Identical to the Subject Key Identifier of signing certificate                                                                                                                                                                                                |
+| Revoked Certificates                                                    | List of information regarding revoked certificates. CRL entries<br>include:<br>•Serial Number, identifying the revoked certificate<br>•Revocation Date, including the date and time of certificate<br>revocation                                                   |
+| CRL Entry Extensions | Optional for any given CRL entry |                                                                                                                                                                                                                                                                            |
+| CRL Reason Code | Absent  implies unspecified (0).  If present, one of the following reason codes: |
+|  | keyCompromise (1) |
+|  | affiliationChanged (3) |
+|  | superseded (4) |
+|  | cessationOfOperation (5) |
+|  | privilegeWithdrawn (9) |
+| Invalidity Date                                                         | A GeneralizedTime denoting the effective time when the given<br>serial number is to be considered invalid.                                                                                                                                                                 |
 
 ### 7.3 OCSP Profile
 
@@ -2402,47 +2246,47 @@ The **singleExtensions** of an OCSP response MUST NOT contain the **reasonCode**
 
 ### 8.1 Frequency or Circumstances of Assessment
 
-The Starfield PKI is subject to annual WebTrust audit assessments to ensure compliance with the Mark Certificate CP/CPS and the relevant WebTrust Audit criteria.
+An annual audit is performed by an independent external auditor to assess Starfield’s compliance with the applicable WebTrust principles and criteria. The audit period does not exceed one year in duration. Supplemental audits are performed, when required, to maintain an unbroken sequence of audit periods.<br><br>Effective July 1, 2027, for each annual audit period beginning on or after that date, Starfield will obtain a Detailed Controls Report (DCR) in accordance with the applicable practitioner guidance issued by CPA Canada and Root Store Operator policies.
 
 ### 8.2 Identity/Qualifications of Assessor
 
-Auditors demonstrating proficiency in public key infrastructure technology, information security tools and techniques, security auditing, and the third-party attestation function shall perform the annual WebTrust examinations. The audit firm must be currently licensed to perform WebTrust for CA audits, be a member of the American Institute of Certified Public Accountants (AICPA), and maintain professional liability/errors & omissions insurance with policy limits of at least one million United States Dollars ($1,000,000.00) in coverage.
+Starfield’s WebTrust audits are performed by an independent external audit firm that is an enrolled WebTrust practitioner with CPA Canada. The auditor is independent of Starfield and qualified to perform examinations against the applicable WebTrust criteria. The audit team has extensive experience auditing information technology environments, including commercial Public Key Infrastructure (PKI) environments and WebTrust examinations. Audit personnel maintain relevant industry certifications and possess proficiency in PKI technology, information security tools and techniques, information technology and security auditing, and third-party attestation. The auditor is subject to applicable professional standards and codes of ethics. The auditor maintains professional liability/errors and omissions insurance with policy limits of at least 1 million US dollars.
 
 ### 8.3 Assessor's Relationship to Assessed Entity
 
-The entity that performs the annual audit shall be organizationally independent of Starfield.
+Starfield’s WebTrust auditor is independent of Starfield and has no financial interest in, or other relationship with, Starfield that could impair the auditor’s independence or result in bias for or against Starfield.
 
 ### 8.4 Topics Covered by Assessment
 
-For the Mark Certificate scope, the annual audit shall include the requirements defined in this CP/CPS, the CA/Browser Forum Network and Certificate System Security Requirements, and the BIMI Group Minimum Security Requirements for Issuance of Mark Certificates. The audit shall be performed in accordance with the most current applicable versions of:
-
-- WebTrust Principles and Criteria for Certification Authorities
-- WebTrust Principles and Criteria for Certification Authorities – Network Security
-- WebTrust Principles and Criteria for Certification Authorities – Mark Certificates
+As per current version of WebTrust Principles and Criteria which can be found at https://www.cpacanada.ca/en/business-and-accounting-resources/audit-and-assurance/overview-of-webtrust-services/principles-and-criteria<br><br>
+Starfield’s Mark Certificate CA hierarchies are included within the scope of applicable WebTrust examinations. The annual audit assesses Starfield’s compliance with the WebTrust Principles and Criteria for Certification Authorities (WTCA), WebTrust Principles and Criteria for Certification Authorities – Network Security (WTNSR), and WebTrust Principles and Criteria for Certification Authorities – Mark Certificates (WTMC).<br><br>
+The audit includes, but is not limited to, an assessment of Starfield’s business practices and disclosures, CA and certificate lifecycle management, CA key management, subscriber validation and certificate issuance, revocation services, logical and physical access controls.
 
 ### 8.5 Actions taken as a result of deficiency
 
-Significant deficiencies identified during the compliance audit will result in a determination of actions to be taken. The Starfield Governance and Policy Committee makes this determination with input from the auditor. Starfield Management is responsible for ensuring that corrective action plans are promptly developed and corrective action is taken within a period of time commensurate with the significance of such matters identified.
+Deficiencies identified during a compliance audit will be documented and communicated to Starfield by the auditor. Starfield will evaluate the nature and significance of identified deficiencies and determine the appropriate corrective actions. Starfield is responsible for ensuring that corrective action plans are promptly developed and implemented within a period of time commensurate with the significance of the matters identified. Corrective actions may include changes to applicable policies, procedures, practices, systems, or controls. Where necessary, remediation will be subject to subsequent verification to confirm that the identified deficiency has been addressed.
 
-Should a severe deficiency be identified that might compromise the integrity of the Starfield PKI, Starfield Management will consider, with input from the auditor, whether suspension of Starfield PKI operations is warranted. Should a severe deficiency be identified that might compromise the integrity of a particular CA, Starfield PKI Management will assess whether suspension of the particular CA's operations is warranted.
+Starfield will address identified deficiencies in accordance with all applicable requirements, including mandatory remediation, incident reporting, disclosure, certificate revocation, and Root Store Operator policies. Where an applicable policy, standard, or requirement mandates a specific action or timeframe, Starfield will take the required action within the prescribed timeframe.
+
+Should a severe deficiency be identified that might compromise the integrity of the Starfield PKI or a particular CA, Starfield will assess, with input from the auditor, whether suspension of the affected PKI or CA operations is warranted. Such assessment will not supersede or delay any action required by applicable policies, standards, or Root Store Operator policies.
 
 ### 8.6 Communication of Results
 
-Compliance audit results are communicated to Starfield Management and others deemed appropriate by Starfield Management. Starfield makes letters showing compliance with annual external audit reports publicly available in the Starfield repository. Starfield ensures that audit results are publicly available no later that three months after the end of the audit period.
+Compliance audit results are communicated to Starfield Management and others deemed appropriate by Starfield Management. Starfield makes letters showing compliance with annual external audit reports publicly available in the [Starfield repository](https://certs.starfieldtech.com/repository). Starfield ensures that audit results are publicly available no later than three months after the end of the audit period.
 
 ### 8.7 Self–Audits
 
-On at least a quarterly basis, Starfield performs regular internal audits against a randomly selected sample of at least three percent of its Mark Certificates issued since the last internal audit. Self‐audits on Mark Certificates are performed in accordance with Guidelines adopted by the MC Requirements.
+On at least a quarterly basis, Starfield performs regular internal audits against a randomly selected sample of at least three percent of its SSL/TLS Server Certificates issued since the last internal audit. Self‐audits on server Certificates are performed in accordance with Guidelines adopted by the CA / Browser Forum.
 
 ### 8.8 Specification Administration
 
 #### 8.8.1 Specification Change Procedures
 
-Modifications to this CP/CPS are approved by the Starfield Governance and Policy Committee and become effective upon publication in the Starfield repository.
+Modifications to this CP/CPS are reviewed and approved by the Starfield Governance and Policy Committee. Approved modifications are incorporated into a new version of the CP/CPS and published in the Starfield repository.
 
 #### 8.8.2 Publication and Notification Policies
 
-This CP/CPS and subsequent revisions are published in the Starfield repository in accordance with Section 2 Publication and Repository Responsibilities Starfield may change this document at any time without prior notice.
+This CP/CPS and subsequent revisions are published in the Starfield repository in accordance with Section 2 Publication and Repository Responsibilities. Updated versions of the CP/CPS are published prior to the corresponding policy changes being put into practice and are submitted to the CCADB within the timeframes required by the CCADB Policy.
 
 ### 8.9 CP/CPS Approval Procedures
 
@@ -2729,11 +2573,11 @@ Any notice, demand, or request pertaining to this CP/CPS shall be communicated e
 
 #### 9.12.1 Procedure for Amendment
 
-No Stipulation.
+See Section 8.8.
 
 #### 9.12.2 Notification Mechanism and Period
 
-No Stipulation.
+See Section 8.8.
 
 #### 9.12.3 Circumstances Under Which OID Must be Changed
 
@@ -2741,7 +2585,7 @@ No Stipulation.
 
 ### 9.13 Dispute Resolution Provisions
 
-In the event of any dispute involving the services or provisions covered by this CP/CPS, the aggrieved party shall notify Starfield management regarding the dispute. Starfield management will involve the appropriate Starfield personnel to resolve the dispute.
+Starfield protects confidential information identified in Section 9.3.1 against unauthorized access, use, and disclosure.
 
 ### 9.14 Governing Law
 
@@ -2753,25 +2597,33 @@ Any applicable national, state, local and foreign laws, rules, regulations, ordi
 
 ### 9.15 Compliance with Applicable Law
 
-No Stipulation.
+Starfield complies with applicable laws and regulations governing its operations and the issuance and management of Certificates under this CP/CPS.
+
+Where applicable law conflicts with the Minimum Security Requirements for Issuance of Mark Certificates, Starfield follows the procedures specified in Section 9.16.3.
 
 ### 9.16 Miscellaneous Provisions
 
 #### 9.16.1 Entire Agreement
 
-No Stipulation.
+The applicable Subscriber Agreement, Relying Party Agreement, this CP/CPS, and any other applicable agreements govern the rights and obligations of participants in the Starfield PKI.
 
 #### 9.16.2 Assignment
 
-No Stipulation.
+The rights and obligations of participants under applicable agreements may be assigned only in accordance with the terms of those agreements and applicable law.
 
 #### 9.16.3 Severability
 
-No Stipulation.
+In the event of a conflict between the MC Requirements and a law, regulation, or government order ("Law") of a jurisdiction in which Starfield operates or issues Certificates, Starfield MAY modify the conflicting requirement only to the minimum extent necessary to make the requirement valid and legal in that jurisdiction. Any such modification applies only to operations or Certificate issuances subject to that Law.
+
+Prior to issuing a Certificate under a modified requirement, Starfield SHALL update this Section 9.16.3 to include a detailed reference to the applicable Law and the specific modification to the MC Requirements implemented by Starfield.
+
+Prior to issuing a Certificate under the modified requirement, Starfield SHALL also notify the CA/Browser Forum of the information added to this Section by sending a message to questions@cabforum.org and receiving confirmation that the information has been posted to the Public Mailing List and indexed in the Public Mail Archives.
+
+Starfield SHALL discontinue any modification made under this Section if the applicable Law no longer applies or if the MC Requirements are modified such that Starfield can comply with both the applicable Law and the MC Requirements. Starfield SHALL make the appropriate change in practice, update this CP/CPS, and provide the required notice to the CA/Browser Forum within 90 days.
 
 #### 9.16.4 Enforcement
 
-No Stipulation.
+Failure by Starfield to enforce any provision of this CP/CPS does not constitute a waiver of Starfield's right to enforce that provision or any other provision in the future.
 
 #### 9.16.5 Force Majeure
 
