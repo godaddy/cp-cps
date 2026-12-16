@@ -6,8 +6,8 @@ Public TLS<br>
 Certificate Policy and<br>
 Certification Practice Statement (CP/CPS)</h1>
 
-**Version 6.3**  
-**Date: December 3, 2026**
+**Version 6.4**  
+**Date: December 16, 2026**
 </div>
 
 ## Table of Contents
@@ -450,6 +450,7 @@ The OID-arcs associated with this document are **2.16.840.1.114413** and **2.16.
 | 6.1	  | October 13, 2026  | • Updated the following sections: 10.4.6, 10.4.7, 10.4.8, 10.4.9, 10.4.10 |
 | 6.2	  | October 14, 2026  | • Updated the following sections: 10.4.4 |
 | 6.3	  | December 3, 2026  | • Updated the following sections: 1.1, Table of Contents, 1.2.1, 1.3.2, 1.6.1, 3.1.3, 3.1.4, 3.2.2.4, 3.2.2.4.4, 3.2.2.4.7, 3.2.2.4.12, 3.2.2.4.18, 3.2.2.4.19, 3.2.2.5, 3.2.2.8.1, 3.2.6, 4.2.1, 4.2.2.1, 4.6.3, 6.1.1.1, 6.1.5, 6.1.6, 6.2.4, 7.1.3, 7.1.4.2.1, 7.1.4.2.2, 7.1.4.3.1, 7.2.2.2, 9.3.1, 9.3.3, 9.12.1, 9.12.2, 9.12.3, 10, 10.1, 10.2, 10.3, 10.4<br>• Restructured Appendix A - Certificate Profiles|
+| 6.4	  | December 16, 2026  | • Updated the following sections: 10.1, 10.3, 10.4
 ## <span id="page-11-0"></span> **1.3 PKI Participants**
 
 This CP/CPS is applicable to all certificates issued by Starfield CAs within the Starfield PKI. This document defines the specific communities for which a specific class or type of certificate is applicable, specific Starfield PKI practices and requirements for the issuance and management of such certificates, and the intended purposes and uses of such certificates.
@@ -2898,8 +2899,6 @@ The following sections describe our current certificate profiles. Historical cer
 
 ### 10.1 Root CA Certificate Profile
 
-The following certificate profile describes the GoDaddy and Starfield R1 and G2 Root CA Certificates. The R1 hierarchies are the only hierarchies currently used for active TLS certificate issuance. The G2 hierarchies are no longer used for active certificate issuance.
-
 | Field | Description |
 |---|---|
 | `tbsCertificate` | |
@@ -2950,8 +2949,6 @@ The following certificate profile describes Cross-Signed CA Certificates associa
 | `signatureValue` | A signature appropriate to the `signatureAlgorithm` field. |
 
 ### 10.3 Subordinate CA Certificate Profiles
-
-All active TLS certificate issuance is performed under the GoDaddy and Starfield R1 hierarchies. The G2 hierarchies are no longer used for certificate issuance. 
 
 #### 10.3.1 R1 Subordinate CA Certificate Profile
 
@@ -3029,7 +3026,7 @@ The following certificate profile describes actively issued TLS Subscriber Certi
 | `basicConstraints` | Critical, with `cA` set to `FALSE`. |
 | `certificatePolicies` | Contains the applicable CA/Browser Forum Reserved Policy Identifier for DV (`2.23.140.1.2.1`), OV (`2.23.140.1.2.2`), or EV (`2.23.140.1.1`), along with the applicable GoDaddy policy identifier (`2.16.840.1.114413.1.7.23.x`) or Starfield policy identifier (`2.16.840.1.114414.1.7.23.x`), where `x` is `1` for DV, `2` for OV, or `3` for EV. The applicable CA-specific policy identifier includes a CPS URI policy qualifier. |
 | `crlDistributionPoints` | Contains the HTTP URI of a CRL issued by the Issuing CA whose scope includes this certificate. |
-| `extKeyUsage` | Contains TLS Web Server Authentication (`id-kp-serverAuth`, OID `1.3.6.1.5.5.7.3.1`). |
+| `extKeyUsage` | Contains TLS Web Server Authentication (`id-kp-serverAuth`, OID `1.3.6.1.5.5.7.3.1`). TLS Web Client Authentication (`id-kp-clientAuth`, OID `1.3.6.1.5.5.7.3.2`) may additionally be included only where necessary for Subscriber Certificates issued under the G2 hierarchies until the G2 Subordinate CA Certificates are revoked. |
 | `keyUsage` | Critical, with the `digitalSignature` (0) and `keyEncipherment` (2) bits set for RSA Subscriber Certificates. |
 | `subjectAltName` | Contains dNSName entries corresponding to Fully-Qualified Domain Names or Wildcard Domain Names validated in accordance with Section 3.2.2.4. Wildcard Domain Names are permitted in DV and OV Certificates only and are not permitted in EV Certificates. Wildcard Domain Names are additionally validated in accordance with Section 3.2.2.6. Internal Names and Domain Names ending in an IP Address Reverse Zone Suffix are not permitted. Each Domain Name is encoded using P-Labels or Non-Reserved LDH Labels, as applicable, separated by the U+002E FULL STOP (".") character. The zero-length Domain Label representing the DNS root zone is not included. |
 | `subjectKeyIdentifier` | Contains the key identifier associated with the Subscriber public key. |
